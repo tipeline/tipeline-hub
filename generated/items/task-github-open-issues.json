@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/github-open-issues.yml",
+  "file": "workflows/github-open-issues.yml",
   "checksum": "sha256:07b59f53ff997dc958581a582c949868f397b4f15da2300eacb1ad973cd8e2a9",
   "image": "images/github-open-issues.png",
   "group": null,

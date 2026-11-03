@@ -10,7 +10,7 @@ or database.
 |---|---|---|
 | Pages, components, styles | `src/` | By hand |
 | Collections | `content/collections.yml` | By hand |
-| Catalog and downloads | `public/hub.json`, `public/tasks`, `public/plugins`, `public/apps`, `public/images` | Generated |
+| Catalog and downloads | `public/hub.json`, `public/workflows`, `public/plugins`, `public/apps`, `public/images` | Generated |
 | Item page data | `generated/items/*.json` | Generated |
 
 Generated files come from `npm run publish:hub` in the private `tipeline-catalog` repo, which

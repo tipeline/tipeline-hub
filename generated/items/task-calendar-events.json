@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.1",
   "updatedAt": "2026-10-26T03:31:42Z",
-  "file": "tasks/calendar-events.yml",
+  "file": "workflows/calendar-events.yml",
   "checksum": "sha256:cdf7b99471422b33148e38a4e3d9b6c58c57c541e098f36a69213276b15c68bd",
   "image": "images/calendar-events.png",
   "group": null,

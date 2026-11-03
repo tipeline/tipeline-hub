@@ -294,7 +294,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/airtable-records.yml",
+      "file": "workflows/airtable-records.yml",
       "checksum": "sha256:a566af2dc77ff11bab01a27955958502580f2e79a20f0a2506e8f5063eb0db42",
       "image": "images/airtable-records.png"
     },
@@ -306,7 +306,7 @@
       "author": "Tipeline",
       "version": "1.0.1",
       "updatedAt": "2026-10-26T03:31:42Z",
-      "file": "tasks/calendar-events.yml",
+      "file": "workflows/calendar-events.yml",
       "checksum": "sha256:cdf7b99471422b33148e38a4e3d9b6c58c57c541e098f36a69213276b15c68bd",
       "image": "images/calendar-events.png"
     },
@@ -318,7 +318,7 @@
       "author": "Tipeline",
       "version": "1.0.1",
       "updatedAt": "2026-10-26T03:31:42Z",
-      "file": "tasks/docs-document-text.yml",
+      "file": "workflows/docs-document-text.yml",
       "checksum": "sha256:b3254768404ddec8adc9ecebce096295a36636f554992a4b2a909dadc7582a34",
       "image": "images/docs-document-text.png"
     },
@@ -330,7 +330,7 @@
       "author": "Tipeline",
       "version": "1.0.1",
       "updatedAt": "2026-10-26T03:31:42Z",
-      "file": "tasks/docs-from-template.yml",
+      "file": "workflows/docs-from-template.yml",
       "checksum": "sha256:b7529d66e57ca9407c8b115c2394f6aee58be25f4d2135b13f659fb29ba004eb",
       "image": "images/docs-from-template.png"
     },
@@ -342,7 +342,7 @@
       "author": "Tipeline",
       "version": "1.0.1",
       "updatedAt": "2026-10-26T03:31:42Z",
-      "file": "tasks/drive-folder-files.yml",
+      "file": "workflows/drive-folder-files.yml",
       "checksum": "sha256:27df0926142a07e6b531a973600e5881915a854c8d6a4e526d7e79c85e19d913",
       "image": "images/drive-folder-files.png"
     },
@@ -354,7 +354,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/excel-rows.yml",
+      "file": "workflows/excel-rows.yml",
       "checksum": "sha256:e9c91c0017c4ba3bf6a0870695fb2ef37c311e1d3afc8b6bf17ff4b20ac510c1",
       "image": "images/excel-rows.png"
     },
@@ -366,7 +366,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/github-open-issues.yml",
+      "file": "workflows/github-open-issues.yml",
       "checksum": "sha256:07b59f53ff997dc958581a582c949868f397b4f15da2300eacb1ad973cd8e2a9",
       "image": "images/github-open-issues.png"
     },
@@ -378,7 +378,7 @@
       "author": "Tipeline",
       "version": "1.0.1",
       "updatedAt": "2026-10-26T03:31:42Z",
-      "file": "tasks/gmail-unread-emails.yml",
+      "file": "workflows/gmail-unread-emails.yml",
       "checksum": "sha256:b01a79e38633b54de8c598729a68ddf75fc5f260c2531a665cd1d1f068db617f",
       "image": "images/gmail-unread-emails.png"
     },
@@ -390,7 +390,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/hubspot-contacts.yml",
+      "file": "workflows/hubspot-contacts.yml",
       "checksum": "sha256:493330c3203e202c7b38107121f7dc254ba47520df8a75fe63b95f7b8161a8ff",
       "image": "images/hubspot-contacts.png"
     },
@@ -402,7 +402,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/jira-issues.yml",
+      "file": "workflows/jira-issues.yml",
       "checksum": "sha256:ab6196789da17185dc54ea0491f12c7db4f3f9e0f801ee6f08f61f6159d869f7",
       "image": "images/jira-issues.png"
     },
@@ -414,7 +414,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/notion-database-rows.yml",
+      "file": "workflows/notion-database-rows.yml",
       "checksum": "sha256:b233800607b915dff63d3a29f2bd7ea3d6c67422f870e30d0477d0eb4a1af01a",
       "image": "images/notion-database-rows.png"
     },
@@ -426,7 +426,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/outlook-unread-emails.yml",
+      "file": "workflows/outlook-unread-emails.yml",
       "checksum": "sha256:4b83f1cbff8c99c4570307c1f963598d4bef165e345191f141385cf8fef04460",
       "image": "images/outlook-unread-emails.png"
     },
@@ -438,7 +438,7 @@
       "author": "Tipeline",
       "version": "1.0.1",
       "updatedAt": "2026-10-26T03:31:42Z",
-      "file": "tasks/sheets-rows.yml",
+      "file": "workflows/sheets-rows.yml",
       "checksum": "sha256:fd9a36906fecd76af8f44df2b57e1be9fd52c601816efc7fb3668dd4ea2f2233",
       "image": "images/sheets-rows.png"
     },
@@ -450,7 +450,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/slack-send-message.yml",
+      "file": "workflows/slack-send-message.yml",
       "checksum": "sha256:c95602b99fd7ba907f3ac42d175ab269dc25bb27663eacd15dd6d34277955b51",
       "image": "images/slack-send-message.png"
     },
@@ -462,7 +462,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/stripe-payments.yml",
+      "file": "workflows/stripe-payments.yml",
       "checksum": "sha256:facd629a561881e8e50c6975348f7d0788bbc146db6b5c70dca9cb5ba188c24a",
       "image": "images/stripe-payments.png"
     },
@@ -474,7 +474,7 @@
       "author": "Tipeline",
       "version": "1.0.0",
       "updatedAt": "2026-10-26T07:32:42Z",
-      "file": "tasks/telegram-send-message.yml",
+      "file": "workflows/telegram-send-message.yml",
       "checksum": "sha256:329323ddb7ab4adbf852c5fcc444b58f2acd329313941d35eb27515d5ffa03e2",
       "image": "images/telegram-send-message.png"
     }

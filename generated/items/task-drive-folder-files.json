@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.1",
   "updatedAt": "2026-10-26T03:31:42Z",
-  "file": "tasks/drive-folder-files.yml",
+  "file": "workflows/drive-folder-files.yml",
   "checksum": "sha256:27df0926142a07e6b531a973600e5881915a854c8d6a4e526d7e79c85e19d913",
   "image": "images/drive-folder-files.png",
   "group": null,

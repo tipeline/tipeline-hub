@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/telegram-send-message.yml",
+  "file": "workflows/telegram-send-message.yml",
   "checksum": "sha256:329323ddb7ab4adbf852c5fcc444b58f2acd329313941d35eb27515d5ffa03e2",
   "image": "images/telegram-send-message.png",
   "group": null,

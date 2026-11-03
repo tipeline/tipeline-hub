@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/airtable-records.yml",
+  "file": "workflows/airtable-records.yml",
   "checksum": "sha256:a566af2dc77ff11bab01a27955958502580f2e79a20f0a2506e8f5063eb0db42",
   "image": "images/airtable-records.png",
   "group": null,

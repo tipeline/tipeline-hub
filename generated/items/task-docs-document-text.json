@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.1",
   "updatedAt": "2026-10-26T03:31:42Z",
-  "file": "tasks/docs-document-text.yml",
+  "file": "workflows/docs-document-text.yml",
   "checksum": "sha256:b3254768404ddec8adc9ecebce096295a36636f554992a4b2a909dadc7582a34",
   "image": "images/docs-document-text.png",
   "group": null,

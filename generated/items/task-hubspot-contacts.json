@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/hubspot-contacts.yml",
+  "file": "workflows/hubspot-contacts.yml",
   "checksum": "sha256:493330c3203e202c7b38107121f7dc254ba47520df8a75fe63b95f7b8161a8ff",
   "image": "images/hubspot-contacts.png",
   "group": null,

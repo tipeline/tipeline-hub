@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.1",
   "updatedAt": "2026-10-26T03:31:42Z",
-  "file": "tasks/docs-from-template.yml",
+  "file": "workflows/docs-from-template.yml",
   "checksum": "sha256:b7529d66e57ca9407c8b115c2394f6aee58be25f4d2135b13f659fb29ba004eb",
   "image": "images/docs-from-template.png",
   "group": null,

@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.1",
   "updatedAt": "2026-10-26T03:31:42Z",
-  "file": "tasks/gmail-unread-emails.yml",
+  "file": "workflows/gmail-unread-emails.yml",
   "checksum": "sha256:b01a79e38633b54de8c598729a68ddf75fc5f260c2531a665cd1d1f068db617f",
   "image": "images/gmail-unread-emails.png",
   "group": null,

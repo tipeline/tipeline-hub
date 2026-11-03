@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/stripe-payments.yml",
+  "file": "workflows/stripe-payments.yml",
   "checksum": "sha256:facd629a561881e8e50c6975348f7d0788bbc146db6b5c70dca9cb5ba188c24a",
   "image": "images/stripe-payments.png",
   "group": null,

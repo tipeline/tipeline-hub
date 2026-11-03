@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.1",
   "updatedAt": "2026-10-26T03:31:42Z",
-  "file": "tasks/sheets-rows.yml",
+  "file": "workflows/sheets-rows.yml",
   "checksum": "sha256:fd9a36906fecd76af8f44df2b57e1be9fd52c601816efc7fb3668dd4ea2f2233",
   "image": "images/sheets-rows.png",
   "group": null,

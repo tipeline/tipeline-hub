@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/notion-database-rows.yml",
+  "file": "workflows/notion-database-rows.yml",
   "checksum": "sha256:b233800607b915dff63d3a29f2bd7ea3d6c67422f870e30d0477d0eb4a1af01a",
   "image": "images/notion-database-rows.png",
   "group": null,

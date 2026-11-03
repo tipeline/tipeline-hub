@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/outlook-unread-emails.yml",
+  "file": "workflows/outlook-unread-emails.yml",
   "checksum": "sha256:4b83f1cbff8c99c4570307c1f963598d4bef165e345191f141385cf8fef04460",
   "image": "images/outlook-unread-emails.png",
   "group": null,

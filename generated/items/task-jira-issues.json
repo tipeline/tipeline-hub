@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/jira-issues.yml",
+  "file": "workflows/jira-issues.yml",
   "checksum": "sha256:ab6196789da17185dc54ea0491f12c7db4f3f9e0f801ee6f08f61f6159d869f7",
   "image": "images/jira-issues.png",
   "group": null,

@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/excel-rows.yml",
+  "file": "workflows/excel-rows.yml",
   "checksum": "sha256:e9c91c0017c4ba3bf6a0870695fb2ef37c311e1d3afc8b6bf17ff4b20ac510c1",
   "image": "images/excel-rows.png",
   "group": null,

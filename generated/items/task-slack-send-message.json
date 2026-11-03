@@ -7,7 +7,7 @@
   "author": "Tipeline",
   "version": "1.0.0",
   "updatedAt": "2026-10-26T07:32:42Z",
-  "file": "tasks/slack-send-message.yml",
+  "file": "workflows/slack-send-message.yml",
   "checksum": "sha256:c95602b99fd7ba907f3ac42d175ab269dc25bb27663eacd15dd6d34277955b51",
   "image": "images/slack-send-message.png",
   "group": null,
