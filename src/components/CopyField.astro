@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  value: string;
+  label?: string;
+}
+const { value, label = 'Copy' } = Astro.props;
+---
+
+<span class="tl-copy-field" data-tl-copy={value}>
+  <span class="tl-copy-field__value">{value}</span>
+  <button type="button" class="tl-copy-field__button" aria-label={label}>
+    <Icon name="copy" size={14} />
+    <Icon name="check" size={14} />
+  </button>
+  <span class="visually-hidden" role="status" aria-live="polite"></span>
+</span>

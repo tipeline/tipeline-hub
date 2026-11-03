@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { TYPE_PLURALS, items, type ItemType } from '../lib/catalog';
+
+const types = (Object.keys(TYPE_PLURALS) as ItemType[])
+  .map((type) => ({ type, label: TYPE_PLURALS[type], count: items.filter((i) => i.type === type).length }))
+  .filter((t) => t.count > 0);
+const sorted = [...items].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<Base title="Browse" description="Every workflow, app and plugin on the Tipeline hub.">
+  <div class="tl-browse" data-tl-browse>
+    <h1 class="tl-page-title">Browse</h1>
+    <form class="tl-browse__form" action="/browse" method="get" role="search">
+      <label class="visually-hidden" for="tl-browse-search">Search the hub</label>
+      <div class="tl-search-hero__box tl-browse__box">
+        <Icon name="search" size={18} />
+        <input
+          id="tl-browse-search"
+          class="tl-search-hero__input"
+          type="search"
+          name="keys"
+          placeholder="Search by name, description or tag"
+          autocomplete="off"
+          data-tl-search-shortcut
+        />
+      </div>
+    </form>
+    <div class="tl-browse__filters">
+      <div class="tl-search-hero__types tl-browse__types">
+        <a class="tl-type-chip tl-type-chip--pill" href="/browse" data-tl-type="">
+          <span>All</span><span class="tl-type-chip__count">{items.length}</span>
+        </a>
+        {
+          types.map((t) => (
+            <a class="tl-type-chip tl-type-chip--pill" href={`/browse?type=${t.type}`} data-tl-type={t.type}>
+              <span>{t.label}</span>
+              <span class="tl-type-chip__count">{t.count}</span>
+            </a>
+          ))
+        }
+      </div>
+      <span class="tl-browse__count" data-tl-count aria-live="polite">{items.length} items</span>
+    </div>
+    <div class="tl-grid tl-grid--items">
+      {sorted.map((item) => <ItemCard item={item} searchable />)}
+    </div>
+    <p class="tl-empty" data-tl-empty hidden>Nothing matches. Try fewer or different words.</p>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/search.ts';
+  import '../scripts/browse.ts';
+</script>

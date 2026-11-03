@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import type { Collection } from '../lib/catalog';
+interface Props {
+  collection: Collection;
+}
+const { collection } = Astro.props;
+const count = collection.members.length;
+const shown = collection.members.slice(0, 5);
+---
+
+<a class="tl-collection-card" href={`/collections/${collection.id}`}>
+  <span class="tl-collection-card__meta">
+    <Icon name="layers" />
+    Collection · {count} {count === 1 ? 'item' : 'items'}
+  </span>
+  <span class="tl-collection-card__name">{collection.name}</span>
+  <span class="tl-collection-card__summary">{collection.summary}</span>
+  <span class="tl-collection-card__members">
+    {shown.map((member) => <span class="tl-chip tl-chip--default">{member.name}</span>)}
+    {count > shown.length && <span class="tl-chip tl-chip--muted">+{count - shown.length} more</span>}
+  </span>
+</a>

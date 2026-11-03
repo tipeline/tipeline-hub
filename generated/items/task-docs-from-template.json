@@ -1,0 +1,129 @@
+{
+  "type": "task",
+  "identifier": "docs-from-template",
+  "name": "Docs: New document from a Google Docs template",
+  "summary": "Makes a new Google Doc from a template document by filling in its {{ placeholders }}, such as a proposal, letter, invoice or contract. Returns the new document's link, which placeholders were filled, any the values didn't cover, and a summary.",
+  "description": "Makes a new Google Doc from a template document by filling in its {{ placeholders }},\nsuch as a proposal, letter, invoice or contract. Returns the new document's link, which\nplaceholders were filled, any the values didn't cover, and a summary.\n\nThe template is copied and never changed. Write placeholders in it as {{ name }} or\n{{name}}. Needs the Google Docs plugin (group googledocs) from the hub, Google OAuth2\ncredentials in GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally a\nglobal variable \"googleDocsToken\" (type OAuth Token) so you only sign in once.",
+  "author": "Tipeline",
+  "version": "1.0.1",
+  "updatedAt": "2026-10-26T03:31:42Z",
+  "file": "tasks/docs-from-template.yml",
+  "checksum": "sha256:b7529d66e57ca9407c8b115c2394f6aee58be25f4d2135b13f659fb29ba004eb",
+  "image": "images/docs-from-template.png",
+  "group": null,
+  "tags": [
+    "docs",
+    "google-docs",
+    "template",
+    "document",
+    "proposal",
+    "letter",
+    "contract",
+    "mail-merge",
+    "google"
+  ],
+  "inputs": [
+    {
+      "name": "template",
+      "type": "string",
+      "label": "Template",
+      "description": "The template document's link (copy it from the address bar) or its ID.",
+      "required": true
+    },
+    {
+      "name": "values",
+      "type": "object",
+      "label": "Values",
+      "description": "What goes in each placeholder, by name, e.g. { \"customer\": \"Ana Pérez\", \"total\": \"$1,200\" }.",
+      "required": true
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "label": "Title",
+      "description": "The new document's title, e.g. Proposal for Ana Pérez. Empty = \"Copy of\" the template's title.",
+      "required": false
+    },
+    {
+      "name": "folder",
+      "type": "string",
+      "label": "Folder",
+      "description": "Drive folder link or ID to put it in. Empty = next to the template.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "The new document's title and link, and any placeholders left unfilled.",
+      "required": false
+    },
+    {
+      "name": "url",
+      "type": "string",
+      "label": "Document link",
+      "description": "Link to the new document.",
+      "required": false
+    },
+    {
+      "name": "missing",
+      "type": "array",
+      "label": "Not in the template",
+      "description": "Values whose placeholder wasn't found in the template, usually a misspelt name.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "googledocs",
+      "identifier": "google-docs"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "oauth2",
+      "label": "accounts.google.com"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_ID"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_SECRET"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "docs-from-template.yml",
+      "size": 4284,
+      "text": "version: 1.0.1\nname: 'Docs: New document from a Google Docs template'\ndescription: |\n  Makes a new Google Doc from a template document by filling in its {{ placeholders }},\n  such as a proposal, letter, invoice or contract. Returns the new document's link, which\n  placeholders were filled, any the values didn't cover, and a summary.\n\n  The template is copied and never changed. Write placeholders in it as {{ name }} or\n  {{name}}. Needs the Google Docs plugin (group googledocs) from the hub, Google OAuth2\n  credentials in GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally a\n  global variable \"googleDocsToken\" (type OAuth Token) so you only sign in once.\nauthor: Tipeline\ntags: [docs, google-docs, template, document, proposal, letter, contract, mail-merge, google]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: template\n      label: Template\n      description: The template document's link (copy it from the address bar) or its ID.\n      value: ''\n      required: true\n      visibility: public\n    - type: object\n      name: values\n      label: Values\n      description: 'What goes in each placeholder, by name, e.g. { \"customer\": \"Ana Pérez\", \"total\": \"$1,200\" }.'\n      value: {}\n      required: true\n      visibility: public\n    - type: string\n      name: title\n      label: Title\n      description: The new document's title, e.g. Proposal for Ana Pérez. Empty = \"Copy of\" the template's title.\n      value: ''\n      visibility: public\n    - type: string\n      name: folder\n      label: Folder\n      description: Drive folder link or ID to put it in. Empty = next to the template.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: The new document's title and link, and any placeholders left unfilled.\n      value: ''\n      visibility: public\n      output: true\n    - type: string\n      name: url\n      label: Document link\n      description: Link to the new document.\n      value: ''\n      visibility: public\n      output: true\n    - type: array\n      name: missing\n      label: Not in the template\n      description: Values whose placeholder wasn't found in the template, usually a misspelt name.\n      value: []\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: googleToken, value: {}, visibility: private }\n    - { type: object, name: doc, value: {}, visibility: private }\n\n  actions:\n    - group: api\n      name: auth\n      label: Sign in to Google\n      params:\n        type: oauth2\n        clientId: '{{ _env.GOOGLE_CLIENT_ID }}'\n        clientSecret: '{{ _env.GOOGLE_CLIENT_SECRET }}'\n        scopes:\n          - 'https://www.googleapis.com/auth/documents'\n          - 'https://www.googleapis.com/auth/drive'\n        authEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth'\n        tokenEndpoint: 'https://oauth2.googleapis.com/token'\n        token: '{= _global.googleDocsToken =}'\n      destination: googleToken\n\n    # Keeps the sign-in for next time. Skipped (not failed) when the global\n    # variable doesn't exist.\n    - group: variable\n      name: set\n      label: Remember the sign-in\n      onError: continue\n      params:\n        name: _global.googleDocsToken\n        value: '{= googleToken =}'\n\n    - group: googledocs\n      name: fillTemplate\n      params:\n        accessToken: '{{ googleToken.access_token }}'\n        templateId: '{{ template }}'\n        values: '{= values =}'\n        title: '{{ title }}'\n        folderId: '{{ folder }}'\n      destination: doc\n\n    - group: variable\n      name: set\n      params:\n        name: url\n        value: '{{ doc.url }}'\n    - group: variable\n      name: set\n      params:\n        name: missing\n        value: '{= doc.missing =}'\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const filled = Object.values(doc.replacements).reduce((sum, n) => sum + n, 0);\n          let summary = `Made \"${doc.title}\" (${doc.url}) with ${filled} placeholder${filled === 1 ? '' : 's'} filled.`;\n          if (doc.missing.length) summary += ` Not found in the template: ${doc.missing.join(', ')}.`;\n          return summary;\n        context:\n          doc: '{= doc =}'\n      destination: summary\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "repo": null,
+  "deprecated": null
+}

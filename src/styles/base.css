@@ -1,0 +1,107 @@
+/**
+ * Element defaults.
+ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tl-bg);
+  color: var(--tl-text-1);
+  font-family: var(--tl-font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--tl-link);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--tl-link-hover);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--tl-focus);
+  border-radius: 4px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--tl-mono);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--tl-hairline);
+}
+
+::selection {
+  background: rgba(94, 106, 210, 0.2);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  word-wrap: normal;
+}
+.visually-hidden.focusable:is(:active, :focus) {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible;
+  clip: auto;
+}
+
+.skip-link:focus {
+  position: absolute !important;
+  z-index: 50;
+  top: 8px;
+  left: 8px;
+  padding: 8px 12px;
+  background: var(--tl-bg);
+  border: 1px solid var(--tl-hairline-strong);
+  border-radius: var(--tl-radius-control);
+}
+
+/* Mono for versions, counts, checksums, keyboard hints. */
+.tl-mono {
+  font-family: var(--tl-mono);
+}

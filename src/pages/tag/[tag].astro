@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { itemsWithTag, tagCounts } from '../../lib/catalog';
+
+export const getStaticPaths = (() =>
+  tagCounts().map(({ tag }) => ({
+    params: { tag: tag.replace(/ /g, '-') },
+    props: { label: tag },
+  }))) satisfies GetStaticPaths;
+
+const { label } = Astro.props as { label: string };
+---
+
+<Base title={`#${label}`} description={`Tipeline hub items tagged ${label}.`}>
+  <h1 class="tl-page-title">#{label}</h1>
+  <div class="tl-grid tl-grid--items">
+    {itemsWithTag(label).map((item) => <ItemCard item={item} />)}
+  </div>
+</Base>

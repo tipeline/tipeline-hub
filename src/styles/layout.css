@@ -1,0 +1,70 @@
+/**
+ * Page layout: content width, page stacks and listing grids.
+ */
+.tl-container {
+  max-width: var(--tl-content-width);
+  margin-inline: auto;
+  padding-inline: var(--tl-gutter);
+}
+
+.tl-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.tl-page__main {
+  flex: 1 0 auto;
+}
+.tl-page__body {
+  padding-block: 24px 64px;
+}
+.tl-page__body .tl-breadcrumb {
+  margin-bottom: 24px;
+}
+.tl-page__body > .tl-page-title {
+  margin-bottom: 28px;
+}
+
+/* Front page: full-bleed hero, then a 64px stack of sections. */
+.tl-home__sections {
+  padding-block: 56px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+.tl-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Listing grids. */
+.tl-grid {
+  display: grid;
+  gap: 16px;
+}
+.tl-grid--items {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+.tl-grid--collections {
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+.tl-grid--tiles {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+.tl-grid > * {
+  min-width: 0;
+}
+
+/* Page title for generic pages (Browse, Collections, sign in…). */
+.tl-page-title {
+  font-size: 34px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.tl-empty {
+  color: var(--tl-text-2);
+  font-size: 14px;
+}

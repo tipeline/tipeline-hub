@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import CollectionCard from '../../components/CollectionCard.astro';
+import { getCollections } from '../../lib/catalog';
+
+const collections = await getCollections();
+---
+
+<Base title="Collections" description="Sets of Tipeline plugins and workflows that go together.">
+  <h1 class="tl-page-title">Collections</h1>
+  <div class="tl-grid tl-grid--collections">
+    {collections.map((collection) => <CollectionCard collection={collection} />)}
+  </div>
+</Base>

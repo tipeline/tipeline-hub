@@ -1,0 +1,25 @@
+---
+import type { Variable } from '../lib/catalog';
+interface Props {
+  rows: Variable[];
+}
+const { rows } = Astro.props;
+---
+
+{
+  rows.length ? (
+    <ul class="tl-variables">
+      {rows.map((row) => (
+        <li class="tl-variables__row" title={row.description || undefined}>
+          <span>
+            {row.label || row.name}
+            {row.required && <span class="tl-variables__required"> · required</span>}
+          </span>
+          <span class="tl-variables__type">{row.type}</span>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="tl-variables__empty">None</p>
+  )
+}

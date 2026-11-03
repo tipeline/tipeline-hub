@@ -1,0 +1,43 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ItemPage from '../../../components/ItemPage.astro';
+import { TYPE_SLUGS, formatSize, items, type Item } from '../../../lib/catalog';
+
+export const getStaticPaths = (() =>
+  items.map((item) => ({
+    params: { type: TYPE_SLUGS[item.type], id: item.identifier },
+    props: { item },
+  }))) satisfies GetStaticPaths;
+
+const { item } = Astro.props as { item: Item };
+const fileId = (name: string) => `file-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<ItemPage item={item} tab="source">
+  {
+    item.source.length > 1 && (
+      <ul class="tl-item__files">
+        {item.source.map((file) => (
+          <li>
+            <a class="tl-mono" href={`#${fileId(file.name)}`}>
+              {file.name}
+            </a>
+            <span>{formatSize(file.size)}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    item.source.map((file) => (
+      <div class="tl-item__source" id={fileId(file.name)}>
+        <div class="tl-item__source-name tl-mono">{file.name}</div>
+        {file.text !== null ? (
+          <pre><code>{file.text}</code></pre>
+        ) : (
+          <p class="tl-empty tl-item__source-empty">Binary or large file ({formatSize(file.size)}), not shown.</p>
+        )}
+      </div>
+    ))
+  }
+</ItemPage>

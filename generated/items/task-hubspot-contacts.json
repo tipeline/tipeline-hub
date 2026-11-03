@@ -1,0 +1,101 @@
+{
+  "type": "task",
+  "identifier": "hubspot-contacts",
+  "name": "HubSpot: Contacts matching a search",
+  "summary": "HubSpot CRM contacts matching a name, email or company search, optionally only in one lifecycle stage (lead, customer...). Returns each contact's name, email, company, phone, stage and link, how many there are, and a summary.",
+  "description": "HubSpot CRM contacts matching a name, email or company search, optionally only in one\nlifecycle stage (lead, customer...). Returns each contact's name, email, company, phone,\nstage and link, how many there are, and a summary.\n\nNeeds the HubSpot plugin (group hubspot) from the hub and a private app token with\ncrm.objects.contacts.read in HUBSPOT_TOKEN (~/Tipeline/.env).",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-10-26T07:32:42Z",
+  "file": "tasks/hubspot-contacts.yml",
+  "checksum": "sha256:493330c3203e202c7b38107121f7dc254ba47520df8a75fe63b95f7b8161a8ff",
+  "image": "images/hubspot-contacts.png",
+  "group": null,
+  "tags": [
+    "hubspot",
+    "contacts",
+    "crm",
+    "leads",
+    "customers",
+    "people",
+    "sales",
+    "prospects"
+  ],
+  "inputs": [
+    {
+      "name": "search",
+      "type": "string",
+      "label": "Search",
+      "description": "Words in a contact's name, email, phone or company. Empty = all contacts.",
+      "required": false
+    },
+    {
+      "name": "stage",
+      "type": "string",
+      "label": "Lifecycle stage",
+      "description": "Only contacts in this stage, e.g. lead, marketingqualifiedlead, opportunity, customer. Empty = any.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "How many contacts matched and their most common companies.",
+      "required": false
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "label": "Contacts",
+      "description": "Number of contacts found, at most 200.",
+      "required": false
+    },
+    {
+      "name": "contacts",
+      "type": "array",
+      "label": "Contacts",
+      "description": "Each contact with id, name, email, company, phone, stage, updatedAt and url, most recently changed first.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "hubspot",
+      "identifier": "hubspot"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "env",
+      "label": "HUBSPOT_TOKEN"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "hubspot-contacts.yml",
+      "size": 3975,
+      "text": "version: 1.0.0\nname: 'HubSpot: Contacts matching a search'\ndescription: |\n  HubSpot CRM contacts matching a name, email or company search, optionally only in one\n  lifecycle stage (lead, customer...). Returns each contact's name, email, company, phone,\n  stage and link, how many there are, and a summary.\n\n  Needs the HubSpot plugin (group hubspot) from the hub and a private app token with\n  crm.objects.contacts.read in HUBSPOT_TOKEN (~/Tipeline/.env).\nauthor: Tipeline\ntags: [hubspot, contacts, crm, leads, customers, people, sales, prospects]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: search\n      label: Search\n      description: Words in a contact's name, email, phone or company. Empty = all contacts.\n      value: ''\n      visibility: public\n    - type: string\n      name: stage\n      label: Lifecycle stage\n      description: Only contacts in this stage, e.g. lead, marketingqualifiedlead, opportunity, customer. Empty = any.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: How many contacts matched and their most common companies.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: count\n      label: Contacts\n      description: Number of contacts found, at most 200.\n      value: 0\n      visibility: public\n      output: true\n    - type: array\n      name: contacts\n      label: Contacts\n      description: Each contact with id, name, email, company, phone, stage, updatedAt and url, most recently changed first.\n      value: []\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: filters, value: {}, visibility: private }\n    - { type: array, name: found, value: [], visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    - group: script\n      name: runScript\n      label: Build the filters\n      params:\n        code: |\n          return stage.trim() ? { lifecyclestage: stage.trim().toLowerCase().replace(/\\s+/g, '') } : {};\n        context:\n          stage: '{{ stage }}'\n      destination: filters\n\n    - group: hubspot\n      name: searchContacts\n      params:\n        token: '{{ _env.HUBSPOT_TOKEN }}'\n        query: '{{ search }}'\n        filters: '{= filters =}'\n        properties: email, firstname, lastname, company, phone, lifecyclestage, lastmodifieddate\n        maxResults: 200\n      destination: found\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const contacts = found.map((c) => ({\n            id: c.id,\n            name: [c.firstname, c.lastname].filter(Boolean).join(' '),\n            email: c.email ?? '',\n            company: c.company ?? '',\n            phone: c.phone ?? '',\n            stage: c.lifecyclestage ?? '',\n            updatedAt: c.updatedAt,\n            url: `https://app.hubspot.com/contacts/_/record/0-1/${c.id}`,\n          }));\n          const counts = {};\n          for (const c of contacts) if (c.company) counts[c.company] = (counts[c.company] ?? 0) + 1;\n          const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([co, n]) => `${co} (${n})`);\n          const summary = contacts.length === 0\n            ? 'No contacts match.'\n            : `${contacts.length}${contacts.length === 200 ? '+' : ''} contact${contacts.length === 1 ? '' : 's'}` +\n              (top.length ? `, mostly at ${top.join(', ')}` : '') + '.';\n          return { contacts, count: contacts.length, summary };\n        context:\n          found: '{= found =}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: contacts\n        value: '{= result.contacts =}'\n    - group: variable\n      name: set\n      params:\n        name: count\n        value: '{= result.count =}'\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "repo": null,
+  "deprecated": null
+}

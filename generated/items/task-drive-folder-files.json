@@ -1,0 +1,113 @@
+{
+  "type": "task",
+  "identifier": "drive-folder-files",
+  "name": "Drive: Files in a Google Drive folder",
+  "summary": "Lists the files in a Google Drive folder, newest first, or your most recently changed files anywhere in Drive. Returns each file's name, type, size, last change and link, how many there are, and a summary.",
+  "description": "Lists the files in a Google Drive folder, newest first, or your most recently changed\nfiles anywhere in Drive. Returns each file's name, type, size, last change and link, how\nmany there are, and a summary.\n\nNeeds the Google Drive plugin (group googledrive) from the hub, Google OAuth2\ncredentials in GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally\na global variable \"googleDriveToken\" (type OAuth Token) so you only sign in once. Subfolders are\nlisted but not opened.",
+  "author": "Tipeline",
+  "version": "1.0.1",
+  "updatedAt": "2026-10-26T03:31:42Z",
+  "file": "tasks/drive-folder-files.yml",
+  "checksum": "sha256:27df0926142a07e6b531a973600e5881915a854c8d6a4e526d7e79c85e19d913",
+  "image": "images/drive-folder-files.png",
+  "group": null,
+  "tags": [
+    "drive",
+    "google-drive",
+    "files",
+    "folder",
+    "documents",
+    "recent",
+    "google"
+  ],
+  "inputs": [
+    {
+      "name": "folder",
+      "type": "string",
+      "label": "Folder",
+      "description": "The folder's link (copy it from the address bar) or its ID. Empty = anywhere in Drive.",
+      "required": false
+    },
+    {
+      "name": "nameContains",
+      "type": "string",
+      "label": "Name contains",
+      "description": "Only files whose name contains this, e.g. invoice. Empty = all files.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "How many files there are, how much space they take and which changed last.",
+      "required": false
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "label": "Files",
+      "description": "Number of files and folders found, at most 100.",
+      "required": false
+    },
+    {
+      "name": "files",
+      "type": "array",
+      "label": "Files",
+      "description": "Each file, newest change first, with name, type, folder, size in bytes, modifiedTime and webViewLink.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "googledrive",
+      "identifier": "google-drive"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "oauth2",
+      "label": "accounts.google.com"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_ID"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_SECRET"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "drive-folder-files.yml",
+      "size": 4816,
+      "text": "version: 1.0.1\nname: 'Drive: Files in a Google Drive folder'\ndescription: |\n  Lists the files in a Google Drive folder, newest first, or your most recently changed\n  files anywhere in Drive. Returns each file's name, type, size, last change and link, how\n  many there are, and a summary.\n\n  Needs the Google Drive plugin (group googledrive) from the hub, Google OAuth2\n  credentials in GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally\n  a global variable \"googleDriveToken\" (type OAuth Token) so you only sign in once. Subfolders are\n  listed but not opened.\nauthor: Tipeline\ntags: [drive, google-drive, files, folder, documents, recent, google]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: folder\n      label: Folder\n      description: The folder's link (copy it from the address bar) or its ID. Empty = anywhere in Drive.\n      value: ''\n      visibility: public\n    - type: string\n      name: nameContains\n      label: Name contains\n      description: Only files whose name contains this, e.g. invoice. Empty = all files.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: How many files there are, how much space they take and which changed last.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: count\n      label: Files\n      description: Number of files and folders found, at most 100.\n      value: 0\n      visibility: public\n      output: true\n    - type: array\n      name: files\n      label: Files\n      description: Each file, newest change first, with name, type, folder, size in bytes, modifiedTime and webViewLink.\n      value: []\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: googleToken, value: {}, visibility: private }\n    - { type: array, name: found, value: [], visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    - group: api\n      name: auth\n      label: Sign in to Google\n      params:\n        type: oauth2\n        clientId: '{{ _env.GOOGLE_CLIENT_ID }}'\n        clientSecret: '{{ _env.GOOGLE_CLIENT_SECRET }}'\n        scopes:\n          - 'https://www.googleapis.com/auth/drive'\n        authEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth'\n        tokenEndpoint: 'https://oauth2.googleapis.com/token'\n        token: '{= _global.googleDriveToken =}'\n      destination: googleToken\n\n    # Keeps the sign-in for next time. Skipped (not failed) when the global\n    # variable doesn't exist.\n    - group: variable\n      name: set\n      label: Remember the sign-in\n      onError: continue\n      params:\n        name: _global.googleDriveToken\n        value: '{= googleToken =}'\n\n    - group: googledrive\n      name: listFiles\n      params:\n        accessToken: '{{ googleToken.access_token }}'\n        folderId: '{{ folder }}'\n        nameContains: '{{ nameContains }}'\n        maxResults: 100\n      destination: found\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const kind = (m) => {\n            if (m === 'application/vnd.google-apps.folder') return 'folder';\n            if (m.startsWith('application/vnd.google-apps.')) return `Google ${m.split('.').pop()}`;\n            return m;\n          };\n          const files = found.map((f) => ({\n            name: f.name, type: kind(f.mimeType), folder: f.folder, size: f.size,\n            modifiedTime: f.modifiedTime, webViewLink: f.webViewLink,\n          }));\n          const bytes = files.reduce((sum, f) => sum + (f.size ?? 0), 0);\n          const size = bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : bytes >= 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.round(bytes / 1e3)} KB`;\n          const where = folder ? 'in the folder' : 'in your Drive';\n          const filter = nameContains ? ` with \"${nameContains}\" in the name` : '';\n          const summary = files.length === 0\n            ? `No files ${where}${filter}.`\n            : `${files.length}${files.length === 100 ? '+' : ''} item${files.length === 1 ? '' : 's'} ${where}${filter}, ${size} in all; ` +\n              `last changed: \"${files[0].name}\" on ${String(files[0].modifiedTime).slice(0, 10)}.`;\n          return { files, count: files.length, summary };\n        context:\n          found: '{= found =}'\n          folder: '{{ folder }}'\n          nameContains: '{{ nameContains }}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: files\n        value: '{= result.files =}'\n    - group: variable\n      name: set\n      params:\n        name: count\n        value: '{= result.count =}'\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "repo": null,
+  "deprecated": null
+}

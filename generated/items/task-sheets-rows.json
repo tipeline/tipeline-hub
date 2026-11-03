@@ -1,0 +1,120 @@
+{
+  "type": "task",
+  "identifier": "sheets-rows",
+  "name": "Sheets: Rows from a Google Sheet",
+  "summary": "Reads the rows of one tab of a Google Sheet, using its first row as column names. Returns the rows as records, the column names, how many rows there are, and a summary. Other workflows can call it to read a sheet.",
+  "description": "Reads the rows of one tab of a Google Sheet, using its first row as column names.\nReturns the rows as records, the column names, how many rows there are, and a summary.\nOther workflows can call it to read a sheet.\n\nNeeds the Google Sheets plugin (group googlesheets) from the hub, Google OAuth2\ncredentials in GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally\na global variable \"googleSheetsToken\" (type OAuth Token) so you only sign in once. Each row has a\n_row field with its row number in the sheet.",
+  "author": "Tipeline",
+  "version": "1.0.1",
+  "updatedAt": "2026-10-26T03:31:42Z",
+  "file": "tasks/sheets-rows.yml",
+  "checksum": "sha256:fd9a36906fecd76af8f44df2b57e1be9fd52c601816efc7fb3668dd4ea2f2233",
+  "image": "images/sheets-rows.png",
+  "group": null,
+  "tags": [
+    "sheets",
+    "spreadsheet",
+    "google-sheets",
+    "rows",
+    "table",
+    "data",
+    "google"
+  ],
+  "inputs": [
+    {
+      "name": "spreadsheet",
+      "type": "string",
+      "label": "Spreadsheet",
+      "description": "The Google Sheet's link (copy it from the address bar) or its ID.",
+      "required": true
+    },
+    {
+      "name": "tab",
+      "type": "string",
+      "label": "Tab",
+      "description": "The tab to read, e.g. Orders. Empty = the first tab.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "How many rows and which columns the tab has.",
+      "required": false
+    },
+    {
+      "name": "rowCount",
+      "type": "number",
+      "label": "Rows",
+      "description": "Number of rows below the column names.",
+      "required": false
+    },
+    {
+      "name": "columns",
+      "type": "array",
+      "label": "Columns",
+      "description": "The column names from the first row, in order.",
+      "required": false
+    },
+    {
+      "name": "rows",
+      "type": "array",
+      "label": "Rows",
+      "description": "Each row as a record keyed by column name, plus _row (its row number in the sheet).",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "googlesheets",
+      "identifier": "google-sheets"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "oauth2",
+      "label": "accounts.google.com"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_ID"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_SECRET"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "sheets-rows.yml",
+      "size": 4595,
+      "text": "version: 1.0.1\nname: 'Sheets: Rows from a Google Sheet'\ndescription: |\n  Reads the rows of one tab of a Google Sheet, using its first row as column names.\n  Returns the rows as records, the column names, how many rows there are, and a summary.\n  Other workflows can call it to read a sheet.\n\n  Needs the Google Sheets plugin (group googlesheets) from the hub, Google OAuth2\n  credentials in GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally\n  a global variable \"googleSheetsToken\" (type OAuth Token) so you only sign in once. Each row has a\n  _row field with its row number in the sheet.\nauthor: Tipeline\ntags: [sheets, spreadsheet, google-sheets, rows, table, data, google]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: spreadsheet\n      label: Spreadsheet\n      description: The Google Sheet's link (copy it from the address bar) or its ID.\n      value: ''\n      required: true\n      visibility: public\n    - type: string\n      name: tab\n      label: Tab\n      description: The tab to read, e.g. Orders. Empty = the first tab.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: How many rows and which columns the tab has.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: rowCount\n      label: Rows\n      description: Number of rows below the column names.\n      value: 0\n      visibility: public\n      output: true\n    - type: array\n      name: columns\n      label: Columns\n      description: The column names from the first row, in order.\n      value: []\n      visibility: public\n      output: true\n    - type: array\n      name: rows\n      label: Rows\n      description: Each row as a record keyed by column name, plus _row (its row number in the sheet).\n      value: []\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: googleToken, value: {}, visibility: private }\n    - { type: object, name: info, value: {}, visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    - group: api\n      name: auth\n      label: Sign in to Google\n      params:\n        type: oauth2\n        clientId: '{{ _env.GOOGLE_CLIENT_ID }}'\n        clientSecret: '{{ _env.GOOGLE_CLIENT_SECRET }}'\n        scopes:\n          - 'https://www.googleapis.com/auth/spreadsheets'\n        authEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth'\n        tokenEndpoint: 'https://oauth2.googleapis.com/token'\n        token: '{= _global.googleSheetsToken =}'\n      destination: googleToken\n\n    # Keeps the sign-in for next time. Skipped (not failed) when the global\n    # variable doesn't exist.\n    - group: variable\n      name: set\n      label: Remember the sign-in\n      onError: continue\n      params:\n        name: _global.googleSheetsToken\n        value: '{= googleToken =}'\n\n    - group: googlesheets\n      name: getSpreadsheet\n      label: Read the spreadsheet's tabs\n      params:\n        accessToken: '{{ googleToken.access_token }}'\n        spreadsheetId: '{{ spreadsheet }}'\n      destination: info\n\n    - group: googlesheets\n      name: getRows\n      params:\n        accessToken: '{{ googleToken.access_token }}'\n        spreadsheetId: '{{ info.id }}'\n        range: '{{ tab }}'\n      destination: rows\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const name = tab || info.sheets[0]?.title;\n          if (tab && !info.sheets.some((s) => s.title === tab)) {\n            throw new Error(`\"${info.title}\" has no tab \"${tab}\". Tabs: ${info.sheets.map((s) => s.title).join(', ')}`);\n          }\n          const columns = rows.length ? Object.keys(rows[0]).filter((k) => k !== '_row') : [];\n          const summary = rows.length === 0\n            ? `The \"${name}\" tab of \"${info.title}\" has no rows.`\n            : `The \"${name}\" tab of \"${info.title}\" has ${rows.length} row${rows.length === 1 ? '' : 's'} ` +\n              `with the columns ${columns.join(', ')}.`;\n          return { columns, rowCount: rows.length, summary };\n        context:\n          rows: '{= rows =}'\n          info: '{= info =}'\n          tab: '{{ tab }}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: columns\n        value: '{= result.columns =}'\n    - group: variable\n      name: set\n      params:\n        name: rowCount\n        value: '{= result.rowCount =}'\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "repo": null,
+  "deprecated": null
+}

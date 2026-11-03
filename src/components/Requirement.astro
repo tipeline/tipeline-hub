@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  icon: string;
+  text?: string;
+  linkText?: string;
+  linkUrl?: string;
+}
+const { icon, text, linkText, linkUrl } = Astro.props;
+---
+
+<div class="tl-requirement">
+  <Icon name={icon} size={18} stroke={1.75} />
+  <span>
+    {linkText && (linkUrl ? <a href={linkUrl}>{linkText}</a> : linkText)}
+    {text}
+  </span>
+</div>

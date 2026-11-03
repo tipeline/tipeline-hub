@@ -1,0 +1,77 @@
+/**
+ * Design tokens. Same values as the Tipeline docs site and Desktop app.
+ * Light first; dark follows the system setting unless the header toggle has
+ * set data-theme on <html> (see src/layouts/Base.astro).
+ */
+:root {
+  color-scheme: light dark;
+
+  --tl-text-1: #08090a;      /* body text, headings, primary button background */
+  --tl-text-2: #5c6067;      /* secondary text, passes 4.5:1 on every surface */
+  --tl-on-text-1: #ffffff;   /* text on a --tl-text-1 background */
+  --tl-accent: #5e6ad2;      /* accent, used sparingly */
+  --tl-link: #4f5bc4;
+  --tl-link-hover: #3a45a8;
+  --tl-bg: #ffffff;
+  --tl-surface-2: #f7f8f8;   /* hero band, screenshots, publish band, code blocks */
+  --tl-surface-3: #f4f5f6;   /* chips, tags, icon tiles, inline code */
+  --tl-surface-4: #f0f1f2;   /* copy button, selected states */
+  --tl-hairline: rgba(8, 9, 10, 0.08);
+  --tl-hairline-strong: rgba(8, 9, 10, 0.14);
+  --tl-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 24px 64px -16px rgba(0, 0, 0, 0.16);
+  --tl-focus: 0 0 0 3px rgba(94, 106, 210, 0.35);
+
+  --tl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --tl-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --tl-radius-card: 14px;
+  --tl-radius-panel: 12px;
+  --tl-radius-control: 8px;
+  --tl-radius-chip: 6px;
+
+  --tl-content-width: 1200px;
+  --tl-gutter: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --tl-text-1: #f7f8f8;
+    --tl-text-2: #8a8f98;
+    --tl-on-text-1: #08090a;
+    --tl-accent: #828fff;
+    --tl-link: #9ba5ff;
+    --tl-link-hover: #b8bfff;
+    --tl-bg: #08090a;
+    --tl-surface-2: #141516;
+    --tl-surface-3: #1c1d1f;
+    /* Not defined in the docs theme; one step above surface-3. */
+    --tl-surface-4: #232427;
+    --tl-hairline: rgba(255, 255, 255, 0.07);
+    --tl-hairline-strong: rgba(255, 255, 255, 0.12);
+    --tl-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 32px 96px -24px rgba(0, 0, 0, 0.9);
+    --tl-focus: 0 0 0 3px rgba(130, 143, 255, 0.4);
+  }
+}
+
+/* Explicit choice from the header toggle. Same values as the block above. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --tl-text-1: #f7f8f8;
+  --tl-text-2: #8a8f98;
+  --tl-on-text-1: #08090a;
+  --tl-accent: #828fff;
+  --tl-link: #9ba5ff;
+  --tl-link-hover: #b8bfff;
+  --tl-bg: #08090a;
+  --tl-surface-2: #141516;
+  --tl-surface-3: #1c1d1f;
+  /* Not defined in the docs theme; one step above surface-3. */
+  --tl-surface-4: #232427;
+  --tl-hairline: rgba(255, 255, 255, 0.07);
+  --tl-hairline-strong: rgba(255, 255, 255, 0.12);
+  --tl-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04), 0 32px 96px -24px rgba(0, 0, 0, 0.9);
+  --tl-focus: 0 0 0 3px rgba(130, 143, 255, 0.4);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}

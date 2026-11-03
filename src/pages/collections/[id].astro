@@ -1,0 +1,32 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import { getCollections, type Collection } from '../../lib/catalog';
+
+export const getStaticPaths = (async () =>
+  (await getCollections()).map((collection) => ({
+    params: { id: collection.id },
+    props: { collection },
+  }))) satisfies GetStaticPaths;
+
+const { collection } = Astro.props as { collection: Collection };
+const count = collection.members.length;
+---
+
+<Base title={collection.name} description={collection.summary}>
+  <article class="tl-collection">
+    <header class="tl-collection__header">
+      <span class="tl-collection__meta">
+        <Icon name="layers" />
+        Collection · {count} {count === 1 ? 'item' : 'items'}
+      </span>
+      <h1 class="tl-page-title">{collection.name}</h1>
+      <p class="tl-collection__summary">{collection.summary}</p>
+    </header>
+    <div class="tl-grid tl-grid--items">
+      {collection.members.map((item) => <ItemCard item={item} />)}
+    </div>
+  </article>
+</Base>

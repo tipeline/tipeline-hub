@@ -1,0 +1,121 @@
+{
+  "type": "task",
+  "identifier": "jira-issues",
+  "name": "Jira: Issues matching a JQL search",
+  "summary": "Jira issues matching a JQL search, or the unresolved issues of a project when no JQL is given. Returns each issue's key, summary, status, assignee, priority and link, counts by status, how many there are, and a summary.",
+  "description": "Jira issues matching a JQL search, or the unresolved issues of a project when no JQL is\ngiven. Returns each issue's key, summary, status, assignee, priority and link, counts by\nstatus, how many there are, and a summary.\n\nNeeds the Jira plugin (group jira) from the hub, and JIRA_SITE_URL, JIRA_EMAIL and\nJIRA_API_TOKEN in ~/Tipeline/.env (an API token from\nid.atlassian.com/manage-profile/security/api-tokens).",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-10-26T07:32:42Z",
+  "file": "tasks/jira-issues.yml",
+  "checksum": "sha256:ab6196789da17185dc54ea0491f12c7db4f3f9e0f801ee6f08f61f6159d869f7",
+  "image": "images/jira-issues.png",
+  "group": null,
+  "tags": [
+    "jira",
+    "issues",
+    "tickets",
+    "bugs",
+    "backlog",
+    "sprint",
+    "jql",
+    "atlassian",
+    "tasks"
+  ],
+  "inputs": [
+    {
+      "name": "project",
+      "type": "string",
+      "label": "Project",
+      "description": "A project key, e.g. WEB. Used when JQL is empty.",
+      "required": false
+    },
+    {
+      "name": "jql",
+      "type": "string",
+      "label": "JQL",
+      "description": "A Jira search, e.g. assignee = currentUser() AND resolution = Unresolved. Overrides Project.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "How many issues matched and how they split by status.",
+      "required": false
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "label": "Issues",
+      "description": "Number of issues found, at most 200.",
+      "required": false
+    },
+    {
+      "name": "byStatus",
+      "type": "object",
+      "label": "By status",
+      "description": "Number of issues in each status, e.g. { \"To Do\": 4, \"In Progress\": 2 }.",
+      "required": false
+    },
+    {
+      "name": "issues",
+      "type": "array",
+      "label": "Issues",
+      "description": "Each issue with key, summary, status, assignee, priority, updated and url.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "jira",
+      "identifier": "jira"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "basic",
+      "label": ""
+    },
+    {
+      "type": "env",
+      "label": "JIRA_EMAIL"
+    },
+    {
+      "type": "env",
+      "label": "JIRA_API_TOKEN"
+    },
+    {
+      "type": "env",
+      "label": "JIRA_SITE_URL"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "jira-issues.yml",
+      "size": 4262,
+      "text": "version: 1.0.0\nname: 'Jira: Issues matching a JQL search'\ndescription: |\n  Jira issues matching a JQL search, or the unresolved issues of a project when no JQL is\n  given. Returns each issue's key, summary, status, assignee, priority and link, counts by\n  status, how many there are, and a summary.\n\n  Needs the Jira plugin (group jira) from the hub, and JIRA_SITE_URL, JIRA_EMAIL and\n  JIRA_API_TOKEN in ~/Tipeline/.env (an API token from\n  id.atlassian.com/manage-profile/security/api-tokens).\nauthor: Tipeline\ntags: [jira, issues, tickets, bugs, backlog, sprint, jql, atlassian, tasks]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: project\n      label: Project\n      description: A project key, e.g. WEB. Used when JQL is empty.\n      value: ''\n      visibility: public\n    - type: string\n      name: jql\n      label: JQL\n      description: A Jira search, e.g. assignee = currentUser() AND resolution = Unresolved. Overrides Project.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: How many issues matched and how they split by status.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: count\n      label: Issues\n      description: Number of issues found, at most 200.\n      value: 0\n      visibility: public\n      output: true\n    - type: object\n      name: byStatus\n      label: By status\n      description: 'Number of issues in each status, e.g. { \"To Do\": 4, \"In Progress\": 2 }.'\n      value: {}\n      visibility: public\n      output: true\n    - type: array\n      name: issues\n      label: Issues\n      description: Each issue with key, summary, status, assignee, priority, updated and url.\n      value: []\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: string, name: jiraAuth, value: '', visibility: private }\n    - { type: string, name: search, value: '', visibility: private }\n    - { type: array, name: found, value: [], visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    - group: script\n      name: runScript\n      label: Build the search\n      params:\n        code: |\n          if (jql.trim()) return jql.trim();\n          if (!project.trim()) throw new Error('Pass a project key or a JQL search.');\n          return `project = \"${project.trim()}\" AND resolution = Unresolved ORDER BY priority DESC, updated DESC`;\n        context:\n          jql: '{{ jql }}'\n          project: '{{ project }}'\n      destination: search\n\n    - group: api\n      name: basicAuth\n      label: Build the Jira sign-in\n      params:\n        username: '{{ _env.JIRA_EMAIL }}'\n        password: '{{ _env.JIRA_API_TOKEN }}'\n      destination: jiraAuth\n\n    - group: jira\n      name: searchIssues\n      params:\n        siteUrl: '{{ _env.JIRA_SITE_URL }}'\n        auth: '{{ jiraAuth }}'\n        jql: '{{ search }}'\n        maxResults: 200\n      destination: found\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const issues = found.map(({ key, summary, status, assignee, priority, updated, url }) => ({ key, summary, status, assignee, priority, updated, url }));\n          const byStatus = {};\n          for (const i of issues) byStatus[i.status] = (byStatus[i.status] ?? 0) + 1;\n          const split = Object.entries(byStatus).sort((a, b) => b[1] - a[1]).map(([s, n]) => `${n} ${s}`).join(', ');\n          const summary = issues.length === 0\n            ? 'No issues match.'\n            : `${issues.length}${issues.length === 200 ? '+' : ''} issue${issues.length === 1 ? '' : 's'}: ${split}.`;\n          return { issues, byStatus, count: issues.length, summary };\n        context:\n          found: '{= found =}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: issues\n        value: '{= result.issues =}'\n    - group: variable\n      name: set\n      params:\n        name: byStatus\n        value: '{= result.byStatus =}'\n    - group: variable\n      name: set\n      params:\n        name: count\n        value: '{= result.count =}'\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "repo": null,
+  "deprecated": null
+}

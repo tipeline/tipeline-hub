@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { TYPE_ICONS, TYPE_LABELS, itemUrl, type Item } from '../lib/catalog';
+interface Props {
+  item: Item;
+  /** Words the Browse page filters on. */
+  searchable?: boolean;
+}
+const { item, searchable = false } = Astro.props;
+const search = searchable
+  ? [item.name, item.summary, item.identifier, item.group, TYPE_LABELS[item.type], ...item.tags]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+  : undefined;
+---
+
+<a class="tl-item-card" href={itemUrl(item)} data-tl-card={search} data-type={searchable ? item.type : undefined}>
+  <span class="tl-item-card__media">
+    {
+      item.image ? (
+        <img class="tl-item-card__icon" src={`/${item.image}`} alt="" loading="lazy" width="56" height="56" />
+      ) : (
+        <Icon name={TYPE_ICONS[item.type]} size={32} stroke={1.5} />
+      )
+    }
+  </span>
+  <span class="tl-item-card__body">
+    <span class="tl-type-chip tl-type-chip--inline">
+      <Icon name={TYPE_ICONS[item.type]} size={14} />
+      <span>{TYPE_LABELS[item.type]}</span>
+    </span>
+    <span class="tl-item-card__name">{item.name}</span>
+    <span class="tl-item-card__summary">{item.summary}</span>
+    <span class="tl-item-card__footer">
+      {item.author && <span class="tl-publisher">{item.author}</span>}
+      <span class="tl-item-card__spacer"></span>
+      <span class="tl-mono">v{item.version}</span>
+    </span>
+  </span>
+</a>

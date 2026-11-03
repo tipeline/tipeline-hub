@@ -1,0 +1,184 @@
+---
+// The item page around whichever tab is open: header, install box, tabs, details.
+import Base from '../layouts/Base.astro';
+import CopyField from './CopyField.astro';
+import Icon from './Icon.astro';
+import Requirement from './Requirement.astro';
+import VariableList from './VariableList.astro';
+import {
+  TYPE_ICONS,
+  TYPE_LABELS,
+  TYPE_PLURALS,
+  credentialLabel,
+  findItem,
+  formatDate,
+  getCollections,
+  hubUrl,
+  itemUrl,
+  tagUrl,
+  usedBy,
+  type Item,
+} from '../lib/catalog';
+
+interface Props {
+  item: Item;
+  tab: 'overview' | 'source' | 'changelog' | 'used-by';
+}
+const { item, tab } = Astro.props;
+const base = itemUrl(item);
+const fileName = item.file.split('/').pop();
+const extension = fileName?.split('.').pop();
+const hex = item.checksum.replace(/^sha256:/, '');
+const inCollections = (await getCollections()).filter((c) => c.members.includes(item));
+const requires = item.requires.map(({ group, identifier }) => {
+  const plugin = identifier ? findItem('plugin', identifier) : undefined;
+  return { name: plugin?.name ?? group, url: plugin ? itemUrl(plugin) : undefined };
+});
+const tabs = [
+  { id: 'overview', label: 'Overview', url: base },
+  { id: 'source', label: 'Source', url: `${base}/source` },
+  ...(item.changelog.length ? [{ id: 'changelog', label: 'Changelog', url: `${base}/changelog` }] : []),
+  ...(usedBy(item).length ? [{ id: 'used-by', label: 'Used by', url: `${base}/used-by` }] : []),
+];
+const tabTitle = tabs.find((t) => t.id === tab && t.id !== 'overview')?.label;
+---
+
+<Base title={tabTitle ? `${item.name}: ${tabTitle}` : item.name} description={item.summary}>
+  <nav class="tl-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="/browse">Browse</a></li>
+      <li><a href={`/browse?type=${item.type}`}>{TYPE_PLURALS[item.type]}</a></li>
+      <li><span aria-current="page">{item.name}</span></li>
+    </ol>
+  </nav>
+  <article class="tl-item">
+    {
+      item.deprecated && (
+        <div class="tl-item__deprecated" role="note">
+          <Icon name="alert" />
+          <span>
+            <strong>Deprecated.</strong> {item.deprecated}
+          </span>
+        </div>
+      )
+    }
+    <header class="tl-item__header">
+      <span class="tl-item__icon">
+        {
+          item.image ? (
+            <img src={`/${item.image}`} alt="" width="40" height="40" />
+          ) : (
+            <Icon name={TYPE_ICONS[item.type]} size={32} stroke={1.5} />
+          )
+        }
+      </span>
+      <div class="tl-item__heading">
+        <span class="tl-item__type">{TYPE_LABELS[item.type]}</span>
+        <h1 class="tl-item__name">{item.name}</h1>
+        <div class="tl-meta-row">
+          {item.author && <span class="tl-publisher">{item.author}</span>}
+          <span class="tl-mono">v{item.version}</span>
+          <span>Updated {formatDate(item.updatedAt)}</span>
+        </div>
+      </div>
+      <div class="tl-install">
+        <a class="tl-button tl-button--primary tl-button--lg tl-button--full" href={`/${item.file}`} download={fileName}>
+          <Icon name="download" />
+          <span>Download .{extension}</span>
+        </a>
+        <p class="tl-install__note">
+          Or add this hub in Tipeline under Settings → Hubs, then install it from the Hub page.
+        </p>
+        <CopyField value={hubUrl(Astro.site)} label="Copy hub address" />
+      </div>
+    </header>
+
+    <nav class="tl-tabs" aria-label="Item sections">
+      {
+        tabs.map((t) => (
+          <a class="tl-tabs__tab" href={t.url} aria-current={t.id === tab ? 'page' : undefined}>
+            {t.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="tl-item__columns">
+      <div class="tl-item__main"><slot /></div>
+      <aside class="tl-item__sidebar" aria-label="Details">
+        {
+          (requires.length > 0 || item.credentials.length > 0) && (
+            <section class="tl-panel">
+              <h2 class="tl-panel__label">Needs</h2>
+              {requires.map((plugin) => (
+                <Requirement icon="puzzle" linkText={plugin.name} linkUrl={plugin.url} text=" plugin" />
+              ))}
+              {item.credentials.map((credential) => (
+                <Requirement icon="key" text={credentialLabel(credential)} />
+              ))}
+            </section>
+          )
+        }
+        <section class="tl-panel">
+          <h2 class="tl-panel__label">Can access</h2>
+          {
+            item.capabilities.length ? (
+              item.capabilities.map((capability) => (
+                <Requirement icon={capability.review ? 'alert' : 'check'} text={capability.label} />
+              ))
+            ) : (
+              <Requirement icon="check" text="Only works with data" />
+            )
+          }
+          {
+            item.unknownWorkflows.length > 0 && (
+              <p class="tl-panel__note">
+                Also runs sub-workflows this page can't look into: {item.unknownWorkflows.join(', ')}.
+              </p>
+            )
+          }
+        </section>
+        {
+          item.type === 'task' && (
+            <section class="tl-panel">
+              <h2 class="tl-panel__label">Inputs</h2>
+              <VariableList rows={item.inputs} />
+              <h2 class="tl-panel__label">Outputs</h2>
+              <VariableList rows={item.outputs} />
+            </section>
+          )
+        }
+        <section class="tl-panel">
+          <h2 class="tl-panel__label">File</h2>
+          <div class="tl-panel__row">
+            <span class="tl-panel__key">SHA-256</span>
+            <span class="tl-mono" title={item.checksum}>{`${hex.slice(0, 4)}…${hex.slice(-4)}`}</span>
+          </div>
+          <p class="tl-panel__note">Tipeline checks this after download and stops if it doesn't match.</p>
+        </section>
+        {
+          (inCollections.length > 0 || item.tags.length > 0 || item.repo) && (
+            <section class="tl-panel">
+              <h2 class="tl-panel__label">More</h2>
+              {inCollections.map((collection) => (
+                <span>
+                  Part of <a href={`/collections/${collection.id}`}>{collection.name}</a>
+                </span>
+              ))}
+              {item.tags.length > 0 && (
+                <div class="tl-panel__chips">
+                  {item.tags.map((tag) => (
+                    <a class="tl-chip tl-chip--muted" href={tagUrl(tag)}>
+                      #{tag.toLowerCase()}
+                    </a>
+                  ))}
+                </div>
+              )}
+              {item.repo && <a href={item.repo}>Source repository</a>}
+            </section>
+          )
+        }
+      </aside>
+    </div>
+  </article>
+</Base>

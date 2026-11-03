@@ -1,0 +1,41 @@
+---
+import type { Item } from '../lib/catalog';
+interface Props {
+  name: string;
+  images: Item['screenshots'];
+}
+const { name, images } = Astro.props;
+const first = images[0];
+---
+
+{
+  first && (
+    <div class="tl-gallery" data-tl-gallery>
+      <figure class="tl-gallery__hero">
+        <img src={`/${first.src}`} alt={`${name} screenshot`} data-tl-gallery-hero />
+        <figcaption hidden={!first.caption} data-tl-gallery-caption>
+          {first.caption}
+        </figcaption>
+      </figure>
+      {images.length > 1 && (
+        <ul class="tl-gallery__thumbs">
+          {images.map((image, index) => (
+            <li>
+              <a
+                href={`/${image.src}`}
+                data-caption={image.caption}
+                aria-current={index === 0 ? 'true' : undefined}
+              >
+                <img src={`/${image.src}`} alt={`Screenshot ${index + 1}`} loading="lazy" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+<script>
+  import '../scripts/gallery.ts';
+</script>

@@ -1,0 +1,115 @@
+{
+  "type": "task",
+  "identifier": "stripe-payments",
+  "name": "Stripe: Payments received between two dates",
+  "summary": "Successful Stripe payments between two dates, optionally for one customer. Returns each payment's amount, currency, customer, description, date and link, the total per currency, how many there are, and a summary.",
+  "description": "Successful Stripe payments between two dates, optionally for one customer. Returns each\npayment's amount, currency, customer, description, date and link, the total per\ncurrency, how many there are, and a summary.\n\nNeeds the Stripe plugin (group stripe) from the hub and a secret key in\nSTRIPE_SECRET_KEY (~/Tipeline/.env); a test key (sk_test_…) shows test payments.",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-10-26T07:32:42Z",
+  "file": "tasks/stripe-payments.yml",
+  "checksum": "sha256:facd629a561881e8e50c6975348f7d0788bbc146db6b5c70dca9cb5ba188c24a",
+  "image": "images/stripe-payments.png",
+  "group": null,
+  "tags": [
+    "stripe",
+    "payments",
+    "revenue",
+    "sales",
+    "charges",
+    "income",
+    "money",
+    "transactions"
+  ],
+  "inputs": [
+    {
+      "name": "dateFrom",
+      "type": "date",
+      "label": "From",
+      "description": "First day to include. Empty = 30 days ago.",
+      "required": false
+    },
+    {
+      "name": "dateTo",
+      "type": "date",
+      "label": "To",
+      "description": "Last day to include. Empty = today.",
+      "required": false
+    },
+    {
+      "name": "customer",
+      "type": "string",
+      "label": "Customer",
+      "description": "Only this customer's payments, by email or customer id (cus_…). Empty = everyone.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "How many payments there were and the total per currency.",
+      "required": false
+    },
+    {
+      "name": "count",
+      "type": "number",
+      "label": "Payments",
+      "description": "Number of successful payments, at most 1000.",
+      "required": false
+    },
+    {
+      "name": "totals",
+      "type": "object",
+      "label": "Totals",
+      "description": "The total received per currency, e.g. { \"usd\": 1250.5 }.",
+      "required": false
+    },
+    {
+      "name": "payments",
+      "type": "array",
+      "label": "Payments",
+      "description": "Each payment with id, amount, currency, customer, description, created and url, newest first.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "stripe",
+      "identifier": "stripe"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "env",
+      "label": "STRIPE_SECRET_KEY"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "stripe-payments.yml",
+      "size": 4719,
+      "text": "version: 1.0.0\nname: 'Stripe: Payments received between two dates'\ndescription: |\n  Successful Stripe payments between two dates, optionally for one customer. Returns each\n  payment's amount, currency, customer, description, date and link, the total per\n  currency, how many there are, and a summary.\n\n  Needs the Stripe plugin (group stripe) from the hub and a secret key in\n  STRIPE_SECRET_KEY (~/Tipeline/.env); a test key (sk_test_…) shows test payments.\nauthor: Tipeline\ntags: [stripe, payments, revenue, sales, charges, income, money, transactions]\n\npipeline:\n  variables:\n    # Inputs\n    - type: date\n      name: dateFrom\n      label: From\n      description: First day to include. Empty = 30 days ago.\n      visibility: public\n    - type: date\n      name: dateTo\n      label: To\n      description: Last day to include. Empty = today.\n      visibility: public\n    - type: string\n      name: customer\n      label: Customer\n      description: Only this customer's payments, by email or customer id (cus_…). Empty = everyone.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: How many payments there were and the total per currency.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: count\n      label: Payments\n      description: Number of successful payments, at most 1000.\n      value: 0\n      visibility: public\n      output: true\n    - type: object\n      name: totals\n      label: Totals\n      description: 'The total received per currency, e.g. { \"usd\": 1250.5 }.'\n      value: {}\n      visibility: public\n      output: true\n    - type: array\n      name: payments\n      label: Payments\n      description: Each payment with id, amount, currency, customer, description, created and url, newest first.\n      value: []\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: range, value: {}, visibility: private }\n    - { type: array, name: found, value: [], visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    - group: script\n      name: runScript\n      label: Work out the days\n      params:\n        code: |\n          const day = (d) => new Date(d).toISOString().slice(0, 10);\n          const localDay = (d) => d.toLocaleDateString('sv');\n          const to = dateTo ? day(dateTo) : localDay(new Date());\n          const from = dateFrom ? day(dateFrom) : localDay(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000));\n          // The end of the last day, in this computer's time zone.\n          const end = new Date(`${to}T23:59:59`).toISOString();\n          return { from, to, start: new Date(`${from}T00:00:00`).toISOString(), end };\n        context:\n          dateFrom: '{= dateFrom =}'\n          dateTo: '{= dateTo =}'\n      destination: range\n\n    - group: stripe\n      name: listPayments\n      params:\n        secretKey: '{{ _env.STRIPE_SECRET_KEY }}'\n        customer: '{{ customer }}'\n        status: succeeded\n        after: '{{ range.start }}'\n        before: '{{ range.end }}'\n        maxResults: 1000\n      destination: found\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const payments = found.map(({ id, amountReceived, currency, customer, description, created, url }) =>\n            ({ id, amount: amountReceived, currency, customer, description, created, url }));\n          const totals = {};\n          for (const p of payments) totals[p.currency] = Math.round(((totals[p.currency] ?? 0) + p.amount) * 100) / 100;\n          const money = Object.entries(totals).map(([c, n]) => `${n.toLocaleString('en-US')} ${c.toUpperCase()}`).join(' and ');\n          const period = range.from === range.to ? `on ${range.from}` : `from ${range.from} to ${range.to}`;\n          const summary = payments.length === 0\n            ? `No successful payments ${period}.`\n            : `${payments.length}${payments.length === 1000 ? '+' : ''} payment${payments.length === 1 ? '' : 's'} ${period}, totalling ${money}.`;\n          return { payments, totals, count: payments.length, summary };\n        context:\n          found: '{= found =}'\n          range: '{= range =}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: payments\n        value: '{= result.payments =}'\n    - group: variable\n      name: set\n      params:\n        name: totals\n        value: '{= result.totals =}'\n    - group: variable\n      name: set\n      params:\n        name: count\n        value: '{= result.count =}'\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "repo": null,
+  "deprecated": null
+}

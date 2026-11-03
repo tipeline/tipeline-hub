@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import CollectionCard from '../components/CollectionCard.astro';
+import CopyField from '../components/CopyField.astro';
+import Icon from '../components/Icon.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { TYPE_PLURALS, getCollections, hubUrl, items, tagCounts, tagUrl, type ItemType } from '../lib/catalog';
+
+const types = (Object.keys(TYPE_PLURALS) as ItemType[])
+  .map((type) => ({ type, label: TYPE_PLURALS[type], count: items.filter((i) => i.type === type).length }))
+  .filter((t) => t.count > 0);
+const tags = tagCounts().slice(0, 12);
+const collections = (await getCollections()).slice(0, 3);
+const newest = items.slice(0, 8);
+---
+
+<Base bare>
+  <section class="tl-search-hero">
+    <div class="tl-search-hero__inner">
+      <h1 class="tl-search-hero__title">Workflows, apps and plugins for Tipeline</h1>
+      <p class="tl-search-hero__lead">
+        Every item shows its source, what it needs and what it can access before you install it.
+      </p>
+      <form class="tl-search-hero__form" action="/browse" method="get" role="search">
+        <label class="visually-hidden" for="tl-hub-search">Search the hub</label>
+        <div class="tl-search-hero__box">
+          <Icon name="search" size={20} />
+          <input
+            id="tl-hub-search"
+            class="tl-search-hero__input"
+            type="search"
+            name="keys"
+            placeholder="Search “gmail”, “issues”, “send message”…"
+            autocomplete="off"
+            data-tl-search-shortcut
+          />
+          <kbd class="tl-search-hero__kbd" aria-hidden="true">⌘K</kbd>
+        </div>
+      </form>
+      <div class="tl-search-hero__types">
+        <a class="tl-type-chip tl-type-chip--pill" href="/browse">
+          <span>All</span><span class="tl-type-chip__count">{items.length}</span>
+        </a>
+        {
+          types.map((t) => (
+            <a class="tl-type-chip tl-type-chip--pill" href={`/browse?type=${t.type}`}>
+              <span>{t.label}</span>
+              <span class="tl-type-chip__count">{t.count}</span>
+            </a>
+          ))
+        }
+      </div>
+      <div class="tl-search-hero__hub">
+        <span>Add this hub in Tipeline → Settings → Hubs:</span>
+        <CopyField value={hubUrl(Astro.site)} label="Copy hub address" />
+      </div>
+    </div>
+  </section>
+  <div class="tl-container tl-home__sections">
+    {
+      tags.length > 0 && (
+        <section class="tl-section" aria-labelledby="tl-home-tags">
+          <div class="tl-section-heading tl-section-heading--label">
+            <h2 class="tl-section-heading__title" id="tl-home-tags">Popular tags</h2>
+          </div>
+          <div class="tl-grid tl-grid--tiles">
+            {tags.map(({ tag, count }) => (
+              <a class="tl-tag-tile" href={tagUrl(tag)}>
+                <span>#{tag}</span>
+                <span class="tl-tag-tile__count">{count}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )
+    }
+    <section class="tl-section" aria-labelledby="tl-home-collections">
+      <div class="tl-section-heading tl-section-heading--title">
+        <h2 class="tl-section-heading__title" id="tl-home-collections">Collections</h2>
+        <a class="tl-section-heading__link" href="/collections">All collections</a>
+      </div>
+      <div class="tl-grid tl-grid--collections">
+        {collections.map((collection) => <CollectionCard collection={collection} />)}
+      </div>
+    </section>
+    <section class="tl-section" aria-labelledby="tl-home-new">
+      <div class="tl-section-heading tl-section-heading--title">
+        <h2 class="tl-section-heading__title" id="tl-home-new">New and updated</h2>
+        <a class="tl-section-heading__link" href="/browse">Browse everything</a>
+      </div>
+      <div class="tl-grid tl-grid--items">
+        {newest.map((item) => <ItemCard item={item} />)}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/search.ts';
+</script>

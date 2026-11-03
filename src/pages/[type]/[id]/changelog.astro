@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ItemPage from '../../../components/ItemPage.astro';
+import { TYPE_SLUGS, formatDate, items, renderMarkdown, type Item } from '../../../lib/catalog';
+
+export const getStaticPaths = (() =>
+  items
+    .filter((item) => item.changelog.length > 0)
+    .map((item) => ({
+      params: { type: TYPE_SLUGS[item.type], id: item.identifier },
+      props: { item },
+    }))) satisfies GetStaticPaths;
+
+const { item } = Astro.props as { item: Item };
+---
+
+<ItemPage item={item} tab="changelog">
+  <div class="tl-changelog">
+    {
+      item.changelog.map((release) => (
+        <article class="tl-release">
+          <header class="tl-release__header">
+            <h2 class="tl-mono">v{release.version}</h2>
+            {release.date && <span>{formatDate(release.date)}</span>}
+          </header>
+          <div class="tl-prose tl-prose--sm" set:html={renderMarkdown(release.notes)} />
+        </article>
+      ))
+    }
+  </div>
+</ItemPage>

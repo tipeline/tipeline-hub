@@ -1,0 +1,22 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ItemCard from '../../../components/ItemCard.astro';
+import ItemPage from '../../../components/ItemPage.astro';
+import { TYPE_SLUGS, items, usedBy, type Item } from '../../../lib/catalog';
+
+export const getStaticPaths = (() =>
+  items
+    .filter((item) => usedBy(item).length > 0)
+    .map((item) => ({
+      params: { type: TYPE_SLUGS[item.type], id: item.identifier },
+      props: { item },
+    }))) satisfies GetStaticPaths;
+
+const { item } = Astro.props as { item: Item };
+---
+
+<ItemPage item={item} tab="used-by">
+  <div class="tl-grid tl-grid--items">
+    {usedBy(item).map((other) => <ItemCard item={other} />)}
+  </div>
+</ItemPage>

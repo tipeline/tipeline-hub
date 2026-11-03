@@ -1,0 +1,103 @@
+---
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+import '../styles/pages.css';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** The home page lays out its own full-width bands. */
+  bare?: boolean;
+}
+const { title, description, bare = false } = Astro.props;
+const pageTitle = title ? `${title} | Tipeline Hub` : 'Tipeline Hub';
+const metaDescription = description ?? 'Workflows, apps and plugins for Tipeline.';
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
+const links = [
+  { url: '/browse', label: 'Browse' },
+  { url: '/collections', label: 'Collections' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Apply the saved light/dark choice before first paint. -->
+    <script is:inline>
+      try {
+        var t = localStorage.getItem('tl-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta property="og:title" content={title ?? 'Tipeline Hub'} />
+    <meta property="og:description" content={metaDescription} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="visually-hidden focusable skip-link" href="#main-content">Skip to main content</a>
+    <div class:list={['tl-page', { 'tl-page--front': bare }]}>
+      <header class="tl-site-header">
+        <div class="tl-site-header__inner">
+          <a class="tl-site-header__brand" href="/" rel="home">
+            <Logo />
+            <span class="visually-hidden">Tipeline</span>
+            <span class="tl-site-header__product">Hub</span>
+          </a>
+          <nav class="tl-site-header__nav" aria-label="Main">
+            {
+              links.map((link) => (
+                <a href={link.url} aria-current={path.startsWith(link.url) ? 'page' : undefined}>
+                  {link.label}
+                </a>
+              ))
+            }
+          </nav>
+          <div class="tl-site-header__spacer"></div>
+          <button
+            type="button"
+            class="tl-site-header__theme"
+            data-tl-theme-toggle
+            aria-label="Toggle dark mode"
+            aria-pressed="false"
+            hidden
+          >
+            <Icon name="moon" />
+            <Icon name="sun" />
+          </button>
+        </div>
+      </header>
+      <main id="main-content" class="tl-page__main" tabindex="-1">
+        {
+          bare ? (
+            <slot />
+          ) : (
+            <div class="tl-container tl-page__body">
+              <slot />
+            </div>
+          )
+        }
+      </main>
+      <footer class="tl-site-footer">
+        <div class="tl-site-footer__inner">
+          <span>Tipeline Hub</span>
+          <a href="https://github.com/tipeline/tipeline">Tipeline on GitHub</a>
+          <a href="/hub.json">hub.json</a>
+        </div>
+      </footer>
+    </div>
+    <script>
+      import '../scripts/theme.ts';
+      import '../scripts/copy.ts';
+    </script>
+  </body>
+</html>

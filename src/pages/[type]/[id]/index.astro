@@ -1,0 +1,36 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Gallery from '../../../components/Gallery.astro';
+import ItemPage from '../../../components/ItemPage.astro';
+import { TYPE_SLUGS, items, renderMarkdown, type Item } from '../../../lib/catalog';
+
+export const getStaticPaths = (() =>
+  items.map((item) => ({
+    params: { type: TYPE_SLUGS[item.type], id: item.identifier },
+    props: { item },
+  }))) satisfies GetStaticPaths;
+
+const { item } = Astro.props as { item: Item };
+---
+
+<ItemPage item={item} tab="overview">
+  <Gallery name={item.name} images={item.screenshots} />
+  <div class="tl-prose" set:html={renderMarkdown(item.description)} />
+  {
+    item.actions.length > 0 && (
+      <section class="tl-actions" aria-labelledby="tl-actions-title">
+        <h2 class="tl-actions__title" id="tl-actions-title">
+          Actions
+        </h2>
+        <ul class="tl-actions__list">
+          {item.actions.map((action) => (
+            <li class="tl-actions__row">
+              <code class="tl-mono">{action.name}</code>
+              {action.description && <span>{action.description}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</ItemPage>

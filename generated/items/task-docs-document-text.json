@@ -1,0 +1,109 @@
+{
+  "type": "task",
+  "identifier": "docs-document-text",
+  "name": "Docs: Text of a Google Doc",
+  "summary": "Reads a Google Doc and returns its title, its text as Markdown (headings, lists, tables and links kept), its word count, when it last changed, and a summary. Use it to answer questions about a document or pass its content to other workflows.",
+  "description": "Reads a Google Doc and returns its title, its text as Markdown (headings, lists, tables\nand links kept), its word count, when it last changed, and a summary. Use it to answer\nquestions about a document or pass its content to other workflows.\n\nNeeds the Google Docs plugin (group googledocs) from the hub, Google OAuth2 credentials in\nGOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally a global\nvariable \"googleDocsToken\" (type OAuth Token) so you only sign in once.",
+  "author": "Tipeline",
+  "version": "1.0.1",
+  "updatedAt": "2026-10-26T03:31:42Z",
+  "file": "tasks/docs-document-text.yml",
+  "checksum": "sha256:b3254768404ddec8adc9ecebce096295a36636f554992a4b2a909dadc7582a34",
+  "image": "images/docs-document-text.png",
+  "group": null,
+  "tags": [
+    "docs",
+    "google-docs",
+    "document",
+    "text",
+    "content",
+    "read",
+    "markdown",
+    "google"
+  ],
+  "inputs": [
+    {
+      "name": "document",
+      "type": "string",
+      "label": "Document",
+      "description": "The document's link (copy it from the address bar) or its ID.",
+      "required": true
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "The document's title, length and when it last changed.",
+      "required": false
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "label": "Title",
+      "description": "",
+      "required": false
+    },
+    {
+      "name": "content",
+      "type": "string",
+      "label": "Content",
+      "description": "The document's text as Markdown.",
+      "required": false
+    },
+    {
+      "name": "wordCount",
+      "type": "number",
+      "label": "Words",
+      "description": "Number of words in the document.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "googledocs",
+      "identifier": "google-docs"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "oauth2",
+      "label": "accounts.google.com"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_ID"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_SECRET"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "docs-document-text.yml",
+      "size": 3294,
+      "text": "version: 1.0.1\nname: 'Docs: Text of a Google Doc'\ndescription: |\n  Reads a Google Doc and returns its title, its text as Markdown (headings, lists, tables\n  and links kept), its word count, when it last changed, and a summary. Use it to answer\n  questions about a document or pass its content to other workflows.\n\n  Needs the Google Docs plugin (group googledocs) from the hub, Google OAuth2 credentials in\n  GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET (~/Tipeline/.env), and optionally a global\n  variable \"googleDocsToken\" (type OAuth Token) so you only sign in once.\nauthor: Tipeline\ntags: [docs, google-docs, document, text, content, read, markdown, google]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: document\n      label: Document\n      description: The document's link (copy it from the address bar) or its ID.\n      value: ''\n      required: true\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: The document's title, length and when it last changed.\n      value: ''\n      visibility: public\n      output: true\n    - type: string\n      name: title\n      label: Title\n      value: ''\n      visibility: public\n      output: true\n    - type: string\n      name: content\n      label: Content\n      description: The document's text as Markdown.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: wordCount\n      label: Words\n      description: Number of words in the document.\n      value: 0\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: googleToken, value: {}, visibility: private }\n    - { type: object, name: doc, value: {}, visibility: private }\n\n  actions:\n    - group: api\n      name: auth\n      label: Sign in to Google\n      params:\n        type: oauth2\n        clientId: '{{ _env.GOOGLE_CLIENT_ID }}'\n        clientSecret: '{{ _env.GOOGLE_CLIENT_SECRET }}'\n        scopes:\n          - 'https://www.googleapis.com/auth/documents'\n          - 'https://www.googleapis.com/auth/drive'\n        authEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth'\n        tokenEndpoint: 'https://oauth2.googleapis.com/token'\n        token: '{= _global.googleDocsToken =}'\n      destination: googleToken\n\n    # Keeps the sign-in for next time. Skipped (not failed) when the global\n    # variable doesn't exist.\n    - group: variable\n      name: set\n      label: Remember the sign-in\n      onError: continue\n      params:\n        name: _global.googleDocsToken\n        value: '{= googleToken =}'\n\n    - group: googledocs\n      name: getDocument\n      params:\n        accessToken: '{{ googleToken.access_token }}'\n        documentId: '{{ document }}'\n        format: markdown\n      destination: doc\n\n    - group: variable\n      name: set\n      params:\n        name: title\n        value: '{{ doc.title }}'\n    - group: variable\n      name: set\n      params:\n        name: content\n        value: '{{ doc.content }}'\n    - group: variable\n      name: set\n      params:\n        name: wordCount\n        value: '{= doc.wordCount =}'\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '\"{{ doc.title }}\" has {{ doc.wordCount }} words and last changed on {{ doc.modifiedTime | slice: 0, 10 }}.'\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "repo": null,
+  "deprecated": null
+}
