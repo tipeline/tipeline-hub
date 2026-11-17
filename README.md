@@ -53,3 +53,9 @@ If the domain changes, update `site` in `astro.config.mjs`. The address shown on
 comes from there.
 
 People add the hub in Tipeline under Settings → Hubs, using that address.
+
+## Contributing and license
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The code is licensed under the
+[Apache License 2.0](LICENSE); the Tipeline name and logo are trademarks and are not covered
+by it (see [NOTICE](NOTICE)).
