@@ -1,39 +1,9 @@
 # Sets of items shown on the home page and /collections. Items are listed as
 # <type>/<identifier>, where type is plugin, task or app. Plugins install first,
-# so list them first.
-- id: google-workspace
-  name: Google Workspace
-  summary: Read and write Gmail, Calendar, Drive, Docs and Sheets from your workflows.
-  items:
-    - plugin/gmail
-    - plugin/google-calendar
-    - plugin/google-drive
-    - plugin/google-docs
-    - plugin/google-sheets
-    - task/gmail-unread-emails
-    - task/calendar-events
-    - task/drive-folder-files
-    - task/docs-from-template
-    - task/docs-document-text
-    - task/sheets-rows
-- id: microsoft-365
-  name: Microsoft 365
-  summary: Work with Outlook, OneDrive, Excel and Teams.
-  items:
-    - plugin/outlook
-    - plugin/outlook-calendar
-    - plugin/onedrive
-    - plugin/excel
-    - plugin/teams
-    - task/outlook-unread-emails
-    - task/excel-rows
-- id: team-messaging
-  name: Team messaging
-  summary: Post to the places your team already talks.
-  items:
-    - plugin/slack
-    - plugin/discord
-    - plugin/telegram
-    - plugin/teams
-    - task/slack-send-message
-    - task/telegram-send-message
+# so list them first. Only list items on tipeline-catalog's hub-release.json:
+# the build fails when a collection names an item that isn't in the catalog,
+# and every collection needs at least one item.
+#
+# Empty until the first items are released. The earlier sets (Google Workspace,
+# Microsoft 365, Team messaging) are in this file's git history.
+[]
