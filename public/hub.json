@@ -6,13 +6,13 @@
       "name": "Drupal Plugin",
       "description": "Creates, reads, updates, and deletes Drupal content via JSON:API, plus a generic authorized API call.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-11-21T05:52:51Z",
+      "version": "1.0.2",
+      "updatedAt": "2026-11-21T06:35:56Z",
       "file": "plugins/drupal.zip",
-      "checksum": "sha256:8e674ff7d0897cafed2f329df3dcd3a3213ed6af551f88b49f00dd6ad63e702f",
+      "checksum": "sha256:1dc06f3f4ef210a0069d9f758cc1884ba44644c697cb75611a2c68b5efd8be6a",
       "image": "images/plugin-drupal.png",
       "group": "drupal"
     }
   ],
-  "updatedAt": "2026-11-21T05:56:02Z"
+  "updatedAt": "2026-11-21T06:35:56Z"
 }
