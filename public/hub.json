@@ -1,4 +1,18 @@
 {
-  "items": [],
-  "updatedAt": "2026-11-20T01:44:51Z"
+  "items": [
+    {
+      "type": "plugin",
+      "identifier": "drupal",
+      "name": "Drupal Plugin",
+      "description": "Creates, reads, updates, and deletes Drupal content via JSON:API, plus a generic authorized API call.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-21T05:12:41Z",
+      "file": "plugins/drupal.zip",
+      "checksum": "sha256:a6af823529cc2212d0a895f4a0c35694e4935c0bd66ad612bf5d1f7e6b00acf3",
+      "image": "images/plugin-drupal.png",
+      "group": "drupal"
+    }
+  ],
+  "updatedAt": "2026-11-21T05:28:00Z"
 }
