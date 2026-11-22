@@ -36,6 +36,8 @@ export interface Item {
   source: { name: string; size: number; text: string | null }[];
   changelog: { version: string; date: string | null; notes: string }[];
   screenshots: { src: string; caption: string }[];
+  /** Longer help from the listing's guide.md: title, and Markdown with image paths already set. */
+  guide?: { title: string; markdown: string } | null;
   repo: string | null;
   deprecated: string | null;
 }

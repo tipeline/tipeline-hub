@@ -6,13 +6,26 @@
       "name": "Drupal Plugin",
       "description": "Creates, reads, updates, and deletes Drupal content via JSON:API, plus a generic authorized API call.",
       "author": "Tipeline",
-      "version": "1.0.3",
-      "updatedAt": "2026-11-21T06:48:43Z",
+      "version": "1.0.4",
+      "updatedAt": "2026-11-22T06:07:02Z",
       "file": "plugins/drupal.zip",
-      "checksum": "sha256:cc0610fd3b8af56ce3968c5e2bbcac512a80493e2649fb61c78e39b89acae2f7",
+      "checksum": "sha256:b226af93502eb2931fc8ebeba4738a2ecd10e4886eaffd91daeefc85d9f68b49",
       "image": "images/plugin-drupal.png",
       "group": "drupal"
+    },
+    {
+      "type": "plugin",
+      "identifier": "drush",
+      "name": "Drush",
+      "description": "Runs Drush on a Drupal site over SSH or locally: status, cache rebuild, updates, deploy, config, cron, modules, security updates, logs, login links, database dumps and file transfer.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-22T03:39:12Z",
+      "file": "plugins/drush.zip",
+      "checksum": "sha256:f8b7c3b1c681a1e036636e4d3d093afd05888a430418f211dfd73f1eaef3fe4f",
+      "image": "images/plugin-drush.png",
+      "group": "drush"
     }
   ],
-  "updatedAt": "2026-11-21T06:48:43Z"
+  "updatedAt": "2026-11-22T06:09:26Z"
 }
