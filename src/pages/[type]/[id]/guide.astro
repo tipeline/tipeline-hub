@@ -1,0 +1,24 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ItemPage from '../../../components/ItemPage.astro';
+import { TYPE_SLUGS, items, renderMarkdown, type Item } from '../../../lib/catalog';
+
+// The item's guide.md from tipeline-catalog (listings/<type>/<id>/guide.md), for items that have one.
+export const getStaticPaths = (() =>
+  items
+    .filter((item) => item.guide)
+    .map((item) => ({
+      params: { type: TYPE_SLUGS[item.type], id: item.identifier },
+      props: { item },
+    }))) satisfies GetStaticPaths;
+
+const { item } = Astro.props as { item: Item };
+const guide = item.guide!;
+---
+
+<ItemPage item={item} tab="guide">
+  <article class="tl-prose">
+    <h2>{guide.title}</h2>
+    <Fragment set:html={renderMarkdown(guide.markdown)} />
+  </article>
+</ItemPage>
