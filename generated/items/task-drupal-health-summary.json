@@ -1,0 +1,173 @@
+{
+  "type": "task",
+  "identifier": "drupal-health-summary",
+  "name": "Drupal: Daily health summary for a site",
+  "summary": "Checks a Drupal site's health with Drush and from outside, then sums it up in one message. Covers Drush status, status report errors, errors logged in the last 24 hours, queue backlog, when cron last ran, TLS (SSL) certificate expiry and home page response time. Returns ok, warning or critical, the problems found, the figures and a summary.",
+  "description": "Checks a Drupal site's health with Drush and from outside, then sums it up in one message. Covers Drush status, status report errors, errors logged in the last 24 hours, queue backlog, when cron last ran, TLS (SSL) certificate expiry and home page response time. Returns ok, warning or critical, the problems found, the figures and a summary.\n\nMeant to run on a schedule, say every morning: when something is wrong it raises an alert in Tipeline (Needs you), which closes again on the first run that finds nothing, and it can email the summary too. What counts as a problem: the site not answering, an HTTP error, a page slower than 3 seconds, a certificate with 21 days or less left, a status report error, any error in the log, cron not run for 25 hours, a queue with 500 items or more, or maintenance mode on. The log counts need the Database Logging (dblog) module.\n\nNeeds the Drush plugin (group drush) from the hub and Drush on the site's server. In ~/.tipeline/.env set DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH (and DRUSH_SSH_PASSPHRASE if the key has one), DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/) and DRUSH_SITE_URI (the site's address, e.g. https://example.com). To email the summary, also SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS and SMTP_FROM.",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-24T06:27:32Z",
+  "file": "workflows/drupal-health-summary.yml",
+  "checksum": "sha256:ad1e54d7cf30e20a4d30b321c278dc4e2897a8b4cef53e3d10b9250cffe6df5e",
+  "image": "images/drupal-health-summary.png",
+  "group": null,
+  "tags": [
+    "drupal",
+    "drush",
+    "health",
+    "monitoring",
+    "uptime",
+    "status",
+    "errors",
+    "logs",
+    "watchdog",
+    "cron",
+    "queues",
+    "ssl",
+    "tls",
+    "certificate",
+    "expiry",
+    "response-time",
+    "daily",
+    "report",
+    "check"
+  ],
+  "inputs": [
+    {
+      "name": "emailTo",
+      "type": "string",
+      "label": "Email to",
+      "description": "Email address to send the summary to, every run. Empty = no email, only the alert and the results.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "The site's health in a few lines of Markdown, problems first, then the figures and the latest errors.",
+      "required": false
+    },
+    {
+      "name": "health",
+      "type": "string",
+      "label": "Health",
+      "description": "One of: ok, warning, critical.",
+      "required": false
+    },
+    {
+      "name": "problems",
+      "type": "array",
+      "label": "Problems",
+      "description": "Each problem found, worst first, as text. Empty when the site is healthy.",
+      "required": false
+    },
+    {
+      "name": "checks",
+      "type": "object",
+      "label": "Figures",
+      "description": "The figures behind the summary: site, drupalVersion, phpVersion, httpStatus, responseMs (milliseconds), certificateDaysLeft, statusReportErrors, statusReportWarnings, logErrors24h, logErrorsByType, queueItems, busiestQueues, cronHoursAgo, maintenanceMode.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "drush",
+      "identifier": "drush"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "ssh",
+      "label": ""
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SITE_URI"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_HOST"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_USER"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_KEY_PATH"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_PASSPHRASE"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_PROJECT_DIR"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_HOST"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_PORT"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_USER"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_PASS"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_FROM"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "remote",
+      "label": "Servers & databases",
+      "review": true
+    },
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "drupal-health-summary.yml",
+      "size": 20910,
+      "text": "version: 1.0.0\nname: 'Drupal: Daily health summary for a site'\ndescription: |\n  Checks a Drupal site's health with Drush and from outside, then sums it up in one message. Covers Drush status, status report errors, errors logged in the last 24 hours, queue backlog, when cron last ran, TLS (SSL) certificate expiry and home page response time. Returns ok, warning or critical, the problems found, the figures and a summary.\n\n  Meant to run on a schedule, say every morning: when something is wrong it raises an alert in Tipeline (Needs you), which closes again on the first run that finds nothing, and it can email the summary too. What counts as a problem: the site not answering, an HTTP error, a page slower than 3 seconds, a certificate with 21 days or less left, a status report error, any error in the log, cron not run for 25 hours, a queue with 500 items or more, or maintenance mode on. The log counts need the Database Logging (dblog) module.\n\n  Needs the Drush plugin (group drush) from the hub and Drush on the site's server. In ~/.tipeline/.env set DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH (and DRUSH_SSH_PASSPHRASE if the key has one), DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/) and DRUSH_SITE_URI (the site's address, e.g. https://example.com). To email the summary, also SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS and SMTP_FROM.\nauthor: Tipeline\ntags: [drupal, drush, health, monitoring, uptime, status, errors, logs, watchdog, cron, queues, ssl, tls, certificate, expiry, response-time, daily, report, check]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: emailTo\n      label: Email to\n      description: Email address to send the summary to, every run. Empty = no email, only the alert and the results.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: The site's health in a few lines of Markdown, problems first, then the figures and the latest errors.\n      value: ''\n      visibility: public\n      output: true\n    - type: string\n      name: health\n      label: Health\n      description: 'One of: ok, warning, critical.'\n      value: ''\n      visibility: public\n      output: true\n    - type: array\n      name: problems\n      label: Problems\n      description: Each problem found, worst first, as text. Empty when the site is healthy.\n      value: []\n      visibility: public\n      output: true\n    - type: object\n      name: checks\n      label: Figures\n      description: 'The figures behind the summary: site, drupalVersion, phpVersion, httpStatus, responseMs (milliseconds), certificateDaysLeft, statusReportErrors, statusReportWarnings, logErrors24h, logErrorsByType, queueItems, busiestQueues, cronHoursAgo, maintenanceMode.'\n      value: {}\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: site, value: {}, visibility: private }\n    - { type: string, name: startedAt, value: '', visibility: private }\n    - { type: object, name: page, value: {}, visibility: private }\n    - { type: string, name: finishedAt, value: '', visibility: private }\n    - { type: object, name: certificate, value: {}, visibility: private }\n    - { type: sshConnection, name: connection, visibility: private }\n    - { type: object, name: siteStatus, value: {}, visibility: private }\n    - { type: object, name: requirements, value: {}, visibility: private }\n    - { type: object, name: logCounts, value: {}, visibility: private }\n    - { type: array, name: latestErrors, value: [], visibility: private }\n    - { type: object, name: queues, value: {}, visibility: private }\n    - { type: object, name: cronLast, value: {}, visibility: private }\n    - { type: object, name: maintenance, value: {}, visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    - group: script\n      name: runScript\n      label: Work out what to check\n      params:\n        code: |\n          const url = String(siteUri || '').trim().replace(/\\/+$/, '');\n          if (!/^https?:\\/\\//i.test(url)) {\n            throw new Error('Set DRUSH_SITE_URI in ~/.tipeline/.env to the site\\'s address, e.g. https://example.com: the workflow loads that page and checks its certificate.');\n          }\n          const host = url.replace(/^https?:\\/\\//i, '').replace(/[/:].*$/, '');\n          // Errors and worse (Drupal's severities 0-3) logged in the last 24 hours, by type.\n          // {watchdog} with --db-prefix works with table prefixes too.\n          const since = Math.floor(Date.now() / 1000) - 24 * 60 * 60;\n          return {\n            url,\n            host,\n            https: /^https:/i.test(url),\n            logQuery: [\n              '--db-prefix',\n              'SELECT type, COUNT(*) FROM {watchdog} WHERE severity <= 3 AND timestamp >= ' + since + ' GROUP BY type',\n            ],\n            alertKey: 'drupal-health-' + host,\n          };\n        context:\n          siteUri: '{{ _env.DRUSH_SITE_URI }}'\n      destination: site\n\n    # From outside: the home page and its certificate, as visitors see them.\n    - group: datetime\n      name: nowISO\n      label: Start the clock\n      destination: startedAt\n    - group: http\n      name: request\n      label: Load the home page\n      params:\n        url: '{{ site.url }}'\n        method: get\n        responseType: text\n        timeout: 30000\n        failOnHttpError: false\n      destination: page\n    - group: datetime\n      name: nowISO\n      label: Stop the clock\n      destination: finishedAt\n\n    - group: flow\n      name: ifConditional\n      label: Check the certificate\n      params:\n        firstOperand: '{= site.https =}'\n        compareAs: boolean\n        operator: isTrue\n        actions:\n          - group: network\n            name: checkTlsCertificate\n            params:\n              host: '{{ site.host }}'\n            destination: certificate\n            onError: continue\n\n    # From inside, with Drush. Each check carries on when it fails, so one\n    # that can't be read doesn't hide the others; the summary says which.\n    - group: ssh\n      name: connect\n      params:\n        config:\n          host: '{{ _env.DRUSH_SSH_HOST }}'\n          username: '{{ _env.DRUSH_SSH_USER }}'\n          privateKeyPath: '{{ _env.DRUSH_SSH_KEY_PATH }}'\n          passphrase: '{{ _env.DRUSH_SSH_PASSPHRASE }}'\n      destination: connection\n\n    - group: drush\n      name: status\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n      destination: siteStatus\n      onError: continue\n\n    - group: drush\n      name: run\n      label: Read the status report\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n        command: 'core:requirements'\n        json: true\n      destination: requirements\n      onError: continue\n\n    - group: drush\n      name: run\n      label: Count the errors logged in the last 24 hours\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n        command: 'sql:query'\n        args: '{= site.logQuery =}'\n      destination: logCounts\n      onError: continue\n\n    - group: drush\n      name: watchdogShow\n      label: Read the latest errors\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n        severity: Error\n        count: 3\n      destination: latestErrors\n      onError: continue\n\n    - group: drush\n      name: run\n      label: Read the queues\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n        command: 'queue:list'\n        json: true\n      destination: queues\n      onError: continue\n\n    - group: drush\n      name: run\n      label: Read when cron last ran\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n        command: 'state:get'\n        args:\n          - system.cron_last\n      destination: cronLast\n      onError: continue\n\n    - group: drush\n      name: maintenanceMode\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n        mode: status\n      destination: maintenance\n      onError: continue\n\n    - group: ssh\n      name: close\n      params:\n        connection: '{= connection =}'\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          // What counts as a problem.\n          const SLOW_MS = 3000;\n          const CERT_WARN_DAYS = 21; // Let's Encrypt renews at 30 days left\n          const CERT_CRITICAL_DAYS = 7;\n          const CRON_MAX_HOURS = 25;\n          const QUEUE_WARN_ITEMS = 500;\n\n          const problems = [];\n          const notes = [];\n          // Ends each problem with one full stop, even after \"Not secure!\".\n          const add = (level, text) => problems.push({ level, text: /[.!?]$/.test(text) ? text : text + '.' });\n          const plain = (text) => String(text ?? '').replace(/<[^>]*>/g, '').replace(/\\s+/g, ' ').trim();\n          const checks = { site: site.host };\n\n          // The home page, from outside.\n          const ms = new Date(finishedAt) - new Date(startedAt);\n          checks.httpStatus = Number(httpStatus) || 0;\n          if (!checks.httpStatus) {\n            add('critical', 'The site didn\\'t answer: ' + (httpError || 'no response') + '.');\n          } else {\n            checks.responseMs = ms;\n            if (checks.httpStatus >= 500) add('critical', 'The home page returned HTTP ' + checks.httpStatus + '.');\n            else if (checks.httpStatus >= 400) add('warning', 'The home page returned HTTP ' + checks.httpStatus + '.');\n            if (ms > SLOW_MS) add('warning', 'The home page took ' + (ms / 1000).toFixed(1) + ' s to load.');\n          }\n\n          // The certificate.\n          if (site.https) {\n            const days = Number(certificate?.days_remaining);\n            if (!certificate || certificate.days_remaining === undefined || Number.isNaN(days)) {\n              add('warning', 'Couldn\\'t read the TLS certificate of ' + site.host + '.');\n            } else {\n              checks.certificateDaysLeft = days;\n              if (days <= 0) add('critical', 'The TLS certificate has expired (' + certificate.valid_to + ').');\n              else if (days <= CERT_CRITICAL_DAYS) add('critical', 'The TLS certificate expires in ' + days + ' day' + (days === 1 ? '' : 's') + '.');\n              else if (days <= CERT_WARN_DAYS) add('warning', 'The TLS certificate expires in ' + days + ' days; check that it renews.');\n            }\n          }\n\n          // Drush status: if this failed, Drush couldn't reach the site at all.\n          const drushOk = Boolean(siteStatus && siteStatus['drupal-version']);\n          if (!drushOk) {\n            add('critical', 'Drush couldn\\'t read the site. Check the SSH settings and DRUSH_PROJECT_DIR, and run the workflow by hand to see the error.');\n          } else {\n            checks.drupalVersion = siteStatus['drupal-version'];\n            checks.phpVersion = siteStatus['php-version'];\n            if (siteStatus['db-status'] && siteStatus['db-status'] !== 'Connected') {\n              add('critical', 'Drupal can\\'t reach its database (' + siteStatus['db-status'] + ').');\n            }\n          }\n\n          if (drushOk) {\n            // Status report (admin/reports/status): Drupal's severities are 2 error, 1 warning.\n            const rows = requirements && typeof requirements === 'object' ? Object.values(requirements) : [];\n            if (rows.length === 0) {\n              notes.push('couldn\\'t read the status report');\n            } else {\n              const level = (r) => (r.sid !== undefined && r.sid !== '' ? Number(r.sid) : /error/i.test(r.severity) ? 2 : /warning/i.test(r.severity) ? 1 : 0);\n              const errors = rows.filter((r) => level(r) === 2);\n              checks.statusReportErrors = errors.map((r) => plain(r.title) + (plain(r.value) ? ': ' + plain(r.value) : ''));\n              checks.statusReportWarnings = rows.filter((r) => level(r) === 1).map((r) => plain(r.title));\n              for (const text of checks.statusReportErrors) add('critical', 'Status report error: ' + text);\n            }\n\n            // Errors logged in the last 24 hours: one \"type<tab>count\" line per type\n            // (MySQL); PostgreSQL and SQLite separate with |. Header lines are skipped.\n            if (typeof logCounts?.stdout !== 'string') {\n              notes.push('couldn\\'t count the logged errors (needs the Database Logging module)');\n            } else {\n              const byType = logCounts.stdout.split('\\n')\n                .map((line) => line.split(/\\t|\\|/).map((part) => part.trim()))\n                .filter((parts) => parts.length >= 2 && /^\\d+$/.test(parts[parts.length - 1]))\n                .map((parts) => ({ type: parts[0], count: Number(parts[parts.length - 1]) }))\n                .sort((a, b) => b.count - a.count);\n              checks.logErrors24h = byType.reduce((sum, row) => sum + row.count, 0);\n              checks.logErrorsByType = byType.slice(0, 5);\n              if (checks.logErrors24h > 0) {\n                add('warning', checks.logErrors24h + ' error' + (checks.logErrors24h === 1 ? '' : 's') + ' logged in the last 24 hours (' +\n                  byType.slice(0, 3).map((row) => row.type + ': ' + row.count).join(', ') + ').');\n              }\n            }\n\n            // Queue backlog.\n            const queueRows = queues && typeof queues === 'object' ? Object.values(queues) : null;\n            if (!queueRows) {\n              notes.push('couldn\\'t read the queues');\n            } else {\n              const waiting = queueRows\n                .map((q) => ({ queue: String(q.queue ?? q.name ?? ''), items: Number(q.items) || 0 }))\n                .filter((q) => q.items > 0)\n                .sort((a, b) => b.items - a.items);\n              checks.queueItems = waiting.reduce((sum, q) => sum + q.items, 0);\n              checks.busiestQueues = waiting.slice(0, 3);\n              for (const q of waiting.filter((q) => q.items >= QUEUE_WARN_ITEMS)) {\n                add('warning', 'The ' + q.queue + ' queue has ' + q.items + ' items waiting.');\n              }\n            }\n\n            // Cron: state system.cron_last is a Unix timestamp, empty when it never ran.\n            if (typeof cronLast?.stdout !== 'string') {\n              notes.push('couldn\\'t read when cron last ran');\n            } else {\n              const last = Number(cronLast.stdout.trim().split('\\n').pop()) || 0;\n              if (!last) {\n                add('warning', 'Cron has never run.');\n              } else {\n                checks.cronHoursAgo = Math.round(((Date.now() / 1000 - last) / 3600) * 10) / 10;\n                if (checks.cronHoursAgo > CRON_MAX_HOURS) add('warning', 'Cron last ran ' + Math.round(checks.cronHoursAgo) + ' hours ago.');\n              }\n            }\n\n            if (typeof maintenance?.maintenanceMode === 'boolean') {\n              checks.maintenanceMode = maintenance.maintenanceMode;\n              if (maintenance.maintenanceMode) add('warning', 'The site is in maintenance mode: visitors see the maintenance page.');\n            }\n          }\n\n          problems.sort((a, b) => (a.level === b.level ? 0 : a.level === 'critical' ? -1 : 1));\n          const health = problems.some((p) => p.level === 'critical') ? 'critical' : problems.length ? 'warning' : 'ok';\n          const headline = health === 'ok'\n            ? 'healthy'\n            : problems.length + ' problem' + (problems.length === 1 ? '' : 's') + (health === 'critical' ? ', critical' : '');\n\n          // The figures, in one line.\n          const figures = [];\n          if (checks.drupalVersion) figures.push('Drupal ' + checks.drupalVersion + ', PHP ' + checks.phpVersion);\n          if (checks.responseMs !== undefined) figures.push('home page HTTP ' + checks.httpStatus + ' in ' + (checks.responseMs / 1000).toFixed(1) + ' s');\n          if (checks.certificateDaysLeft !== undefined) figures.push('certificate good for ' + checks.certificateDaysLeft + ' days');\n          if (checks.cronHoursAgo !== undefined) figures.push('cron ' + checks.cronHoursAgo + ' h ago');\n          if (checks.logErrors24h !== undefined) figures.push(checks.logErrors24h + ' errors logged in 24 h');\n          if (checks.queueItems !== undefined) figures.push(checks.queueItems + ' queued items');\n          if (checks.statusReportWarnings?.length) figures.push(checks.statusReportWarnings.length + ' status report warning' + (checks.statusReportWarnings.length === 1 ? '' : 's'));\n\n          const lines = ['**' + site.host + ': ' + headline + '**'];\n          for (const p of problems) lines.push('- ' + (p.level === 'critical' ? '🔴 ' : '🟠 ') + p.text);\n          if (figures.length) lines.push('', figures.join(' · ') + '.');\n          if (notes.length) lines.push('', 'Not checked: ' + notes.join('; ') + '.');\n          const recent = (checks.logErrors24h > 0 && Array.isArray(latestErrors) ? latestErrors : []).slice(0, Math.min(3, checks.logErrors24h || 0));\n          if (recent.length) {\n            lines.push('', 'Latest errors:');\n            for (const e of recent) {\n              const message = plain(e.message);\n              lines.push('- ' + e.date + ' [' + e.type + '] ' + (message.length > 160 ? message.slice(0, 157) + '...' : message));\n            }\n          }\n\n          return {\n            health,\n            problems: problems.map((p) => p.text),\n            checks,\n            summary: lines.join('\\n'),\n            title: site.host + ': ' + headline,\n            subject: (health === 'ok' ? '[OK] ' : health === 'critical' ? '[Critical] ' : '[Warning] ') + site.host + ' health: ' + headline,\n          };\n        context:\n          site: '{= site =}'\n          startedAt: '{{ startedAt }}'\n          finishedAt: '{{ finishedAt }}'\n          httpStatus: '{= page.status =}'\n          httpError: '{{ page.error }}'\n          certificate: '{= certificate =}'\n          siteStatus: '{= siteStatus =}'\n          requirements: '{= requirements =}'\n          logCounts: '{= logCounts =}'\n          latestErrors: '{= latestErrors =}'\n          queues: '{= queues =}'\n          cronLast: '{= cronLast =}'\n          maintenance: '{= maintenance =}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n    - group: variable\n      name: set\n      params:\n        name: health\n        value: '{{ result.health }}'\n    - group: variable\n      name: set\n      params:\n        name: problems\n        value: '{= result.problems =}'\n    - group: variable\n      name: set\n      params:\n        name: checks\n        value: '{= result.checks =}'\n\n    # One open alert per site: raised again it counts up, and a healthy run closes it.\n    - group: flow\n      name: ifConditional\n      label: Critical\n      params:\n        firstOperand: '{{ health }}'\n        compareAs: string\n        operator: eq\n        secondOperand: critical\n        actions:\n          - group: alert\n            name: raise\n            params:\n              title: '{{ result.title }}'\n              message: '{{ summary }}'\n              level: critical\n              key: '{{ site.alertKey }}'\n    - group: flow\n      name: elseIfConditional\n      label: Warning\n      params:\n        firstOperand: '{{ health }}'\n        compareAs: string\n        operator: eq\n        secondOperand: warning\n        actions:\n          - group: alert\n            name: raise\n            params:\n              title: '{{ result.title }}'\n              message: '{{ summary }}'\n              level: warning\n              key: '{{ site.alertKey }}'\n    - group: flow\n      name: elseConditional\n      label: Healthy\n      params:\n        actions:\n          - group: alert\n            name: resolve\n            params:\n              key: '{{ site.alertKey }}'\n\n    - group: flow\n      name: ifConditional\n      label: Email the summary\n      params:\n        firstOperand: '{{ emailTo }}'\n        compareAs: string\n        operator: notEmpty\n        actions:\n          - group: email\n            name: send\n            params:\n              host: '{{ _env.SMTP_HOST }}'\n              port: '{{ _env.SMTP_PORT }}'\n              user: '{{ _env.SMTP_USER }}'\n              pass: '{{ _env.SMTP_PASS }}'\n              from: '{{ _env.SMTP_FROM }}'\n              to: '{{ emailTo }}'\n              subject: '{{ result.subject }}'\n              text: '{{ summary }}'\n"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-24",
+      "notes": "First release. Sums up a Drupal site's health in one message: Drush status, status report errors, errors logged in the last 24 hours, queue backlog, last cron run, TLS certificate expiry and home page response time. Raises an alert in Tipeline when something is wrong and can email the summary."
+    }
+  ],
+  "screenshots": [],
+  "guide": null,
+  "repo": null,
+  "deprecated": null
+}
