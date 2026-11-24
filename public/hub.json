@@ -25,7 +25,31 @@
       "checksum": "sha256:f8b7c3b1c681a1e036636e4d3d093afd05888a430418f211dfd73f1eaef3fe4f",
       "image": "images/plugin-drush.png",
       "group": "drush"
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-health-summary",
+      "name": "Drupal: Daily health summary for a site",
+      "description": "Checks a Drupal site's health with Drush and from outside, then sums it up in one message. Covers Drush status, status report errors, errors logged in the last 24 hours, queue backlog, when cron last ran, TLS (SSL) certificate expiry and home page response time. Returns ok, warning or critical, the problems found, the figures and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-24T06:27:32Z",
+      "file": "workflows/drupal-health-summary.yml",
+      "checksum": "sha256:ad1e54d7cf30e20a4d30b321c278dc4e2897a8b4cef53e3d10b9250cffe6df5e",
+      "image": "images/drupal-health-summary.png"
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-login-link",
+      "name": "Drupal: One-time login link for a user, sent by email",
+      "description": "Makes a one-time login link for the Drupal user with a given email address and emails it to that address, so it never shows up in a chat, a ticket or the run's results. Returns the account's user name and a summary; the link itself stays hidden.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-24T06:27:32Z",
+      "file": "workflows/drupal-login-link.yml",
+      "checksum": "sha256:573b845896da1a38c34c1a5741d74852dbd99f0645a7e96336b5d208800b84b4",
+      "image": "images/drupal-login-link.png"
     }
   ],
-  "updatedAt": "2026-11-22T06:09:26Z"
+  "updatedAt": "2026-11-24T06:27:39Z"
 }
