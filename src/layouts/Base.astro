@@ -7,6 +7,7 @@ import '../styles/components.css';
 import '../styles/pages.css';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
+import { SHOW_COLLECTIONS } from '../lib/catalog';
 
 interface Props {
   title?: string;
@@ -20,7 +21,7 @@ const metaDescription = description ?? 'Workflows, apps and plugins for Tipeline
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/+$/, '') || '/';
 const links = [
   { url: '/browse', label: 'Browse' },
-  { url: '/collections', label: 'Collections' },
+  ...(SHOW_COLLECTIONS ? [{ url: '/collections', label: 'Collections' }] : []),
 ];
 ---
 
@@ -63,6 +64,10 @@ const links = [
             }
           </nav>
           <div class="tl-site-header__spacer"></div>
+          <a class="tl-site-header__home" href="https://tipeline.com">
+            <span>tipeline.com</span>
+            <Icon name="external" size={14} />
+          </a>
           <button
             type="button"
             class="tl-site-header__theme"
@@ -89,7 +94,8 @@ const links = [
       </main>
       <footer class="tl-site-footer">
         <div class="tl-site-footer__inner">
-          <span>Tipeline Hub</span>
+          <strong class="tl-site-footer__brand">Tipeline Hub</strong>
+          <a href="https://tipeline.com">tipeline.com</a>
           <a href="https://github.com/tipeline/tipeline">Tipeline on GitHub</a>
           <a href="/hub.json">hub.json</a>
         </div>

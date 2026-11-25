@@ -1,16 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import CollectionCard from '../components/CollectionCard.astro';
-import CopyField from '../components/CopyField.astro';
 import Icon from '../components/Icon.astro';
 import ItemCard from '../components/ItemCard.astro';
-import { TYPE_PLURALS, getCollections, hubUrl, items, tagCounts, tagUrl, type ItemType } from '../lib/catalog';
+import { TYPE_PLURALS, SHOW_COLLECTIONS, getCollections, items, tagCounts, tagUrl, type ItemType } from '../lib/catalog';
 
 const types = (Object.keys(TYPE_PLURALS) as ItemType[])
   .map((type) => ({ type, label: TYPE_PLURALS[type], count: items.filter((i) => i.type === type).length }))
   .filter((t) => t.count > 0);
 const tags = tagCounts().slice(0, 12);
-const collections = (await getCollections()).slice(0, 3);
+const collections = SHOW_COLLECTIONS ? (await getCollections()).slice(0, 3) : [];
 const newest = items.slice(0, 8);
 ---
 
@@ -50,10 +49,6 @@ const newest = items.slice(0, 8);
           ))
         }
       </div>
-      <div class="tl-search-hero__hub">
-        <span>Add this hub in Tipeline → Settings → Hubs:</span>
-        <CopyField value={hubUrl(Astro.site)} label="Copy hub address" />
-      </div>
     </div>
   </section>
   <div class="tl-container tl-home__sections">
@@ -74,15 +69,19 @@ const newest = items.slice(0, 8);
         </section>
       )
     }
-    <section class="tl-section" aria-labelledby="tl-home-collections">
-      <div class="tl-section-heading tl-section-heading--title">
-        <h2 class="tl-section-heading__title" id="tl-home-collections">Collections</h2>
-        <a class="tl-section-heading__link" href="/collections">All collections</a>
-      </div>
-      <div class="tl-grid tl-grid--collections">
-        {collections.map((collection) => <CollectionCard collection={collection} />)}
-      </div>
-    </section>
+    {
+      collections.length > 0 && (
+        <section class="tl-section" aria-labelledby="tl-home-collections">
+          <div class="tl-section-heading tl-section-heading--title">
+            <h2 class="tl-section-heading__title" id="tl-home-collections">Collections</h2>
+            <a class="tl-section-heading__link" href="/collections">All collections</a>
+          </div>
+          <div class="tl-grid tl-grid--collections">
+            {collections.map((collection) => <CollectionCard collection={collection} />)}
+          </div>
+        </section>
+      )
+    }
     <section class="tl-section" aria-labelledby="tl-home-new">
       <div class="tl-section-heading tl-section-heading--title">
         <h2 class="tl-section-heading__title" id="tl-home-new">New and updated</h2>

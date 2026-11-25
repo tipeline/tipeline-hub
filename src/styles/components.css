@@ -524,16 +524,6 @@ a.tl-publisher:hover {
   justify-content: center;
   gap: 8px;
 }
-.tl-search-hero__hub {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 8px;
-  color: var(--tl-text-2);
-  font-size: 13px;
-}
 
 @media (max-width: 640px) {
   .tl-search-hero__inner {
@@ -588,6 +578,10 @@ a.tl-publisher:hover {
 }
 .tl-site-footer a:hover {
   color: var(--tl-text-1);
+}
+.tl-site-footer__brand {
+  color: var(--tl-text-1);
+  font-weight: 600;
 }
 .tl-site-footer__spacer {
   flex: 1 1 0;
@@ -678,6 +672,16 @@ a.tl-publisher:hover {
 }
 .tl-site-header__spacer {
   flex: 1 1 0;
+}
+.tl-site-header__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--tl-text-2);
+  font-size: 14px;
+}
+.tl-site-header__home:hover {
+  color: var(--tl-text-1);
 }
 
 @media (max-width: 640px) {

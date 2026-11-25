@@ -68,8 +68,8 @@ const byKey = new Map(items.map((item) => [itemKey(item.type, item.identifier), 
 export const findItem = (type: ItemType, identifier: string) => byKey.get(itemKey(type, identifier));
 export const itemUrl = (item: Item) => `/${TYPE_SLUGS[item.type]}/${item.identifier}`;
 
-/** The hub's address, which people add in Tipeline. */
-export const hubUrl = (site: URL | undefined) => String(site ?? '').replace(/\/+$/, '');
+/** Collections stay off the menu and home page until there are some worth showing. */
+export const SHOW_COLLECTIONS = false;
 
 export const tagUrl = (tag: string) => `/tag/${encodeURIComponent(normalizeTag(tag).replace(/ /g, '-'))}`;
 
