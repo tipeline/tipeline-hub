@@ -62,7 +62,20 @@
       "checksum": "sha256:c6cc722c0e74c85408e54dd72dfc3f8b0c35d1513bf032ae29c9643e45f05123",
       "image": "images/plugin-google-drive.png",
       "group": "googledrive"
+    },
+    {
+      "type": "plugin",
+      "identifier": "google-docs",
+      "name": "Google Docs",
+      "description": "Creates Google Docs from Markdown or HTML, fills in templates, reads, exports and edits documents.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-20T05:30:48Z",
+      "file": "plugins/google-docs.zip",
+      "checksum": "sha256:273fff091193843a8ea0784f4b276a4bf19768218a6346917dcdd0e14605224a",
+      "image": "images/plugin-google-docs.png",
+      "group": "googledocs"
     }
   ],
-  "updatedAt": "2026-11-25T02:27:30Z"
+  "updatedAt": "2026-11-25T05:24:10Z"
 }
