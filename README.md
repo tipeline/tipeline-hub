@@ -52,7 +52,7 @@ The site is set up for Cloudflare Workers static assets (`wrangler.jsonc`). To c
 If the domain changes, update `site` in `astro.config.mjs`. The address shown on the site
 comes from there.
 
-People add the hub in Tipeline under Settings → Hubs, using that address.
+Tipeline includes this hub by default, so people don't need to add it themselves.
 
 ## Contributing and license
 

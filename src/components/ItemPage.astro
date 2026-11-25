@@ -1,7 +1,6 @@
 ---
 // The item page around whichever tab is open: header, install box, tabs, details.
 import Base from '../layouts/Base.astro';
-import CopyField from './CopyField.astro';
 import Icon from './Icon.astro';
 import Requirement from './Requirement.astro';
 import VariableList from './VariableList.astro';
@@ -13,7 +12,6 @@ import {
   findItem,
   formatDate,
   getCollections,
-  hubUrl,
   itemUrl,
   tagUrl,
   usedBy,
@@ -87,10 +85,7 @@ const tabTitle = tabs.find((t) => t.id === tab && t.id !== 'overview')?.label;
           <Icon name="download" />
           <span>Download .{extension}</span>
         </a>
-        <p class="tl-install__note">
-          Or add this hub in Tipeline under Settings → Hubs, then install it from the Hub page.
-        </p>
-        <CopyField value={hubUrl(Astro.site)} label="Copy hub address" />
+        <p class="tl-install__note">Or install it from the Hub page in Tipeline.</p>
       </div>
     </header>
 
