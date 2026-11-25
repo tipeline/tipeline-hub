@@ -49,7 +49,20 @@
       "file": "workflows/drupal-login-link.yml",
       "checksum": "sha256:573b845896da1a38c34c1a5741d74852dbd99f0645a7e96336b5d208800b84b4",
       "image": "images/drupal-login-link.png"
+    },
+    {
+      "type": "plugin",
+      "identifier": "google-drive",
+      "name": "Google Drive",
+      "description": "Lists, uploads, downloads, moves, copies, shares and trashes Google Drive files and folders.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-20T05:30:48Z",
+      "file": "plugins/google-drive.zip",
+      "checksum": "sha256:c6cc722c0e74c85408e54dd72dfc3f8b0c35d1513bf032ae29c9643e45f05123",
+      "image": "images/plugin-google-drive.png",
+      "group": "googledrive"
     }
   ],
-  "updatedAt": "2026-11-24T06:27:39Z"
+  "updatedAt": "2026-11-25T02:27:30Z"
 }
