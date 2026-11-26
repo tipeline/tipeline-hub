@@ -75,7 +75,43 @@
       "checksum": "sha256:273fff091193843a8ea0784f4b276a4bf19768218a6346917dcdd0e14605224a",
       "image": "images/plugin-google-docs.png",
       "group": "googledocs"
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-database-backup",
+      "name": "Drupal: Database backup of a site",
+      "description": "Backs up a Drupal site's database as one gzipped SQL dump (.sql.gz), saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-25T05:45:10Z",
+      "file": "workflows/drupal-database-backup.yml",
+      "checksum": "sha256:8eafc19cc7b84b113762f554aafa490039228fb203a60328a2798b2171436be3",
+      "image": "images/drupal-database-backup.png"
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-files-backup",
+      "name": "Drupal: Files backup of a site (sites/default/files)",
+      "description": "Backs up a Drupal site's uploaded files (the public files folder, usually sites/default/files) as one .tar.gz archive, saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-25T05:45:10Z",
+      "file": "workflows/drupal-files-backup.yml",
+      "checksum": "sha256:f1cfc8acb6a2fe79402c8816d1b1c69b168d2141ea940557e6a34d06ee45f158",
+      "image": "images/drupal-files-backup.png"
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-restore-backup",
+      "name": "Drupal: Restore a backup of a site (database or files)",
+      "description": "Restores a Drupal site from a backup, after someone approves it: a database dump (.sql or .sql.gz) replaces the database, a files archive (.tar.gz) puts back the public files folder. Before changing anything it makes a fresh backup of what's there now, so the restore can be undone. Returns what was restored, where that fresh backup is, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-25T05:45:10Z",
+      "file": "workflows/drupal-restore-backup.yml",
+      "checksum": "sha256:22ff50e2cafb6f2d133bc335c4c0a3e7c9d7761a0b6aa2e1d3005f47c333e67c",
+      "image": "images/drupal-restore-backup.png"
     }
   ],
-  "updatedAt": "2026-11-25T05:24:10Z"
+  "updatedAt": "2026-11-26T04:04:40Z"
 }

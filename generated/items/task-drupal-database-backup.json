@@ -1,0 +1,187 @@
+{
+  "type": "task",
+  "identifier": "drupal-database-backup",
+  "name": "Drupal: Database backup of a site",
+  "summary": "Backs up a Drupal site's database as one gzipped SQL dump (.sql.gz), saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
+  "description": "Backs up a Drupal site's database as one gzipped SQL dump (.sql.gz), saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.\n\nHow it works: drush sql:dump writes the dump on the server (under ~/drush-backups), it's downloaded and deleted from the server. The cache, sessions and log tables are dumped empty, which keeps the backup small and loses nothing of value. Restore with \"Drupal: Restore a backup\". Meant to run by hand or on a schedule, e.g. every night, and before updates.\n\nNeeds the Drush plugin (group drush) from the hub and Drush on the site's server. In ~/.tipeline/.env set DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH (and DRUSH_SSH_PASSPHRASE if the key has one), DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/) and DRUSH_SITE_URI (the site's address, e.g. https://example.com). To upload to Google Drive, also the Google Drive plugin (group googledrive), GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, and optionally a global variable \"googleDriveToken\" (type OAuth Token) so you only sign in once.",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-25T05:45:10Z",
+  "file": "workflows/drupal-database-backup.yml",
+  "checksum": "sha256:8eafc19cc7b84b113762f554aafa490039228fb203a60328a2798b2171436be3",
+  "image": "images/drupal-database-backup.png",
+  "group": null,
+  "tags": [
+    "drupal",
+    "drush",
+    "backup",
+    "back-up",
+    "database",
+    "mysql",
+    "mariadb",
+    "postgresql",
+    "sql",
+    "dump",
+    "export",
+    "snapshot",
+    "copy",
+    "save",
+    "google-drive",
+    "drive",
+    "storage",
+    "nightly"
+  ],
+  "inputs": [
+    {
+      "name": "backupFolder",
+      "type": "string",
+      "label": "Backup folder",
+      "description": "Folder on this computer to save the backup in, e.g. ~/Backups/example.com. Empty = ~/Tipeline/backups/<site>.",
+      "required": false
+    },
+    {
+      "name": "driveFolder",
+      "type": "string",
+      "label": "Google Drive folder",
+      "description": "Also upload the backup to this Google Drive folder (its link from the address bar, or its ID). Empty = no upload.",
+      "required": false
+    },
+    {
+      "name": "keepLocalCopy",
+      "type": "boolean",
+      "label": "Keep the local copy",
+      "description": "After uploading to Google Drive, keep the backup on this computer too. Off = delete it once it's on Drive.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "What was backed up, how big it is and where it went.",
+      "required": false
+    },
+    {
+      "name": "file",
+      "type": "string",
+      "label": "Backup file",
+      "description": "Full path of the backup on this computer. Empty when it was deleted after the Drive upload.",
+      "required": false
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "label": "Size",
+      "description": "Size of the backup in bytes.",
+      "required": false
+    },
+    {
+      "name": "driveLink",
+      "type": "string",
+      "label": "Google Drive link",
+      "description": "Link to the backup on Google Drive. Empty when it wasn't uploaded.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "drush",
+      "identifier": "drush"
+    },
+    {
+      "group": "googledrive",
+      "identifier": "google-drive"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "ssh",
+      "label": ""
+    },
+    {
+      "type": "oauth2",
+      "label": "accounts.google.com"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SITE_URI"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_HOST"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_USER"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_KEY_PATH"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_PASSPHRASE"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_PROJECT_DIR"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_ID"
+    },
+    {
+      "type": "env",
+      "label": "GOOGLE_CLIENT_SECRET"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "remote",
+      "label": "Servers & databases",
+      "review": true
+    },
+    {
+      "key": "files.write",
+      "label": "Changes or deletes files",
+      "review": true
+    },
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "drupal-database-backup.yml",
+      "size": 11257,
+      "text": "version: 1.0.0\nname: 'Drupal: Database backup of a site'\ndescription: |\n  Backs up a Drupal site's database as one gzipped SQL dump (.sql.gz), saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.\n\n  How it works: drush sql:dump writes the dump on the server (under ~/drush-backups), it's downloaded and deleted from the server. The cache, sessions and log tables are dumped empty, which keeps the backup small and loses nothing of value. Restore with \"Drupal: Restore a backup\". Meant to run by hand or on a schedule, e.g. every night, and before updates.\n\n  Needs the Drush plugin (group drush) from the hub and Drush on the site's server. In ~/.tipeline/.env set DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH (and DRUSH_SSH_PASSPHRASE if the key has one), DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/) and DRUSH_SITE_URI (the site's address, e.g. https://example.com). To upload to Google Drive, also the Google Drive plugin (group googledrive), GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, and optionally a global variable \"googleDriveToken\" (type OAuth Token) so you only sign in once.\nauthor: Tipeline\ntags: [drupal, drush, backup, back-up, database, mysql, mariadb, postgresql, sql, dump, export, snapshot, copy, save, google-drive, drive, storage, nightly]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: backupFolder\n      label: Backup folder\n      description: Folder on this computer to save the backup in, e.g. ~/Backups/example.com. Empty = ~/Tipeline/backups/<site>.\n      value: ''\n      visibility: public\n    - type: string\n      name: driveFolder\n      label: Google Drive folder\n      description: Also upload the backup to this Google Drive folder (its link from the address bar, or its ID). Empty = no upload.\n      value: ''\n      visibility: public\n    - type: boolean\n      name: keepLocalCopy\n      label: Keep the local copy\n      description: After uploading to Google Drive, keep the backup on this computer too. Off = delete it once it's on Drive.\n      value: true\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: What was backed up, how big it is and where it went.\n      value: ''\n      visibility: public\n      output: true\n    - type: string\n      name: file\n      label: Backup file\n      description: Full path of the backup on this computer. Empty when it was deleted after the Drive upload.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: size\n      label: Size\n      description: Size of the backup in bytes.\n      value: 0\n      visibility: public\n      output: true\n    - type: string\n      name: driveLink\n      label: Google Drive link\n      description: Link to the backup on Google Drive. Empty when it wasn't uploaded.\n      value: ''\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: plan, value: {}, visibility: private }\n    - { type: sshConnection, name: connection, visibility: private }\n    - { type: object, name: dump, value: {}, visibility: private }\n    - { type: object, name: backupFile, value: {}, visibility: private }\n    - { type: oauthToken, name: googleToken, visibility: private }\n    - { type: object, name: uploaded, value: {}, visibility: private }\n    - { type: boolean, name: removedLocal, value: false, visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    - group: script\n      name: runScript\n      label: Work out names and folders\n      params:\n        code: |\n          const url = String(siteUri || '').trim().replace(/\\/+$/, '');\n          if (!/^https?:\\/\\//i.test(url)) {\n            throw new Error('Set DRUSH_SITE_URI in ~/.tipeline/.env to the site\\'s address, e.g. https://example.com: the backup is named after it.');\n          }\n          const host = url.replace(/^https?:\\/\\//i, '').replace(/[/:].*$/, '');\n\n          // The plugins don't expand \"~\", so the folder is made absolute here.\n          const homeDir = String(home || userProfile || '').replace(/[\\\\/]+$/, '');\n          let dir = String(folder || '').trim().replace(/[\\\\/]+$/, '');\n          if (!dir || dir === '~' || /^~[\\\\/]/.test(dir)) {\n            if (!homeDir) throw new Error('Couldn\\'t find your home folder; set \"Backup folder\" to a full path.');\n            dir = dir ? homeDir + dir.slice(1) : homeDir + '/Tipeline/backups/' + host;\n          }\n          if (!/^(\\/|[A-Za-z]:[\\\\/]|\\\\\\\\)/.test(dir)) {\n            throw new Error('\"Backup folder\" must be a full path, e.g. ~/Backups/' + host + ', not ' + dir + '.');\n          }\n\n          const pad = (n) => String(n).padStart(2, '0');\n          const d = new Date();\n          const stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds());\n          const name = host + '-database-' + stamp + '.sql.gz';\n          return { url, host, dir, name, localPath: dir + '/' + name, startedAt: d.toISOString() };\n        context:\n          siteUri: '{{ _env.DRUSH_SITE_URI }}'\n          folder: '{{ backupFolder }}'\n          home: '{{ _env.HOME }}'\n          userProfile: '{{ _env.USERPROFILE }}'\n      destination: plan\n\n    - group: ssh\n      name: connect\n      params:\n        config:\n          host: '{{ _env.DRUSH_SSH_HOST }}'\n          username: '{{ _env.DRUSH_SSH_USER }}'\n          privateKeyPath: '{{ _env.DRUSH_SSH_KEY_PATH }}'\n          passphrase: '{{ _env.DRUSH_SSH_PASSPHRASE }}'\n      destination: connection\n\n    # From here on every step carries on when it fails, so the connection is\n    # always closed before the run ends; the checks below end it as failed.\n    - group: drush\n      name: sqlDump\n      label: Dump the database\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n        uri: '{{ _env.DRUSH_SITE_URI }}'\n        gzip: true\n        skipCacheTables: true\n      destination: dump\n      onError: continue\n\n    - group: flow\n      name: ifConditional\n      label: The dump failed\n      params:\n        firstOperand: '{{ dump.path }}'\n        compareAs: string\n        operator: empty\n        actions:\n          - group: ssh\n            name: close\n            params:\n              connection: '{= connection =}'\n          - group: flow\n            name: fail\n            params:\n              message: \"Drush couldn't dump the database, so nothing was backed up. Check the SSH settings and DRUSH_PROJECT_DIR; the \\\"Dump the database\\\" step shows Drush's error.\"\n\n    - group: drush\n      name: download\n      params:\n        connection: '{= connection =}'\n        remotePath: '{{ dump.path }}'\n        localPath: '{{ plan.localPath }}'\n        deleteRemote: true\n      destination: backupFile\n      onError: continue\n\n    # Already gone after a good download; this is for a download that failed.\n    - group: ssh\n      name: exec\n      label: Delete the dump from the server\n      params:\n        connection: '{= connection =}'\n        command: \"rm -f '{{ dump.path }}'\"\n      onError: continue\n\n    - group: ssh\n      name: close\n      params:\n        connection: '{= connection =}'\n\n    - group: flow\n      name: ifConditional\n      label: Download failed\n      params:\n        firstOperand: '{{ backupFile.path }}'\n        compareAs: string\n        operator: empty\n        actions:\n          - group: flow\n            name: fail\n            params:\n              message: \"Dumped the database, but couldn't download the dump to {{ plan.localPath }}; it was deleted from the server. The download step shows why.\"\n\n    - group: flow\n      name: ifConditional\n      label: Upload to Google Drive\n      params:\n        firstOperand: '{{ driveFolder }}'\n        compareAs: string\n        operator: notEmpty\n        actions:\n          - group: api\n            name: auth\n            label: Sign in to Google\n            params:\n              type: oauth2\n              clientId: '{{ _env.GOOGLE_CLIENT_ID }}'\n              clientSecret: '{{ _env.GOOGLE_CLIENT_SECRET }}'\n              scopes:\n                - 'https://www.googleapis.com/auth/drive'\n              authEndpoint: 'https://accounts.google.com/o/oauth2/v2/auth'\n              tokenEndpoint: 'https://oauth2.googleapis.com/token'\n              token: '{= _global.googleDriveToken =}'\n            destination: googleToken\n          # Keeps the sign-in for next time. Skipped (not failed) when the\n          # global variable doesn't exist.\n          - group: variable\n            name: set\n            label: Remember the sign-in\n            onError: continue\n            params:\n              name: _global.googleDriveToken\n              value: '{= googleToken =}'\n          - group: googledrive\n            name: uploadFile\n            params:\n              accessToken: '{{ googleToken.access_token }}'\n              path: '{{ backupFile.path }}'\n              folderId: '{{ driveFolder }}'\n            destination: uploaded\n          - group: flow\n            name: ifConditional\n            label: Delete the local copy\n            params:\n              firstOperand: '{= keepLocalCopy =}'\n              compareAs: boolean\n              operator: isFalse\n              actions:\n                - group: file\n                  name: remove\n                  params:\n                    src: '{{ backupFile.path }}'\n                - group: variable\n                  name: set\n                  params:\n                    name: removedLocal\n                    value: true\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const bytes = Number(backupFile.size) || 0;\n          const size = bytes >= 1e9 ? (bytes / 1e9).toFixed(1) + ' GB' : bytes >= 1e6 ? (bytes / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1e3)) + ' KB';\n          const seconds = Math.round((Date.now() - new Date(plan.startedAt)) / 1000);\n          const where = [];\n          if (!removedLocal) where.push('saved to ' + backupFile.path);\n          if (uploaded && uploaded.webViewLink) where.push('uploaded to Google Drive: ' + uploaded.webViewLink);\n          return {\n            summary: 'Backed up the database of **' + plan.host + '**: ' + size + ' (gzipped) in ' + seconds + ' s, ' + where.join(' and ') + '.',\n            file: removedLocal ? '' : backupFile.path,\n            size: bytes,\n            driveLink: (uploaded && uploaded.webViewLink) || '',\n          };\n        context:\n          plan: '{= plan =}'\n          backupFile: '{= backupFile =}'\n          uploaded: '{= uploaded =}'\n          removedLocal: '{= removedLocal =}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n    - group: variable\n      name: set\n      params:\n        name: file\n        value: '{{ result.file }}'\n    - group: variable\n      name: set\n      params:\n        name: size\n        value: '{= result.size =}'\n    - group: variable\n      name: set\n      params:\n        name: driveLink\n        value: '{{ result.driveLink }}'\n"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-25",
+      "notes": "First release. Backs up a Drupal site's database with drush sql:dump as one gzipped file, saved to a folder on this computer and optionally uploaded to Google Drive. The cache, sessions and log tables are dumped empty to keep it small."
+    }
+  ],
+  "screenshots": [],
+  "guide": null,
+  "repo": null,
+  "deprecated": null
+}
