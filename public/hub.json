@@ -111,7 +111,20 @@
       "file": "workflows/drupal-restore-backup.yml",
       "checksum": "sha256:22ff50e2cafb6f2d133bc335c4c0a3e7c9d7761a0b6aa2e1d3005f47c333e67c",
       "image": "images/drupal-restore-backup.png"
+    },
+    {
+      "type": "plugin",
+      "identifier": "gmail",
+      "name": "Gmail",
+      "description": "Sends, replies to, searches, reads, labels and trashes Gmail messages, reads threads, manages drafts and labels, and saves attachments.",
+      "author": "Tipeline",
+      "version": "1.1.0",
+      "updatedAt": "2026-11-26T04:39:03Z",
+      "file": "plugins/gmail.zip",
+      "checksum": "sha256:4384da1375b1b1f16dbf19025246a724de6bc9fc4de575bc5093d43b05e5541f",
+      "image": "images/plugin-gmail.png",
+      "group": "gmail"
     }
   ],
-  "updatedAt": "2026-11-26T04:04:40Z"
+  "updatedAt": "2026-11-26T05:05:58Z"
 }
