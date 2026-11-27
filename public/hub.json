@@ -128,7 +128,19 @@
       "image": "images/plugin-gmail.png",
       "group": "gmail",
       "featured": 1
+    },
+    {
+      "type": "task",
+      "identifier": "gmail-unread-emails",
+      "name": "Gmail: Unread emails from the last few days",
+      "description": "Unread emails in your Gmail inbox from the last few days, optionally only from one sender. Returns the sender, subject, date and a short preview of each, how many there are, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.1",
+      "updatedAt": "2026-11-25T02:27:30Z",
+      "file": "workflows/gmail-unread-emails.yml",
+      "checksum": "sha256:6e0dad370feed58beffb95d35199e8c0a6337b5037be313eeb1d0f4bcf9dc6ab",
+      "image": "images/gmail-unread-emails.png"
     }
   ],
-  "updatedAt": "2026-11-27T03:54:48Z"
+  "updatedAt": "2026-11-27T06:20:36Z"
 }
