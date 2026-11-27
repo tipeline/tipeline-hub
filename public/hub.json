@@ -11,7 +11,8 @@
       "file": "plugins/drupal.zip",
       "checksum": "sha256:b226af93502eb2931fc8ebeba4738a2ecd10e4886eaffd91daeefc85d9f68b49",
       "image": "images/plugin-drupal.png",
-      "group": "drupal"
+      "group": "drupal",
+      "featured": 4
     },
     {
       "type": "plugin",
@@ -61,7 +62,8 @@
       "file": "plugins/google-drive.zip",
       "checksum": "sha256:c6cc722c0e74c85408e54dd72dfc3f8b0c35d1513bf032ae29c9643e45f05123",
       "image": "images/plugin-google-drive.png",
-      "group": "googledrive"
+      "group": "googledrive",
+      "featured": 2
     },
     {
       "type": "plugin",
@@ -74,7 +76,8 @@
       "file": "plugins/google-docs.zip",
       "checksum": "sha256:273fff091193843a8ea0784f4b276a4bf19768218a6346917dcdd0e14605224a",
       "image": "images/plugin-google-docs.png",
-      "group": "googledocs"
+      "group": "googledocs",
+      "featured": 3
     },
     {
       "type": "task",
@@ -118,13 +121,14 @@
       "name": "Gmail",
       "description": "Sends, replies to, searches, reads, labels and trashes Gmail messages, reads threads, manages drafts and labels, and saves attachments.",
       "author": "Tipeline",
-      "version": "1.1.0",
-      "updatedAt": "2026-11-26T04:39:03Z",
+      "version": "1.1.1",
+      "updatedAt": "2026-11-27T02:46:50Z",
       "file": "plugins/gmail.zip",
-      "checksum": "sha256:4384da1375b1b1f16dbf19025246a724de6bc9fc4de575bc5093d43b05e5541f",
+      "checksum": "sha256:bdcd999f190633d2d6906eb7a00a7e657164894bf4912cba59cfaa9e31eb2067",
       "image": "images/plugin-gmail.png",
-      "group": "gmail"
+      "group": "gmail",
+      "featured": 1
     }
   ],
-  "updatedAt": "2026-11-26T05:05:58Z"
+  "updatedAt": "2026-11-27T03:54:48Z"
 }
