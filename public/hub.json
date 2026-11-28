@@ -3,13 +3,13 @@
     {
       "type": "plugin",
       "identifier": "drupal",
-      "name": "Drupal Plugin",
+      "name": "Drupal",
       "description": "Creates, reads, updates, and deletes Drupal content via JSON:API, plus a generic authorized API call.",
       "author": "Tipeline",
-      "version": "1.0.4",
-      "updatedAt": "2026-11-22T06:07:02Z",
+      "version": "1.0.5",
+      "updatedAt": "2026-11-28T06:41:28Z",
       "file": "plugins/drupal.zip",
-      "checksum": "sha256:b226af93502eb2931fc8ebeba4738a2ecd10e4886eaffd91daeefc85d9f68b49",
+      "checksum": "sha256:e3739dbcc5543584b5620477abd55afb904eb09e3efc18403bac88d9a32194e7",
       "image": "images/plugin-drupal.png",
       "group": "drupal",
       "featured": 4
@@ -142,5 +142,5 @@
       "image": "images/gmail-unread-emails.png"
     }
   ],
-  "updatedAt": "2026-11-27T06:20:36Z"
+  "updatedAt": "2026-11-28T06:41:28Z"
 }
