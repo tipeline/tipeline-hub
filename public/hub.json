@@ -153,7 +153,20 @@
       "checksum": "sha256:dab17e1c3262752926c2059c0a5173a04298ce2cf882b769f3c2b7a7b8eee4d9",
       "image": "images/plugin-google-calendar.png",
       "group": "googlecalendar"
+    },
+    {
+      "type": "plugin",
+      "identifier": "google-sheets",
+      "name": "Google Sheets",
+      "description": "Reads, finds, appends, updates, upserts and deletes rows in Google Sheets, and creates spreadsheets and adds or deletes tabs.",
+      "author": "Tipeline",
+      "version": "1.1.0",
+      "updatedAt": "2026-11-29T04:54:21Z",
+      "file": "plugins/google-sheets.zip",
+      "checksum": "sha256:cb1fee952ab47e5f98c07484090647e3559a5bb572bed4c2710e4a04e6be31c9",
+      "image": "images/plugin-google-sheets.png",
+      "group": "googlesheets"
     }
   ],
-  "updatedAt": "2026-11-29T04:12:27Z"
+  "updatedAt": "2026-11-29T06:14:18Z"
 }
