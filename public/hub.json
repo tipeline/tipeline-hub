@@ -179,7 +179,31 @@
       "checksum": "sha256:fcd28877c1502339240ed4c718331e1bce5a05f816ca23eb86a5abab2dd21a57",
       "image": "images/plugin-telegram.png",
       "group": "telegram"
+    },
+    {
+      "type": "task",
+      "identifier": "telegram-ask-approval",
+      "name": "Telegram: Ask for approval and get the answer",
+      "description": "Asks a person or group on Telegram to approve or decline something, with buttons under the message, and waits for the answer. Returns whether it was approved, who answered and when, and a summary; if nobody answers in time, it returns \"timeout\". The message is then updated to show the decision, without the buttons.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-29T23:23:43Z",
+      "file": "workflows/telegram-ask-approval.yml",
+      "checksum": "sha256:485212b074a9e0693d5137bc11ce9c6c459d7035984d3431851d2dc0debbaf5d",
+      "image": "images/telegram-ask-approval.png"
+    },
+    {
+      "type": "task",
+      "identifier": "telegram-send-message",
+      "name": "Telegram: Send a message to a chat",
+      "description": "Sends a text message from your Telegram bot to a person, group or channel. Returns the message's id and date, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-11-11T03:24:52Z",
+      "file": "workflows/telegram-send-message.yml",
+      "checksum": "sha256:2776a5bf35cffef632439b85e0f706d07902564db3d74341a491bc626fd6d825",
+      "image": "images/telegram-send-message.png"
     }
   ],
-  "updatedAt": "2026-11-29T22:02:23Z"
+  "updatedAt": "2026-11-29T23:23:50Z"
 }
