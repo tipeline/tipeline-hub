@@ -140,7 +140,20 @@
       "file": "workflows/gmail-unread-emails.yml",
       "checksum": "sha256:6e0dad370feed58beffb95d35199e8c0a6337b5037be313eeb1d0f4bcf9dc6ab",
       "image": "images/gmail-unread-emails.png"
+    },
+    {
+      "type": "plugin",
+      "identifier": "google-calendar",
+      "name": "Google Calendar",
+      "description": "Lists, creates, updates and deletes Google Calendar events, and checks free/busy times.",
+      "author": "Tipeline",
+      "version": "1.1.0",
+      "updatedAt": "2026-11-29T03:59:58Z",
+      "file": "plugins/google-calendar.zip",
+      "checksum": "sha256:dab17e1c3262752926c2059c0a5173a04298ce2cf882b769f3c2b7a7b8eee4d9",
+      "image": "images/plugin-google-calendar.png",
+      "group": "googlecalendar"
     }
   ],
-  "updatedAt": "2026-11-28T06:41:28Z"
+  "updatedAt": "2026-11-29T04:12:27Z"
 }
