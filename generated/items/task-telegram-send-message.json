@@ -1,0 +1,112 @@
+{
+  "type": "task",
+  "identifier": "telegram-send-message",
+  "name": "Telegram: Send a message to a chat",
+  "summary": "Sends a text message from your Telegram bot to a person, group or channel. Returns the message's id and date, and a summary.",
+  "description": "Sends a text message from your Telegram bot to a person, group or channel. Returns the\nmessage's id and date, and a summary.\n\nNeeds the Telegram plugin (group telegram) from the hub and a bot token from @BotFather\nin TELEGRAM_BOT_TOKEN (~/.tipeline/.env). A person must have pressed Start in the bot\nbefore it can message them; their chat id is in TELEGRAM_CHAT_ID if you set one. Other\nworkflows can call it to send notifications.",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-11-11T03:24:52Z",
+  "file": "workflows/telegram-send-message.yml",
+  "checksum": "sha256:2776a5bf35cffef632439b85e0f706d07902564db3d74341a491bc626fd6d825",
+  "image": "images/telegram-send-message.png",
+  "group": null,
+  "tags": [
+    "telegram",
+    "message",
+    "send",
+    "notify",
+    "notification",
+    "alert",
+    "bot",
+    "chat"
+  ],
+  "inputs": [
+    {
+      "name": "chat",
+      "type": "string",
+      "label": "Chat",
+      "description": "Chat id (a number; groups and channels start with -100) or @channelname. Empty = TELEGRAM_CHAT_ID.",
+      "required": false
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "label": "Message",
+      "description": "The text. HTML formatting works: <b>bold</b>, <i>italic</i>, <a href=\"https://…\">links</a>.",
+      "required": true
+    },
+    {
+      "name": "silent",
+      "type": "boolean",
+      "label": "Silent",
+      "description": "Deliver without a notification sound.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "Who the message went to.",
+      "required": false
+    },
+    {
+      "name": "messageId",
+      "type": "number",
+      "label": "Message ID",
+      "description": "Telegram's id for the sent message, to edit or delete it later.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "telegram",
+      "identifier": "telegram"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "env",
+      "label": "TELEGRAM_CHAT_ID"
+    },
+    {
+      "type": "env",
+      "label": "TELEGRAM_BOT_TOKEN"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "telegram-send-message.yml",
+      "size": 2790,
+      "text": "version: 1.0.0\nname: 'Telegram: Send a message to a chat'\ndescription: |\n  Sends a text message from your Telegram bot to a person, group or channel. Returns the\n  message's id and date, and a summary.\n\n  Needs the Telegram plugin (group telegram) from the hub and a bot token from @BotFather\n  in TELEGRAM_BOT_TOKEN (~/.tipeline/.env). A person must have pressed Start in the bot\n  before it can message them; their chat id is in TELEGRAM_CHAT_ID if you set one. Other\n  workflows can call it to send notifications.\nauthor: Tipeline\ntags: [telegram, message, send, notify, notification, alert, bot, chat]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: chat\n      label: Chat\n      description: Chat id (a number; groups and channels start with -100) or @channelname. Empty = TELEGRAM_CHAT_ID.\n      value: ''\n      visibility: public\n    - type: string\n      name: text\n      label: Message\n      description: 'The text. HTML formatting works: <b>bold</b>, <i>italic</i>, <a href=\"https://…\">links</a>.'\n      value: ''\n      required: true\n      visibility: public\n    - type: boolean\n      name: silent\n      label: Silent\n      description: Deliver without a notification sound.\n      value: false\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: Who the message went to.\n      value: ''\n      visibility: public\n      output: true\n    - type: number\n      name: messageId\n      label: Message ID\n      description: Telegram's id for the sent message, to edit or delete it later.\n      value: 0\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: string, name: chatId, value: '', visibility: private }\n    - { type: object, name: sent, value: {}, visibility: private }\n\n  actions:\n    - group: script\n      name: runScript\n      label: Pick the chat\n      params:\n        code: |\n          const id = String(chat || fallback || '').trim();\n          if (!id) throw new Error('Pass a chat id, or set TELEGRAM_CHAT_ID in ~/.tipeline/.env');\n          return id;\n        context:\n          chat: '{{ chat }}'\n          fallback: '{{ _env.TELEGRAM_CHAT_ID }}'\n      destination: chatId\n\n    - group: telegram\n      name: sendMessage\n      params:\n        botToken: '{{ _env.TELEGRAM_BOT_TOKEN }}'\n        chatId: '{{ chatId }}'\n        text: '{{ text }}'\n        parseMode: HTML\n        silent: '{{ silent }}'\n      destination: sent\n\n    - group: variable\n      name: set\n      params:\n        name: messageId\n        value: '{= sent.messageId =}'\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: 'Sent message {{ sent.messageId }} to {% if sent.chatTitle != \"\" %}{{ sent.chatTitle }}{% else %}chat {{ sent.chatId }}{% endif %}.'\n"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "notes": "First release. Sends a text message (HTML formatting works) from your Telegram bot to a person, group or channel, optionally without a notification sound, and returns the message id and a summary. Other workflows can call it to send notifications."
+    }
+  ],
+  "screenshots": [],
+  "guide": null,
+  "repo": null,
+  "deprecated": null
+}
