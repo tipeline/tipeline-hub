@@ -12,7 +12,8 @@
       "checksum": "sha256:301919ff2ffb07abc808440b2177a215d591c862782dca185ac62257034319d6",
       "image": "images/plugin-drupal.png",
       "group": "drupal",
-      "featured": 4
+      "featured": 4,
+      "signature": "ed25519:58916bafadb90338:p0iptHFavDshV4nwQu0g3K6Whn0CauQFbfley6vaKHZ4xNS3e78I8moDx/AnJwIBB9j9B6mIjB+FRNnNUxolDQ=="
     },
     {
       "type": "plugin",
@@ -25,7 +26,8 @@
       "file": "plugins/drush.zip",
       "checksum": "sha256:d5ae0b799835cc8ae2a5c8c6a3e24e2374a55fd360a1e7ec1febfbdc039517e7",
       "image": "images/plugin-drush.png",
-      "group": "drush"
+      "group": "drush",
+      "signature": "ed25519:58916bafadb90338:LfjaNgRwpzTr/C5OEr54sjMDVRMogbyikanax9UpSHgLcgBEcaH9TYBHK56+FusMh26muYxRsXJurQHNpaS5CQ=="
     },
     {
       "type": "task",
@@ -37,7 +39,8 @@
       "updatedAt": "2026-11-24T06:27:32Z",
       "file": "workflows/drupal-health-summary.yml",
       "checksum": "sha256:ad1e54d7cf30e20a4d30b321c278dc4e2897a8b4cef53e3d10b9250cffe6df5e",
-      "image": "images/drupal-health-summary.png"
+      "image": "images/drupal-health-summary.png",
+      "signature": "ed25519:58916bafadb90338:DUwgcRYyMeJAeMLSjx05QBRyp5JSzQVRFwM9+YU2R6yizlBErvOxSgu3BraHEv25iceRIAQbdlWnw4RX71uUDQ=="
     },
     {
       "type": "task",
@@ -49,7 +52,8 @@
       "updatedAt": "2026-11-24T06:27:32Z",
       "file": "workflows/drupal-login-link.yml",
       "checksum": "sha256:573b845896da1a38c34c1a5741d74852dbd99f0645a7e96336b5d208800b84b4",
-      "image": "images/drupal-login-link.png"
+      "image": "images/drupal-login-link.png",
+      "signature": "ed25519:58916bafadb90338:TpkKHEE5EEwRlfg7oFGenjBRSmKHoXJtfaew7hX01C4+U8aiUzs5y4i5L2sXd08ceTaVgrYzLn1fAr3Z+U1VDg=="
     },
     {
       "type": "plugin",
@@ -63,7 +67,8 @@
       "checksum": "sha256:c6cc722c0e74c85408e54dd72dfc3f8b0c35d1513bf032ae29c9643e45f05123",
       "image": "images/plugin-google-drive.png",
       "group": "googledrive",
-      "featured": 2
+      "featured": 2,
+      "signature": "ed25519:58916bafadb90338:6alQ39h0F2Fa+ajKrNOCuN80oX0HbQtDxQn5p1MiiytDS7hGaZPxvY/lcWcKKJ+Bo5Ebi2jWzEaz47TDmIEZAg=="
     },
     {
       "type": "plugin",
@@ -77,7 +82,8 @@
       "checksum": "sha256:273fff091193843a8ea0784f4b276a4bf19768218a6346917dcdd0e14605224a",
       "image": "images/plugin-google-docs.png",
       "group": "googledocs",
-      "featured": 3
+      "featured": 3,
+      "signature": "ed25519:58916bafadb90338:tuQ+Y+Nqe7jenMAShrBVDn/GLxdCOGwbh1P0DCxnZEzIlkjCgL38neOEVzxxB6ZNBYjhktCNEWELBhCx+RaEBg=="
     },
     {
       "type": "task",
@@ -89,7 +95,8 @@
       "updatedAt": "2026-11-25T05:45:10Z",
       "file": "workflows/drupal-database-backup.yml",
       "checksum": "sha256:8eafc19cc7b84b113762f554aafa490039228fb203a60328a2798b2171436be3",
-      "image": "images/drupal-database-backup.png"
+      "image": "images/drupal-database-backup.png",
+      "signature": "ed25519:58916bafadb90338:Gb7RbbDgSS7WEY+z1LXx8BB0GKGGkMUPnGEHGv449L5ZcGzTc5SBPHl0CoS9an2kyV6XJVbKNLbT+0Kd44I1Aw=="
     },
     {
       "type": "task",
@@ -101,7 +108,8 @@
       "updatedAt": "2026-11-25T05:45:10Z",
       "file": "workflows/drupal-files-backup.yml",
       "checksum": "sha256:f1cfc8acb6a2fe79402c8816d1b1c69b168d2141ea940557e6a34d06ee45f158",
-      "image": "images/drupal-files-backup.png"
+      "image": "images/drupal-files-backup.png",
+      "signature": "ed25519:58916bafadb90338:eeMKozx93DhQCMfUdDy0JZ8JdzsbpJ9+NHA1NXsPySAZX3KpiVXAuJuOy0BgX5bGKWjAyU7XKYOxABfwsQi4DQ=="
     },
     {
       "type": "task",
@@ -113,7 +121,8 @@
       "updatedAt": "2026-11-25T05:45:10Z",
       "file": "workflows/drupal-restore-backup.yml",
       "checksum": "sha256:22ff50e2cafb6f2d133bc335c4c0a3e7c9d7761a0b6aa2e1d3005f47c333e67c",
-      "image": "images/drupal-restore-backup.png"
+      "image": "images/drupal-restore-backup.png",
+      "signature": "ed25519:58916bafadb90338:rp4pfTQ9c0Dkv1herKwbveyofpNKfAGMq0QyEv61UiilSBB+nh4jaSdDZZ481AVTHGTh0DvUsxads+I/cuXnBQ=="
     },
     {
       "type": "plugin",
@@ -127,7 +136,8 @@
       "checksum": "sha256:f0591abfd20737de33394433c55384f7792e262cd44b274a1fbe7c6721eff105",
       "image": "images/plugin-gmail.png",
       "group": "gmail",
-      "featured": 1
+      "featured": 1,
+      "signature": "ed25519:58916bafadb90338:+ejmam90SpZ4gUfiGzJq4bw5Oz6eXg5mpxjGJGeO5cYe5RXp3X9GMN2MP13mRSn96WYWsYHhwSVtqiyExijLDw=="
     },
     {
       "type": "task",
@@ -139,7 +149,8 @@
       "updatedAt": "2026-11-25T02:27:30Z",
       "file": "workflows/gmail-unread-emails.yml",
       "checksum": "sha256:6e0dad370feed58beffb95d35199e8c0a6337b5037be313eeb1d0f4bcf9dc6ab",
-      "image": "images/gmail-unread-emails.png"
+      "image": "images/gmail-unread-emails.png",
+      "signature": "ed25519:58916bafadb90338:Feuk54Y+/bCuSA3pMpO/7/a+dAq22YdpGTvT8nkh5u24IB0T8+Ghil7l0UnWJ9xOv3/YoDRS9Op95Att6zdYDg=="
     },
     {
       "type": "plugin",
@@ -152,7 +163,8 @@
       "file": "plugins/google-calendar.zip",
       "checksum": "sha256:dab17e1c3262752926c2059c0a5173a04298ce2cf882b769f3c2b7a7b8eee4d9",
       "image": "images/plugin-google-calendar.png",
-      "group": "googlecalendar"
+      "group": "googlecalendar",
+      "signature": "ed25519:58916bafadb90338:PcSNyR5P/d+4pIxQFybUSOtN2bE3i7wGii/7hzSTN8nijSrv/Wp0ZA5+h4njOZrs0plO+M3SM8jCI+RybO/QBg=="
     },
     {
       "type": "plugin",
@@ -165,7 +177,8 @@
       "file": "plugins/google-sheets.zip",
       "checksum": "sha256:cb1fee952ab47e5f98c07484090647e3559a5bb572bed4c2710e4a04e6be31c9",
       "image": "images/plugin-google-sheets.png",
-      "group": "googlesheets"
+      "group": "googlesheets",
+      "signature": "ed25519:58916bafadb90338:9Hilw+jDHnTRiPiO8fxiStoDj4iiJjsSqLDP2Jrh6LFtEV/BYzCcbZGeD3wy6FsD7DhVrs7FZ3jppp2vcOwMCA=="
     },
     {
       "type": "plugin",
@@ -178,7 +191,8 @@
       "file": "plugins/telegram.zip",
       "checksum": "sha256:fcd28877c1502339240ed4c718331e1bce5a05f816ca23eb86a5abab2dd21a57",
       "image": "images/plugin-telegram.png",
-      "group": "telegram"
+      "group": "telegram",
+      "signature": "ed25519:58916bafadb90338:cDrgMj0g8yVoYtVDt3d5LEGhZabjQXFGpTIe+8waENt2xA/8ZKVx3G339LGfY7e+I8RRKHoSVYW5sp4EAx6xDQ=="
     },
     {
       "type": "task",
@@ -190,7 +204,8 @@
       "updatedAt": "2026-11-29T23:23:43Z",
       "file": "workflows/telegram-ask-approval.yml",
       "checksum": "sha256:485212b074a9e0693d5137bc11ce9c6c459d7035984d3431851d2dc0debbaf5d",
-      "image": "images/telegram-ask-approval.png"
+      "image": "images/telegram-ask-approval.png",
+      "signature": "ed25519:58916bafadb90338:Gg6UMWNlKH1NfCeCSmiYNROlKWR30F3Lgb24Boj86GePPTVzsaNUefctsew9mFHR42ESCOaKB15h6rTDErYbCg=="
     },
     {
       "type": "task",
@@ -202,7 +217,8 @@
       "updatedAt": "2026-11-29T23:24:01Z",
       "file": "workflows/telegram-send-message.yml",
       "checksum": "sha256:2776a5bf35cffef632439b85e0f706d07902564db3d74341a491bc626fd6d825",
-      "image": "images/telegram-send-message.png"
+      "image": "images/telegram-send-message.png",
+      "signature": "ed25519:58916bafadb90338:7LcR3OfTZimBwkiq/E3fcM9sCAYBXSAu8HDBX+tBqaIF2zTWYF2rvsTgrL0SOOgdAfL3bYLd9YmS/YNYZqq1Cg=="
     },
     {
       "type": "plugin",
@@ -215,7 +231,8 @@
       "file": "plugins/discord.zip",
       "checksum": "sha256:7a3a277bb4a5c4d9d2e453e97727994a5b561fa176d65d99a16ac194a83f1614",
       "image": "images/plugin-discord.png",
-      "group": "discord"
+      "group": "discord",
+      "signature": "ed25519:58916bafadb90338:WzRIZp8rxqPFGyTjZM7L+mc5k7xxCmQW1KQKoHHmDtVeofqEIdoUExDSwzEa8pHKoURuASzR1IMHkVodcvYRBw=="
     }
   ],
   "updatedAt": "2026-12-07T04:07:39Z"
