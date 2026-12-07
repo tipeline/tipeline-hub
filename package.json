@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "description": "The public Tipeline hub: a static site plus the hub.json and files Tipeline installs from.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tipeline/tipeline-hub.git"
+  },
   "scripts": {
     "dev": "astro dev",
     "verify": "node scripts/verify-catalog.mjs",

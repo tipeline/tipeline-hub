@@ -11,3 +11,9 @@ This product includes third-party material:
 
 - IBM Plex Sans and IBM Plex Mono (public/fonts), Copyright IBM Corp.,
   licensed under the SIL Open Font License 1.1 (see public/fonts/OFL.txt).
+
+Service logos (public/images, and image.png inside public/plugins/*.zip) are
+trademarks of their respective owners. They are used only to show which service a
+plugin or workflow connects to, and they are not covered by the Apache License.
+Plugins and workflows on the hub are not made, endorsed or supported by those
+services' owners.
