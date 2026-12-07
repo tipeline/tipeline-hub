@@ -6,7 +6,7 @@
   "description": "Sends a text message from your Telegram bot to a person, group or channel. Returns the\nmessage's id and date, and a summary.\n\nNeeds the Telegram plugin (group telegram) from the hub and a bot token from @BotFather\nin TELEGRAM_BOT_TOKEN (~/.tipeline/.env). A person must have pressed Start in the bot\nbefore it can message them; their chat id is in TELEGRAM_CHAT_ID if you set one. Other\nworkflows can call it to send notifications.",
   "author": "Tipeline",
   "version": "1.0.0",
-  "updatedAt": "2026-11-11T03:24:52Z",
+  "updatedAt": "2026-11-29T23:24:01Z",
   "file": "workflows/telegram-send-message.yml",
   "checksum": "sha256:2776a5bf35cffef632439b85e0f706d07902564db3d74341a491bc626fd6d825",
   "image": "images/telegram-send-message.png",
