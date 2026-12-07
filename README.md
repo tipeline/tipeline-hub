@@ -13,7 +13,7 @@ or database.
 | Catalog and downloads | `public/hub.json`, `public/workflows`, `public/plugins`, `public/apps`, `public/images` | Generated |
 | Item page data | `generated/items/*.json` | Generated |
 
-Generated files come from `npm run publish:hub` in the private `tipeline-catalog` repo, which
+Generated files come from `npm run publish:hub` in the [tipeline-catalog](https://github.com/tipeline/tipeline-catalog) repo, which
 is also where item names, descriptions, tags, changelogs and screenshots are edited. Don't
 edit them here: the next publish replaces them.
 
