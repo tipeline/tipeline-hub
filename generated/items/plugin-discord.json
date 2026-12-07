@@ -6,7 +6,7 @@
   "description": "Posts to Discord through a webhook, or with a bot sends, reads and deletes messages, reacts, lists channels and starts threads.",
   "author": "Tipeline",
   "version": "1.0.0",
-  "updatedAt": "2026-11-11T03:24:52Z",
+  "updatedAt": "2026-12-06T18:50:57Z",
   "file": "plugins/discord.zip",
   "checksum": "sha256:7a3a277bb4a5c4d9d2e453e97727994a5b561fa176d65d99a16ac194a83f1614",
   "image": "images/plugin-discord.png",
