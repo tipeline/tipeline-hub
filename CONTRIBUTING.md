@@ -11,7 +11,7 @@ This repo is the website: pages, components, styles and collections. The catalog
 |---|---|
 | Layout, styles, components, pages | `src/` in this repo |
 | Collections on the home page | `content/collections.yml` in this repo |
-| An item's files, name, description, tags or screenshots | The catalog, not this repo |
+| An item's files, name, description, tags or screenshots | [tipeline-catalog](https://github.com/tipeline/tipeline-catalog), not this repo |
 
 `public/hub.json`, `public/{workflows,plugins,apps,images}` and `generated/items/` are
 written by the catalog's publish step. Pull requests that edit them by hand will be closed,
