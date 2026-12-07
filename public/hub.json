@@ -6,10 +6,10 @@
       "name": "Drupal",
       "description": "Creates, reads, updates, and deletes Drupal content via JSON:API, plus a generic authorized API call.",
       "author": "Tipeline",
-      "version": "1.0.5",
-      "updatedAt": "2026-11-28T06:41:28Z",
+      "version": "1.0.6",
+      "updatedAt": "2026-12-07T04:07:39Z",
       "file": "plugins/drupal.zip",
-      "checksum": "sha256:e3739dbcc5543584b5620477abd55afb904eb09e3efc18403bac88d9a32194e7",
+      "checksum": "sha256:301919ff2ffb07abc808440b2177a215d591c862782dca185ac62257034319d6",
       "image": "images/plugin-drupal.png",
       "group": "drupal",
       "featured": 4
@@ -20,10 +20,10 @@
       "name": "Drush",
       "description": "Runs Drush on a Drupal site over SSH or locally: status, cache rebuild, updates, deploy, config, cron, modules, security updates, logs, login links, database dumps and file transfer.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-22T03:39:12Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-07T04:07:39Z",
       "file": "plugins/drush.zip",
-      "checksum": "sha256:f8b7c3b1c681a1e036636e4d3d093afd05888a430418f211dfd73f1eaef3fe4f",
+      "checksum": "sha256:d5ae0b799835cc8ae2a5c8c6a3e24e2374a55fd360a1e7ec1febfbdc039517e7",
       "image": "images/plugin-drush.png",
       "group": "drush"
     },
@@ -121,10 +121,10 @@
       "name": "Gmail",
       "description": "Sends, replies to, searches, reads, labels and trashes Gmail messages, reads threads, manages drafts and labels, and saves attachments.",
       "author": "Tipeline",
-      "version": "1.1.1",
-      "updatedAt": "2026-11-27T02:46:50Z",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-07T04:07:39Z",
       "file": "plugins/gmail.zip",
-      "checksum": "sha256:bdcd999f190633d2d6906eb7a00a7e657164894bf4912cba59cfaa9e31eb2067",
+      "checksum": "sha256:f0591abfd20737de33394433c55384f7792e262cd44b274a1fbe7c6721eff105",
       "image": "images/plugin-gmail.png",
       "group": "gmail",
       "featured": 1
@@ -218,5 +218,5 @@
       "group": "discord"
     }
   ],
-  "updatedAt": "2026-12-06T18:51:05Z"
+  "updatedAt": "2026-12-07T04:07:39Z"
 }
