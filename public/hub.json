@@ -235,5 +235,6 @@
       "signature": "ed25519:58916bafadb90338:WzRIZp8rxqPFGyTjZM7L+mc5k7xxCmQW1KQKoHHmDtVeofqEIdoUExDSwzEa8pHKoURuASzR1IMHkVodcvYRBw=="
     }
   ],
-  "updatedAt": "2026-12-07T04:07:39Z"
+  "updatedAt": "2026-12-07T04:07:39Z",
+  "namespace": "tipeline"
 }
