@@ -66,7 +66,8 @@ export function permissionLines(permissions: PluginPermissions | null): { text: 
   if (permissions.files === 'workflow') lines.push({ text: 'Reads and writes files your workflows point it to', alert: false });
   if (permissions.files === 'read') lines.push({ text: 'Reads files anywhere on your computer', alert: true });
   if (permissions.files === 'write') lines.push({ text: 'Reads and writes files anywhere on your computer', alert: true });
-  if (permissions.programs) lines.push({ text: 'Runs programs on your computer', alert: true });
+  // Node's permissions don't reach a program a plugin starts.
+  if (permissions.programs) lines.push({ text: 'Runs programs on your computer (full access)', alert: true });
   return lines.length ? lines : [{ text: 'Needs no network, files or programs', alert: false }];
 }
 
