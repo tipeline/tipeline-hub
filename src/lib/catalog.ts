@@ -33,6 +33,11 @@ export interface Item {
   capabilities: { key: string; label: string; review: boolean }[];
   unknownWorkflows: string[];
   actions: { name: string; description: string }[];
+  /**
+   * Plugins: what it declares it needs (its package.json "tipeline.permissions"); null when it
+   * declares nothing (full access); absent in page data from before permissions existed.
+   */
+  permissions?: PluginPermissions | null;
   source: { name: string; size: number; text: string | null }[];
   changelog: { version: string; date: string | null; notes: string }[];
   screenshots: { src: string; caption: string }[];
@@ -40,6 +45,30 @@ export interface Item {
   guide?: { title: string; markdown: string } | null;
   repo: string | null;
   deprecated: string | null;
+}
+
+export interface PluginPermissions {
+  network: string[] | 'workflow' | 'any';
+  files: false | 'workflow' | 'read' | 'write';
+  programs: boolean;
+}
+
+/**
+ * A plugin's permissions in plain words, one line each, as Tipeline shows them
+ * (tipeline packages/utils/src/pluginPermissions.ts). `alert`: worth a second look.
+ */
+export function permissionLines(permissions: PluginPermissions | null): { text: string; alert: boolean }[] {
+  if (!permissions) return [{ text: "Not declared: full access. It doesn't say what it does", alert: true }];
+  const lines: { text: string; alert: boolean }[] = [];
+  if (permissions.network === 'any') lines.push({ text: 'Connects to any address', alert: true });
+  else if (permissions.network === 'workflow') lines.push({ text: 'Connects to the addresses your workflows give it', alert: false });
+  else if (permissions.network.length) lines.push({ text: `Connects to ${permissions.network.join(', ')}`, alert: false });
+  if (permissions.files === 'workflow') lines.push({ text: 'Reads and writes files your workflows point it to', alert: false });
+  if (permissions.files === 'read') lines.push({ text: 'Reads files anywhere on your computer', alert: true });
+  if (permissions.files === 'write') lines.push({ text: 'Reads and writes files anywhere on your computer', alert: true });
+  // Node's permissions don't reach a program a plugin starts.
+  if (permissions.programs) lines.push({ text: 'Runs programs on your computer (full access)', alert: true });
+  return lines.length ? lines : [{ text: 'Needs no network, files or programs', alert: false }];
 }
 
 export const TYPE_LABELS: Record<ItemType, string> = { task: 'Workflow', app: 'App', plugin: 'Plugin' };

@@ -13,6 +13,7 @@ import {
   formatDate,
   getCollections,
   itemUrl,
+  permissionLines,
   tagUrl,
   usedBy,
   type Item,
@@ -118,7 +119,11 @@ const tabTitle = tabs.find((t) => t.id === tab && t.id !== 'overview')?.label;
         <section class="tl-panel">
           <h2 class="tl-panel__label">Can access</h2>
           {
-            item.capabilities.length ? (
+            item.type === 'plugin' && item.permissions !== undefined ? (
+              permissionLines(item.permissions).map((line) => (
+                <Requirement icon={line.alert ? 'alert' : 'check'} text={line.text} />
+              ))
+            ) : item.capabilities.length ? (
               item.capabilities.map((capability) => (
                 <Requirement icon={capability.review ? 'alert' : 'check'} text={capability.label} />
               ))
