@@ -78,7 +78,7 @@ const tabTitle = tabs.find((t) => t.id === tab && t.id !== 'overview')?.label;
         <div class="tl-meta-row">
           {item.author && <span class="tl-publisher">{item.author}</span>}
           <span class="tl-mono">v{item.version}</span>
-          <span>Updated {formatDate(item.updatedAt)}</span>
+          <span>Updated {formatDate(item.updatedAt)} (UTC)</span>
         </div>
       </div>
       <div class="tl-install">
