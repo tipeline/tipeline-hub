@@ -24,5 +24,8 @@ jobs:
       # Type-check the site.
       - run: npm run check
 
+      # Unit tests for the build scripts.
+      - run: npm test
+
       # build runs verify first: every file in hub.json exists and matches its checksum.
       - run: npm run build

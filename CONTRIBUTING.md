@@ -33,11 +33,13 @@ You need Node.js 24 (see `.nvmrc`).
 npm install
 npm run dev     # local site with live reload
 npm run check   # type-check
+npm test        # unit tests for the scripts in scripts/
 npm run build   # verify the catalog files, then build into dist/
 ```
 
-Run `npm run check` and `npm run build` before opening a pull request, and keep each pull
-request focused on one change.
+Run `npm run check`, `npm test` and `npm run build` before opening a pull request, and keep each
+pull request focused on one change. **Changes to the scripts in `scripts/` come with tests** in
+`test/` that would fail without the change.
 
 ## Branches
 

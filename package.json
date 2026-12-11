@@ -14,7 +14,8 @@
     "verify": "node scripts/verify-catalog.mjs",
     "check": "astro check",
     "build": "npm run verify && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "astro": "7.5.0",
