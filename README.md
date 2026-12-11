@@ -28,6 +28,7 @@ build the site.
 npm install
 npm run dev       # local site with live reload
 npm run check     # type-check
+npm test          # unit tests for the scripts in scripts/
 npm run verify    # every file in hub.json exists and matches its checksum
 npm run build     # verify, then build into dist/
 npx wrangler dev  # serve dist/ the way Cloudflare does
