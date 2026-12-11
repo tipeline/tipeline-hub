@@ -1,5 +1,7 @@
 # Tipeline Hub
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tipeline/tipeline-hub/badge)](https://scorecard.dev/viewer/?uri=github.com/tipeline/tipeline-hub)
+
 The public hub for Tipeline: a static site built with Astro and hosted on Cloudflare. It has
 the pages people browse, and the `hub.json` and files Tipeline downloads. There's no server
 or database.
