@@ -343,8 +343,21 @@
       "checksum": "sha256:9ec18c9765bafc060037a4ccc519465954505eab83f47a47d8ef01e8a1c5afc9",
       "image": "images/slack-ask-approval.png",
       "signature": "ed25519:58916bafadb90338:g8a3WBCw5DJE/iDEeLySZ98AYCRQFs7df6ScTECZm5rhQ0bAZgVSfH9ucpNoO6IH5mU3UQ3K68tbhuBi2DoaAA=="
+    },
+    {
+      "type": "task",
+      "identifier": "slack-send-message",
+      "name": "Slack: Post a message to a channel",
+      "description": "Posts a message to a Slack channel or person as your Slack app's bot. To reply in a thread instead, paste the link of the message to reply to in \"Reply in thread\". Returns the message's link and timestamp, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-13T05:23:46Z",
+      "file": "workflows/slack-send-message.yml",
+      "checksum": "sha256:366a017142bbcb7cc111184730f4b54f83d44461f9035065ace3f140c1b9319f",
+      "image": "images/slack-send-message.png",
+      "signature": "ed25519:58916bafadb90338:Le/EVcWTXKINu/M9h36qOT4Zo6OEqxpviJCX38b9YQRiXspNaVz3TIEUDpm2E9pHtW293o/dcfYULm6caoP3Cg=="
     }
   ],
-  "updatedAt": "2026-12-13T04:49:18Z",
+  "updatedAt": "2026-12-13T05:23:46Z",
   "namespace": "tipeline"
 }
