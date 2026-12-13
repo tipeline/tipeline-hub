@@ -308,8 +308,43 @@
       "checksum": "sha256:dcb40cb407838c51d7ede4f8e7e1e894b5afd3b9a318b9864131534a96d561f8",
       "image": "images/discord-ask-approval.png",
       "signature": "ed25519:58916bafadb90338:49GByswUPbLNVfD05r8qtyBCsseiLCQLYgTj5xFsXkyqqEeZoE4pNi3nBuAtmkQUvQ8jpDhb6p3wfMLmfn4MCQ=="
+    },
+    {
+      "type": "plugin",
+      "identifier": "slack",
+      "name": "Slack",
+      "description": "Sends, schedules, replies to and updates Slack messages, reads threads, uploads files, works with reactions, manages channels and their members, and finds people.",
+      "author": "Tipeline",
+      "version": "1.1.0",
+      "updatedAt": "2026-12-13T04:49:18Z",
+      "file": "plugins/slack.zip",
+      "checksum": "sha256:81e4af5fe350e70c0dcc2321cf007a14117eb1d81996c7033db9b917825fa8e5",
+      "image": "images/plugin-slack.png",
+      "group": "slack",
+      "permissions": {
+        "network": [
+          "files.slack.com",
+          "slack.com"
+        ],
+        "files": "workflow",
+        "programs": false
+      },
+      "signature": "ed25519:58916bafadb90338:yQkRsqjGgYQjX8gM9yeRnh4NgA5ZTWRWdCsHf9CUWxbqpt9otZOFxb7T3ByTsHrbiDLnIbs6aB/iwHDWwEinCw=="
+    },
+    {
+      "type": "task",
+      "identifier": "slack-ask-approval",
+      "name": "Slack: Ask for approval and get the answer",
+      "description": "Asks people in a Slack channel to approve or decline something, by reacting ✅ or ❌ to the bot's message, and waits for the answer. Returns whether it was approved, who answered and when, and a summary; if nobody answers in time, it returns \"timeout\". The message is then edited to show the decision.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-13T04:49:18Z",
+      "file": "workflows/slack-ask-approval.yml",
+      "checksum": "sha256:9ec18c9765bafc060037a4ccc519465954505eab83f47a47d8ef01e8a1c5afc9",
+      "image": "images/slack-ask-approval.png",
+      "signature": "ed25519:58916bafadb90338:g8a3WBCw5DJE/iDEeLySZ98AYCRQFs7df6ScTECZm5rhQ0bAZgVSfH9ucpNoO6IH5mU3UQ3K68tbhuBi2DoaAA=="
     }
   ],
-  "updatedAt": "2026-12-12T20:04:34Z",
+  "updatedAt": "2026-12-13T04:49:18Z",
   "namespace": "tipeline"
 }
