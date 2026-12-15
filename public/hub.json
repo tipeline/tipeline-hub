@@ -356,8 +356,29 @@
       "checksum": "sha256:366a017142bbcb7cc111184730f4b54f83d44461f9035065ace3f140c1b9319f",
       "image": "images/slack-send-message.png",
       "signature": "ed25519:58916bafadb90338:Le/EVcWTXKINu/M9h36qOT4Zo6OEqxpviJCX38b9YQRiXspNaVz3TIEUDpm2E9pHtW293o/dcfYULm6caoP3Cg=="
+    },
+    {
+      "type": "plugin",
+      "identifier": "github",
+      "name": "GitHub",
+      "description": "Works with GitHub issues and comments, pull requests and reviews, branches, files, repositories, releases, organization invitations and Actions workflows.",
+      "author": "Tipeline",
+      "version": "1.1.0",
+      "updatedAt": "2026-12-15T03:58:46Z",
+      "file": "plugins/github.zip",
+      "checksum": "sha256:671825414386bf26761fbdf8fac83cae4f9dc88d48f0e47d2103e985e3516f84",
+      "image": "images/plugin-github.png",
+      "group": "github",
+      "permissions": {
+        "network": [
+          "api.github.com"
+        ],
+        "files": "workflow",
+        "programs": false
+      },
+      "signature": "ed25519:58916bafadb90338:VcNmFJmkFLRtoboMwAjI7GcbJlDlXqmNrhB/O/PwVBB1j7P3NCZiNUt/DPDnFJ66A8xpLGrNDcR5DWrx99QeAA=="
     }
   ],
-  "updatedAt": "2026-12-13T05:23:46Z",
+  "updatedAt": "2026-12-15T03:58:46Z",
   "namespace": "tipeline"
 }
