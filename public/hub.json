@@ -377,8 +377,21 @@
         "programs": false
       },
       "signature": "ed25519:58916bafadb90338:VcNmFJmkFLRtoboMwAjI7GcbJlDlXqmNrhB/O/PwVBB1j7P3NCZiNUt/DPDnFJ66A8xpLGrNDcR5DWrx99QeAA=="
+    },
+    {
+      "type": "task",
+      "identifier": "github-open-issues",
+      "name": "GitHub: Open issues in a repository",
+      "description": "Open issues in a GitHub repository, optionally only those with a label or assigned to someone. Returns each issue's number, title, labels, assignees, age and link, how many there are, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-15T05:04:09Z",
+      "file": "workflows/github-open-issues.yml",
+      "checksum": "sha256:af6b369a1e6044d2ddf3d8c9b06f2599eb59b6de18811a6aff9c01b480f437ca",
+      "image": "images/github-open-issues.png",
+      "signature": "ed25519:58916bafadb90338:V4kbkALPdVwWq3g4ZDFWCu3jr4s2X0/+KrFeTBcKTOamnGPQuO8eBpz8nQwzWnPzDGvOZlqYva+l7DH117f5DA=="
     }
   ],
-  "updatedAt": "2026-12-15T03:58:46Z",
+  "updatedAt": "2026-12-15T05:04:09Z",
   "namespace": "tipeline"
 }
