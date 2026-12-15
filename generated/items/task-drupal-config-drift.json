@@ -1,0 +1,201 @@
+{
+  "type": "task",
+  "identifier": "drupal-config-drift",
+  "name": "Drupal: Config drift check for a site",
+  "summary": "Checks whether a Drupal site's live configuration still matches the exported configuration in its code (config/sync), and lists every difference. Returns whether there is drift, the changed configuration items with how each differs, and a summary.",
+  "description": "Checks whether a Drupal site's live configuration still matches the exported configuration in its code (config/sync), and lists every difference. Returns whether there is drift, the changed configuration items with how each differs, and a summary.\n\nWhy it matters: settings changed in the admin UI on a live site (\"Only in the database\" or \"Changed on the site\") are overwritten by the next deploy that imports configuration, and exported configuration that was never imported (\"Only in the code\") means a deploy didn't finish. Meant to run on a schedule, say every morning: when it finds drift it raises a warning in Tipeline (Needs you), which closes again on the first run that finds none, and it can email the summary too. Fix it by exporting the change into the code (drush config:export, then commit) or importing the code's version (drush config:import).\n\nNeeds the Drush plugin (group drush) from the hub and Drush on the site's server. The site comes from the inputs below or, when they're empty, from ~/.tipeline/.env: DRUSH_SITE_URI (the site's address, e.g. https://example.com), DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH and DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/). DRUSH_SSH_PASSPHRASE, if the key has one, is always read from .env. To email the summary, also SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS and SMTP_FROM.",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-15T07:20:45Z",
+  "file": "workflows/drupal-config-drift.yml",
+  "checksum": "sha256:cc65f57a398738fc7dcc276c9f2a88f092149ee3cc427951dfa0a522a2766972",
+  "image": "images/drupal-config-drift.png",
+  "group": null,
+  "tags": [
+    "drupal",
+    "drush",
+    "config",
+    "configuration",
+    "drift",
+    "config-status",
+    "config-sync",
+    "export",
+    "import",
+    "cim",
+    "cex",
+    "changes",
+    "differences",
+    "out-of-sync",
+    "deploy",
+    "monitoring",
+    "check",
+    "alert",
+    "daily"
+  ],
+  "inputs": [
+    {
+      "name": "emailTo",
+      "type": "string",
+      "label": "Email to",
+      "description": "Email address to send the summary to when there is drift. Empty = no email, only the alert and the results.",
+      "required": false
+    },
+    {
+      "name": "siteUrl",
+      "type": "string",
+      "label": "Site address",
+      "description": "The site's address, e.g. https://example.com. Empty = DRUSH_SITE_URI from ~/.tipeline/.env.",
+      "required": false
+    },
+    {
+      "name": "sshHost",
+      "type": "string",
+      "label": "SSH host",
+      "description": "The server to connect to, e.g. example.com or 203.0.113.10. Empty = DRUSH_SSH_HOST from ~/.tipeline/.env.",
+      "required": false
+    },
+    {
+      "name": "sshUser",
+      "type": "string",
+      "label": "SSH user",
+      "description": "The user to sign in as on the server. Empty = DRUSH_SSH_USER from ~/.tipeline/.env.",
+      "required": false
+    },
+    {
+      "name": "sshKeyPath",
+      "type": "string",
+      "label": "SSH key file",
+      "description": "Path of the private key on this computer, e.g. ~/.ssh/id_ed25519. Empty = DRUSH_SSH_KEY_PATH from ~/.tipeline/.env. Its passphrase, if any, is always DRUSH_SSH_PASSPHRASE.",
+      "required": false
+    },
+    {
+      "name": "projectDir",
+      "type": "string",
+      "label": "Project folder on the server",
+      "description": "The site's Composer project folder (the one with vendor/), e.g. /var/www/example. Empty = DRUSH_PROJECT_DIR from ~/.tipeline/.env.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "Whether the configuration matches the code, and each difference, in a few lines of Markdown.",
+      "required": false
+    },
+    {
+      "name": "drift",
+      "type": "boolean",
+      "label": "Drift",
+      "description": "True when the live configuration differs from the code's.",
+      "required": false
+    },
+    {
+      "name": "changes",
+      "type": "array",
+      "label": "Changes",
+      "description": "One item per changed configuration item: name (e.g. system.site), state as Drush reports it (Different, Only in DB, Only in sync dir) and where, in words (Changed on the site, Only in the database, Only in the code).",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "drush",
+      "identifier": "drush"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "ssh",
+      "label": ""
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SITE_URI"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_HOST"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_USER"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_KEY_PATH"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_PROJECT_DIR"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_PASSPHRASE"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_HOST"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_PORT"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_USER"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_PASS"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_FROM"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "remote",
+      "label": "Servers & databases",
+      "review": true
+    },
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "drupal-config-drift.yml",
+      "size": 11744,
+      "text": "version: 1.0.0\nname: 'Drupal: Config drift check for a site'\ndescription: |\n  Checks whether a Drupal site's live configuration still matches the exported configuration in its code (config/sync), and lists every difference. Returns whether there is drift, the changed configuration items with how each differs, and a summary.\n\n  Why it matters: settings changed in the admin UI on a live site (\"Only in the database\" or \"Changed on the site\") are overwritten by the next deploy that imports configuration, and exported configuration that was never imported (\"Only in the code\") means a deploy didn't finish. Meant to run on a schedule, say every morning: when it finds drift it raises a warning in Tipeline (Needs you), which closes again on the first run that finds none, and it can email the summary too. Fix it by exporting the change into the code (drush config:export, then commit) or importing the code's version (drush config:import).\n\n  Needs the Drush plugin (group drush) from the hub and Drush on the site's server. The site comes from the inputs below or, when they're empty, from ~/.tipeline/.env: DRUSH_SITE_URI (the site's address, e.g. https://example.com), DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH and DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/). DRUSH_SSH_PASSPHRASE, if the key has one, is always read from .env. To email the summary, also SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS and SMTP_FROM.\nauthor: Tipeline\ntags: [drupal, drush, config, configuration, drift, config-status, config-sync, export, import, cim, cex, changes, differences, out-of-sync, deploy, monitoring, check, alert, daily]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: emailTo\n      label: Email to\n      description: Email address to send the summary to when there is drift. Empty = no email, only the alert and the results.\n      value: ''\n      visibility: public\n    - type: string\n      name: siteUrl\n      label: Site address\n      description: The site's address, e.g. https://example.com. Empty = DRUSH_SITE_URI from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n    - type: string\n      name: sshHost\n      label: SSH host\n      description: The server to connect to, e.g. example.com or 203.0.113.10. Empty = DRUSH_SSH_HOST from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n    - type: string\n      name: sshUser\n      label: SSH user\n      description: The user to sign in as on the server. Empty = DRUSH_SSH_USER from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n    - type: string\n      name: sshKeyPath\n      label: SSH key file\n      description: Path of the private key on this computer, e.g. ~/.ssh/id_ed25519. Empty = DRUSH_SSH_KEY_PATH from ~/.tipeline/.env. Its passphrase, if any, is always DRUSH_SSH_PASSPHRASE.\n      value: ''\n      visibility: public\n    - type: string\n      name: projectDir\n      label: Project folder on the server\n      description: The site's Composer project folder (the one with vendor/), e.g. /var/www/example. Empty = DRUSH_PROJECT_DIR from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: Whether the configuration matches the code, and each difference, in a few lines of Markdown.\n      value: ''\n      visibility: public\n      output: true\n    - type: boolean\n      name: drift\n      label: Drift\n      description: True when the live configuration differs from the code's.\n      value: false\n      visibility: public\n      output: true\n    - type: array\n      name: changes\n      label: Changes\n      description: 'One item per changed configuration item: name (e.g. system.site), state as Drush reports it (Different, Only in DB, Only in sync dir) and where, in words (Changed on the site, Only in the database, Only in the code).'\n      value: []\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: site, value: {}, visibility: private }\n    - { type: sshConnection, name: connection, visibility: private }\n    - { type: array, name: configChanges, value: [], visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    # The same site inputs in every Drupal workflow: what's typed in wins,\n    # else ~/.tipeline/.env, so one workflow serves many sites (and apps).\n    - group: script\n      name: runScript\n      label: Work out which site\n      params:\n        code: |\n          const pick = (input, env) => String(input ?? '').trim() || String(env ?? '').trim();\n          const missing = (label, env) => new Error('Set \"' + label + '\", or ' + env + ' in ~/.tipeline/.env.');\n\n          const url = pick(input.siteUrl, env.siteUrl).replace(/\\/+$/, '');\n          if (!url) throw missing('Site address', 'DRUSH_SITE_URI');\n          if (!/^https?:\\/\\//i.test(url)) throw new Error('The site address must start with https:// or http://, e.g. https://example.com, not ' + url + '.');\n          const host = url.replace(/^https?:\\/\\//i, '').replace(/[/:].*$/, '');\n\n          const sshHost = pick(input.sshHost, env.sshHost);\n          if (!sshHost) throw missing('SSH host', 'DRUSH_SSH_HOST');\n          const sshUser = pick(input.sshUser, env.sshUser);\n          if (!sshUser) throw missing('SSH user', 'DRUSH_SSH_USER');\n          const projectDir = pick(input.projectDir, env.projectDir);\n          if (!projectDir) throw missing('Project folder on the server', 'DRUSH_PROJECT_DIR');\n\n          return {\n            url,\n            host,\n            sshHost,\n            sshUser,\n            sshKeyPath: pick(input.sshKeyPath, env.sshKeyPath),\n            projectDir,\n            alertKey: 'drupal-config-drift-' + host,\n          };\n        context:\n          input:\n            siteUrl: '{{ siteUrl }}'\n            sshHost: '{{ sshHost }}'\n            sshUser: '{{ sshUser }}'\n            sshKeyPath: '{{ sshKeyPath }}'\n            projectDir: '{{ projectDir }}'\n          env:\n            siteUrl: '{{ _env.DRUSH_SITE_URI }}'\n            sshHost: '{{ _env.DRUSH_SSH_HOST }}'\n            sshUser: '{{ _env.DRUSH_SSH_USER }}'\n            sshKeyPath: '{{ _env.DRUSH_SSH_KEY_PATH }}'\n            projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n      destination: site\n\n    - group: ssh\n      name: connect\n      params:\n        config:\n          host: '{{ site.sshHost }}'\n          username: '{{ site.sshUser }}'\n          privateKeyPath: '{{ site.sshKeyPath }}'\n          passphrase: '{{ _env.DRUSH_SSH_PASSPHRASE }}'\n      destination: connection\n\n    # Carries on when it fails, so the connection is closed first; the next\n    # step then ends the run with the reason.\n    - group: drush\n      name: configStatus\n      label: Compare the configuration with the code\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ site.projectDir }}'\n        uri: '{{ site.url }}'\n      destination: configChanges\n      onError: continue\n\n    - group: ssh\n      name: close\n      params:\n        connection: '{= connection =}'\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          // A failed step leaves the list empty-handed (not an array).\n          if (!Array.isArray(changes)) {\n            throw new Error('Drush couldn\\'t compare the configuration of ' + site.host + '. Check the SSH settings, the project folder and that the site has a config sync folder; the \"Compare the configuration with the code\" step shows Drush\\'s error.');\n          }\n\n          // Drush's states, in words, and the order to list them in.\n          const WHERE = {\n            'Different': 'Changed on the site',\n            'Only in DB': 'Only in the database',\n            'Only in sync dir': 'Only in the code',\n          };\n          const ORDER = ['Different', 'Only in DB', 'Only in sync dir'];\n          const rank = (state) => (ORDER.includes(state) ? ORDER.indexOf(state) : ORDER.length);\n          const list = changes\n            .filter((c) => c && c.name)\n            .map((c) => ({ name: String(c.name), state: String(c.state ?? ''), where: WHERE[c.state] ?? String(c.state ?? '') }))\n            .sort((a, b) => rank(a.state) - rank(b.state) || a.name.localeCompare(b.name));\n\n          const drift = list.length > 0;\n          const headline = drift\n            ? list.length + ' configuration item' + (list.length === 1 ? '' : 's') + ' out of sync'\n            : 'configuration matches the code';\n\n          const lines = ['**' + site.host + ': ' + headline + '**'];\n          if (drift) {\n            const MAX = 30;\n            const counts = ORDER.map((state) => [WHERE[state], list.filter((c) => c.state === state).length]).filter(([, n]) => n);\n            lines.push(counts.map(([where, n]) => where + ': ' + n).join(' · ') + '.', '');\n            for (const c of list.slice(0, MAX)) lines.push('- `' + c.name + '`: ' + c.where.toLowerCase());\n            if (list.length > MAX) lines.push('- … and ' + (list.length - MAX) + ' more (see Changes).');\n            const advice = [];\n            if (list.some((c) => c.state !== 'Only in sync dir')) {\n              advice.push('Changes made on the site are lost at the next deploy that imports configuration: export them (drush config:export) and commit, or undo them on the site.');\n            }\n            if (list.some((c) => c.state === 'Only in sync dir')) {\n              advice.push('Configuration only in the code was exported but never imported: run drush config:import (or drush deploy).');\n            }\n            lines.push('', ...advice);\n          }\n\n          return {\n            drift,\n            changes: list,\n            summary: lines.join('\\n'),\n            title: site.host + ': ' + headline,\n            subject: '[Config drift] ' + site.host + ': ' + headline,\n          };\n        context:\n          site: '{= site =}'\n          changes: '{= configChanges =}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n    - group: variable\n      name: set\n      params:\n        name: drift\n        value: '{= result.drift =}'\n    - group: variable\n      name: set\n      params:\n        name: changes\n        value: '{= result.changes =}'\n\n    # One open alert per site: raised again it counts up, and a clean run closes it.\n    - group: flow\n      name: ifConditional\n      label: Drift found\n      params:\n        firstOperand: '{= drift =}'\n        compareAs: boolean\n        operator: isTrue\n        actions:\n          - group: alert\n            name: raise\n            params:\n              title: '{{ result.title }}'\n              message: '{{ summary }}'\n              level: warning\n              key: '{{ site.alertKey }}'\n          - group: flow\n            name: ifConditional\n            label: Email the summary\n            params:\n              firstOperand: '{{ emailTo }}'\n              compareAs: string\n              operator: notEmpty\n              actions:\n                - group: email\n                  name: send\n                  params:\n                    host: '{{ _env.SMTP_HOST }}'\n                    port: '{{ _env.SMTP_PORT }}'\n                    user: '{{ _env.SMTP_USER }}'\n                    pass: '{{ _env.SMTP_PASS }}'\n                    from: '{{ _env.SMTP_FROM }}'\n                    to: '{{ emailTo }}'\n                    subject: '{{ result.subject }}'\n                    text: '{{ summary }}'\n    - group: flow\n      name: elseConditional\n      label: In sync\n      params:\n        actions:\n          - group: alert\n            name: resolve\n            params:\n              key: '{{ site.alertKey }}'\n"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-15",
+      "notes": "First release. Checks whether a Drupal site's live configuration still matches the exported configuration in its code, and lists every difference: changed on the site, only in the database, or only in the code, with what to do about it. Raises an alert in Tipeline when there is drift, which closes on the next clean run, and can email the summary. Needs the Drush plugin."
+    }
+  ],
+  "screenshots": [],
+  "guide": null,
+  "repo": null,
+  "deprecated": null
+}
