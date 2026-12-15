@@ -26,10 +26,10 @@
       "name": "Drush",
       "description": "Runs Drush on a Drupal site over SSH or locally: status, cache rebuild, updates, deploy, config, cron, modules, security updates, logs, login links, database dumps and file transfer.",
       "author": "Tipeline",
-      "version": "1.0.2",
-      "updatedAt": "2026-12-09T14:16:34Z",
+      "version": "1.0.3",
+      "updatedAt": "2026-12-15T07:20:45Z",
       "file": "plugins/drush.zip",
-      "checksum": "sha256:487522315f1119436dccc01d910e3e7dc2f5da716c4dff3e366994dc94f33af2",
+      "checksum": "sha256:717ec17872cd6f8fea4a59480dd74be847423e0e4a5b0939184b1a12b479ad9a",
       "image": "images/plugin-drush.png",
       "group": "drush",
       "permissions": {
@@ -39,7 +39,7 @@
         "files": "workflow",
         "programs": true
       },
-      "signature": "ed25519:58916bafadb90338:+TdzSIfziw9huegCldycCfawfckaH/em1EpYF1q1T3BVfaCbFcNYjLreEIG047Nw/i9GWPQjAVa9lv0jDF+wAQ=="
+      "signature": "ed25519:58916bafadb90338:lmfZJpFtf+4q+9gpi515H1uyLYgabiAnCYdOS7gcajoEmdwmllRpZwtchaIlJWaejlCr7MswaDzWwd6QH+jUBw=="
     },
     {
       "type": "task",
@@ -118,12 +118,12 @@
       "name": "Drupal: Database backup of a site",
       "description": "Backs up a Drupal site's database as one gzipped SQL dump (.sql.gz), saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-25T05:45:10Z",
+      "version": "1.1.0",
+      "updatedAt": "2026-12-15T07:20:45Z",
       "file": "workflows/drupal-database-backup.yml",
-      "checksum": "sha256:8eafc19cc7b84b113762f554aafa490039228fb203a60328a2798b2171436be3",
+      "checksum": "sha256:84a531b63aa52574cd8e136606ed54f0313c8dc03e58a1e9d9478e0b309136b3",
       "image": "images/drupal-database-backup.png",
-      "signature": "ed25519:58916bafadb90338:Gb7RbbDgSS7WEY+z1LXx8BB0GKGGkMUPnGEHGv449L5ZcGzTc5SBPHl0CoS9an2kyV6XJVbKNLbT+0Kd44I1Aw=="
+      "signature": "ed25519:58916bafadb90338:gFe/Q8OEPod29ANbSSnDWJCO6ZAaBYaA4nRdjCiMv3lCByIJaurLXriKk1qXb10Tmau9hxpw4OaIhOcCW5K8DQ=="
     },
     {
       "type": "task",
@@ -390,8 +390,34 @@
       "checksum": "sha256:af6b369a1e6044d2ddf3d8c9b06f2599eb59b6de18811a6aff9c01b480f437ca",
       "image": "images/github-open-issues.png",
       "signature": "ed25519:58916bafadb90338:V4kbkALPdVwWq3g4ZDFWCu3jr4s2X0/+KrFeTBcKTOamnGPQuO8eBpz8nQwzWnPzDGvOZlqYva+l7DH117f5DA=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-config-drift",
+      "name": "Drupal: Config drift check for a site",
+      "description": "Checks whether a Drupal site's live configuration still matches the exported configuration in its code (config/sync), and lists every difference. Returns whether there is drift, the changed configuration items with how each differs, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-15T07:20:45Z",
+      "file": "workflows/drupal-config-drift.yml",
+      "checksum": "sha256:cc65f57a398738fc7dcc276c9f2a88f092149ee3cc427951dfa0a522a2766972",
+      "image": "images/drupal-config-drift.png",
+      "signature": "ed25519:58916bafadb90338:RcrTdacAeNCxgIunAg2SrCsu6bzxrw/sTc42qPcQI2kmUNcz0s3hxiq5E70bPo08RSrclTuDBv48J7zHoNHMBA=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-security-updates",
+      "name": "Drupal: Security updates needed by a site",
+      "description": "Checks a Drupal site's installed core and modules (from its composer.lock) against drupal.org's security advisories, and optionally its PHP libraries (Symfony, Guzzle, Twig, …) with composer audit. Returns whether the site is secure, the packages to update, each advisory with its risk and link, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-15T07:20:45Z",
+      "file": "workflows/drupal-security-updates.yml",
+      "checksum": "sha256:cd3b6c83fc6c007ba35b41ee774a0fcabd3639f42f562b3ef5a6c72c6f0f313a",
+      "image": "images/drupal-security-updates.png",
+      "signature": "ed25519:58916bafadb90338:O58vaJ4o7h0swQktRHwFShPEkaKud8s8nSvA16J/RcbQbur5LcexxNANVi12tjFbXH2SohgoO24rq/BXEPWKBg=="
     }
   ],
-  "updatedAt": "2026-12-15T05:04:09Z",
+  "updatedAt": "2026-12-15T07:20:45Z",
   "namespace": "tipeline"
 }
