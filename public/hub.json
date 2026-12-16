@@ -26,10 +26,10 @@
       "name": "Drush",
       "description": "Runs Drush on a Drupal site over SSH or locally: status, cache rebuild, updates, deploy, config, cron, modules, security updates, logs, login links, database dumps and file transfer.",
       "author": "Tipeline",
-      "version": "1.0.3",
-      "updatedAt": "2026-12-15T07:20:45Z",
+      "version": "1.0.4",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "plugins/drush.zip",
-      "checksum": "sha256:717ec17872cd6f8fea4a59480dd74be847423e0e4a5b0939184b1a12b479ad9a",
+      "checksum": "sha256:707f0a493b7ab8ae520fc229a41f29f88e0a2939897a34b8da1f9bcb6cc7d8ed",
       "image": "images/plugin-drush.png",
       "group": "drush",
       "permissions": {
@@ -39,7 +39,7 @@
         "files": "workflow",
         "programs": true
       },
-      "signature": "ed25519:58916bafadb90338:lmfZJpFtf+4q+9gpi515H1uyLYgabiAnCYdOS7gcajoEmdwmllRpZwtchaIlJWaejlCr7MswaDzWwd6QH+jUBw=="
+      "signature": "ed25519:58916bafadb90338:jP2X8ygBZZRCjg/Ff8/dQcBND3pauPre6XhpM+9358e79U/ZRSwxQW/3RvKmwUk14RtboyDS/sTiHHbj5/8fAg=="
     },
     {
       "type": "task",
@@ -47,12 +47,12 @@
       "name": "Drupal: Daily health summary for a site",
       "description": "Checks a Drupal site's health with Drush and from outside, then sums it up in one message. Covers Drush status, status report errors, errors logged in the last 24 hours, queue backlog, when cron last ran, TLS (SSL) certificate expiry and home page response time. Returns ok, warning or critical, the problems found, the figures and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-24T06:27:32Z",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "workflows/drupal-health-summary.yml",
-      "checksum": "sha256:ad1e54d7cf30e20a4d30b321c278dc4e2897a8b4cef53e3d10b9250cffe6df5e",
+      "checksum": "sha256:3c4eef121204ebce9808feedbea4c138011f6fec3fed94580b3d603b61af23e9",
       "image": "images/drupal-health-summary.png",
-      "signature": "ed25519:58916bafadb90338:DUwgcRYyMeJAeMLSjx05QBRyp5JSzQVRFwM9+YU2R6yizlBErvOxSgu3BraHEv25iceRIAQbdlWnw4RX71uUDQ=="
+      "signature": "ed25519:58916bafadb90338:Eiig7p39dnkoX/j1IOP0ZujTgEptWgUPeJeGVU6oudDbrClDCZFWcu1+GtzmHKBoWPmVvCsUq1ojQvioouJXCQ=="
     },
     {
       "type": "task",
@@ -60,12 +60,12 @@
       "name": "Drupal: One-time login link for a user, sent by email",
       "description": "Makes a one-time login link for the Drupal user with a given email address and emails it to that address, so it never shows up in a chat, a ticket or the run's results. Returns the account's user name and a summary; the link itself stays hidden.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-24T06:27:32Z",
+      "version": "1.1.1",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "workflows/drupal-login-link.yml",
-      "checksum": "sha256:573b845896da1a38c34c1a5741d74852dbd99f0645a7e96336b5d208800b84b4",
+      "checksum": "sha256:92bc94f4b09e1bb6a27aad470fc08520c90d9f56d2b63c351defab2c31da5bf7",
       "image": "images/drupal-login-link.png",
-      "signature": "ed25519:58916bafadb90338:TpkKHEE5EEwRlfg7oFGenjBRSmKHoXJtfaew7hX01C4+U8aiUzs5y4i5L2sXd08ceTaVgrYzLn1fAr3Z+U1VDg=="
+      "signature": "ed25519:58916bafadb90338:ViVZ5Zf+M9emJv1Gp3qsUkpS/qnOkHFSfFkY3NOhWVmkUkY+T/oVzJIdEAvQ/YFUCDd9P89J/KjnDEkaorpjCw=="
     },
     {
       "type": "plugin",
@@ -73,10 +73,10 @@
       "name": "Google Drive",
       "description": "Lists, uploads, downloads, moves, copies, shares and trashes Google Drive files and folders.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-12-09T14:16:34Z",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "plugins/google-drive.zip",
-      "checksum": "sha256:2cebfa9def9f362618d691804af15f5965018532607e116b5fe08dec73020b03",
+      "checksum": "sha256:42eff23535ae55844719b9419689c2a4c452674ec13d35dd258d91327806c119",
       "image": "images/plugin-google-drive.png",
       "group": "googledrive",
       "permissions": {
@@ -87,7 +87,7 @@
         "programs": false
       },
       "featured": 2,
-      "signature": "ed25519:58916bafadb90338:4MMI5bD/VSkk3ilzH90sppDkeBhAdEwoAKIFRVt1UIFKmWHP3lV17l1okvUNMTFxcqQ0d45pFlb7DNeaWdeSBw=="
+      "signature": "ed25519:58916bafadb90338:nQQeC7TO/KGQhNcAK3xxentXr5DJqPYosUNYSVxZLAkcP6VhAAYpq6DCTsVVDFigZbOdhiWgsvtIAcox6TozBA=="
     },
     {
       "type": "plugin",
@@ -95,10 +95,10 @@
       "name": "Google Docs",
       "description": "Creates Google Docs from Markdown or HTML, fills in templates, reads, exports and edits documents.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-12-09T14:16:34Z",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "plugins/google-docs.zip",
-      "checksum": "sha256:7d233ed28e02eaad02b9ba12849276a90f8e8c9bd29dc8178b52efc808ab2aba",
+      "checksum": "sha256:fd85b1993d874fe86701e7f0f0cb49d1ee18b8c7c68edc80f2774918739afb72",
       "image": "images/plugin-google-docs.png",
       "group": "googledocs",
       "permissions": {
@@ -110,7 +110,7 @@
         "programs": false
       },
       "featured": 3,
-      "signature": "ed25519:58916bafadb90338:TRCJBfDOpK9/Y7Zn037atrrVt0eJ1UUYEOLHPuV990ViVJbW53x+GNMTbGeURPA0ZQaRwyRJIrZhHc5OKDj9DA=="
+      "signature": "ed25519:58916bafadb90338:8ojxqbglP+G2NwpshTfL4RJYMfhmHiZ9t1fek+cVYvTQakbZQzdiIRYFYHryDiCG1VxzMReH7QBIB0pFu1i6CA=="
     },
     {
       "type": "task",
@@ -118,12 +118,12 @@
       "name": "Drupal: Database backup of a site",
       "description": "Backs up a Drupal site's database as one gzipped SQL dump (.sql.gz), saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
       "author": "Tipeline",
-      "version": "1.1.0",
-      "updatedAt": "2026-12-15T07:20:45Z",
+      "version": "1.1.1",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "workflows/drupal-database-backup.yml",
-      "checksum": "sha256:84a531b63aa52574cd8e136606ed54f0313c8dc03e58a1e9d9478e0b309136b3",
+      "checksum": "sha256:4b896056c9551118019e7df83765aaf255281bf5951cb95f4775be66a374666d",
       "image": "images/drupal-database-backup.png",
-      "signature": "ed25519:58916bafadb90338:gFe/Q8OEPod29ANbSSnDWJCO6ZAaBYaA4nRdjCiMv3lCByIJaurLXriKk1qXb10Tmau9hxpw4OaIhOcCW5K8DQ=="
+      "signature": "ed25519:58916bafadb90338:8eDFIhJCffnuAw4uWF2b6Ow7IqDWY4iQVQNe4h+nQpRTooSkX5KLixNSLSR+iw62bWZyO7DU8Jzi6GICpsatBg=="
     },
     {
       "type": "task",
@@ -131,12 +131,12 @@
       "name": "Drupal: Files backup of a site (sites/default/files)",
       "description": "Backs up a Drupal site's uploaded files (the public files folder, usually sites/default/files) as one .tar.gz archive, saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-25T05:45:10Z",
+      "version": "1.1.1",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "workflows/drupal-files-backup.yml",
-      "checksum": "sha256:f1cfc8acb6a2fe79402c8816d1b1c69b168d2141ea940557e6a34d06ee45f158",
+      "checksum": "sha256:b83908d7b422074191c0b2b31e68368e916902c8ad7d03a3ea01c9f6dcb52b39",
       "image": "images/drupal-files-backup.png",
-      "signature": "ed25519:58916bafadb90338:eeMKozx93DhQCMfUdDy0JZ8JdzsbpJ9+NHA1NXsPySAZX3KpiVXAuJuOy0BgX5bGKWjAyU7XKYOxABfwsQi4DQ=="
+      "signature": "ed25519:58916bafadb90338:h/Rw2fyrLQDPbOYtEF09iaMCyyzeX4HuOR+ZZw8TusZCQZgimeL2YWi0TaqZfQnL65jqODfMoqd6fWQmw+vDCg=="
     },
     {
       "type": "task",
@@ -144,12 +144,12 @@
       "name": "Drupal: Restore a backup of a site (database or files)",
       "description": "Restores a Drupal site from a backup, after someone approves it: a database dump (.sql or .sql.gz) replaces the database, a files archive (.tar.gz) puts back the public files folder. Before changing anything it makes a fresh backup of what's there now, so the restore can be undone. Returns what was restored, where that fresh backup is, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-25T05:45:10Z",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "workflows/drupal-restore-backup.yml",
-      "checksum": "sha256:22ff50e2cafb6f2d133bc335c4c0a3e7c9d7761a0b6aa2e1d3005f47c333e67c",
+      "checksum": "sha256:9cb3bb575434ee76a0fff3483f41a4772c052a91986e52c0cdcb8fc31e0bf867",
       "image": "images/drupal-restore-backup.png",
-      "signature": "ed25519:58916bafadb90338:rp4pfTQ9c0Dkv1herKwbveyofpNKfAGMq0QyEv61UiilSBB+nh4jaSdDZZ481AVTHGTh0DvUsxads+I/cuXnBQ=="
+      "signature": "ed25519:58916bafadb90338:+ahlUqivRbzYh7EL9KY3hNSzKpyIqLqVuaqXleCgLq9jBx+3fCYQAYujIu00Csn0kcelZ8v9DodH9biCiRViAg=="
     },
     {
       "type": "plugin",
@@ -234,10 +234,10 @@
       "name": "Telegram",
       "description": "Sends Telegram messages, photos, videos, audio, GIFs, stickers, albums and locations from a bot; edits, pins and deletes them; reads what people send it, answers button presses, downloads files, and manages groups.",
       "author": "Tipeline",
-      "version": "1.1.1",
-      "updatedAt": "2026-12-09T14:16:34Z",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "plugins/telegram.zip",
-      "checksum": "sha256:7bc98259f2e3059ccc3bee21720c98792d450ebcf4f9f455fd4dd0a6a397e0ae",
+      "checksum": "sha256:6bd0e5275bc509947f01aeb67a6c22216201bd65b6ee0ae6b3e0fc41f313764f",
       "image": "images/plugin-telegram.png",
       "group": "telegram",
       "permissions": {
@@ -247,7 +247,7 @@
         "files": "workflow",
         "programs": false
       },
-      "signature": "ed25519:58916bafadb90338:4jV52GKij4lAihbzyLHa5nzbzMx+7tJxsZeGgJ6FIuQOzOdbSyv1hGBNwE1N+Krt2vWd/HXrbZABAvknlcbXDg=="
+      "signature": "ed25519:58916bafadb90338:uBGxPXqb1qtK9EeBIeqBW6t+s998j36P1KNL1Ps0SMzVKTneDt4Ag0ZXyJ2wUGG2uPhb9DNJjjGGfLpi2ZeUBQ=="
     },
     {
       "type": "task",
@@ -363,10 +363,10 @@
       "name": "GitHub",
       "description": "Works with GitHub issues and comments, pull requests and reviews, branches, files, repositories, releases, organization invitations and Actions workflows.",
       "author": "Tipeline",
-      "version": "1.1.0",
-      "updatedAt": "2026-12-15T03:58:46Z",
+      "version": "1.1.1",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "plugins/github.zip",
-      "checksum": "sha256:671825414386bf26761fbdf8fac83cae4f9dc88d48f0e47d2103e985e3516f84",
+      "checksum": "sha256:0f7c455acf527a62878efa1c57a4a2a4db142f6f9a094e7642fd5582eff999d1",
       "image": "images/plugin-github.png",
       "group": "github",
       "permissions": {
@@ -376,7 +376,7 @@
         "files": "workflow",
         "programs": false
       },
-      "signature": "ed25519:58916bafadb90338:VcNmFJmkFLRtoboMwAjI7GcbJlDlXqmNrhB/O/PwVBB1j7P3NCZiNUt/DPDnFJ66A8xpLGrNDcR5DWrx99QeAA=="
+      "signature": "ed25519:58916bafadb90338:wEcHQo7arSy72hfBSdZeLT9/276D7kSrEK+hEOZWPxoEuiSVcQt1m/hD34k4xf+2WYdkDgSXunZUuFRbV1nbDg=="
     },
     {
       "type": "task",
@@ -397,12 +397,12 @@
       "name": "Drupal: Config drift check for a site",
       "description": "Checks whether a Drupal site's live configuration still matches the exported configuration in its code (config/sync), and lists every difference. Returns whether there is drift, the changed configuration items with how each differs, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-15T07:20:45Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "workflows/drupal-config-drift.yml",
-      "checksum": "sha256:cc65f57a398738fc7dcc276c9f2a88f092149ee3cc427951dfa0a522a2766972",
+      "checksum": "sha256:fcd56e08dc6c101ccd877de927ff18db452cb62ea4f45c1912352ba78209dbd9",
       "image": "images/drupal-config-drift.png",
-      "signature": "ed25519:58916bafadb90338:RcrTdacAeNCxgIunAg2SrCsu6bzxrw/sTc42qPcQI2kmUNcz0s3hxiq5E70bPo08RSrclTuDBv48J7zHoNHMBA=="
+      "signature": "ed25519:58916bafadb90338:O+Kr9JFdWNla9XoaZgqRClx1uDFZYgKDsap5xh2GtrIsB+2QjSkyMvyipijpRdgoVQwK19yQDOEkGbsSzB4KDA=="
     },
     {
       "type": "task",
@@ -410,14 +410,14 @@
       "name": "Drupal: Security updates needed by a site",
       "description": "Checks a Drupal site's installed core and modules (from its composer.lock) against drupal.org's security advisories, and optionally its PHP libraries (Symfony, Guzzle, Twig, …) with composer audit. Returns whether the site is secure, the packages to update, each advisory with its risk and link, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-15T07:20:45Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-16T03:01:31Z",
       "file": "workflows/drupal-security-updates.yml",
-      "checksum": "sha256:cd3b6c83fc6c007ba35b41ee774a0fcabd3639f42f562b3ef5a6c72c6f0f313a",
+      "checksum": "sha256:9f302a995d06d91c729bfa2ce088aa3ae1218aa7362f1d79b2e06fbcc11e34f6",
       "image": "images/drupal-security-updates.png",
-      "signature": "ed25519:58916bafadb90338:O58vaJ4o7h0swQktRHwFShPEkaKud8s8nSvA16J/RcbQbur5LcexxNANVi12tjFbXH2SohgoO24rq/BXEPWKBg=="
+      "signature": "ed25519:58916bafadb90338:tEBxAjKyskLOJnuWSqf2PV70zSCUdDnmebTWf1zPksW13AVVUIlVGqofhOdNhtxQDZRFNb0j9PIQBkmx3mBOCg=="
     }
   ],
-  "updatedAt": "2026-12-15T07:20:45Z",
+  "updatedAt": "2026-12-16T03:01:31Z",
   "namespace": "tipeline"
 }
