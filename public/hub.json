@@ -26,10 +26,10 @@
       "name": "Drush",
       "description": "Runs Drush on a Drupal site over SSH or locally: status, cache rebuild, updates, deploy, config, cron, modules, security updates, logs, login links, database dumps and file transfer.",
       "author": "Tipeline",
-      "version": "1.0.4",
-      "updatedAt": "2026-12-16T03:01:31Z",
+      "version": "1.0.6",
+      "updatedAt": "2026-12-17T04:20:32Z",
       "file": "plugins/drush.zip",
-      "checksum": "sha256:707f0a493b7ab8ae520fc229a41f29f88e0a2939897a34b8da1f9bcb6cc7d8ed",
+      "checksum": "sha256:72cf1f9e5fbf87e8a4823f96fa968f719ba209302f954b2230c415c65a8cb939",
       "image": "images/plugin-drush.png",
       "group": "drush",
       "permissions": {
@@ -39,7 +39,7 @@
         "files": "workflow",
         "programs": true
       },
-      "signature": "ed25519:58916bafadb90338:jP2X8ygBZZRCjg/Ff8/dQcBND3pauPre6XhpM+9358e79U/ZRSwxQW/3RvKmwUk14RtboyDS/sTiHHbj5/8fAg=="
+      "signature": "ed25519:58916bafadb90338:xo+AM6E46dIRZlWobUl3CnmovE6udrPzUu1XKkrJKTfW+EYIRSlKDZUJkn6DlCMkwccfgsHp4oBPlvMFvKNXBQ=="
     },
     {
       "type": "task",
@@ -416,8 +416,21 @@
       "checksum": "sha256:9f302a995d06d91c729bfa2ce088aa3ae1218aa7362f1d79b2e06fbcc11e34f6",
       "image": "images/drupal-security-updates.png",
       "signature": "ed25519:58916bafadb90338:tEBxAjKyskLOJnuWSqf2PV70zSCUdDnmebTWf1zPksW13AVVUIlVGqofhOdNhtxQDZRFNb0j9PIQBkmx3mBOCg=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-deploy",
+      "name": "Drupal: Deploy new code to a site, with rollback",
+      "description": "Deploys the latest code of a Drupal site's Git branch to its server: backup, maintenance mode, git pull, composer install, drush deploy, checks, and back out of maintenance mode. If anything fails it rolls back on its own: the previous code, packages and database come back. Returns what was deployed (commits, from and to), where the backup is, whether it rolled back, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-17T04:20:32Z",
+      "file": "workflows/drupal-deploy.yml",
+      "checksum": "sha256:48cac51a5680ba9657308ba4cb3d8824261547f16a68232b9a616bf1192c8c89",
+      "image": "images/drupal-deploy.png",
+      "signature": "ed25519:58916bafadb90338:stgyp8ec/HV+Rcgv2M1Kyhf1Gxqqr7KTgKtFaOjHzUB6S0WQqmhr45tEeObZBEbtCbxOxrldKLWRE2PReFEPCw=="
     }
   ],
-  "updatedAt": "2026-12-16T03:01:31Z",
+  "updatedAt": "2026-12-17T04:20:32Z",
   "namespace": "tipeline"
 }
