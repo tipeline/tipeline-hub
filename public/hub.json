@@ -429,8 +429,21 @@
       "checksum": "sha256:0af38425a9646d5cadd6bb3674ccb985bf6d35bc2d35c306a56c8e046f45f0c4",
       "image": "images/drupal-deploy.png",
       "signature": "ed25519:58916bafadb90338:j4l61tdr6ostIshGUo0Pq+ziMCcBrRy79J3bs1cw5cVXzbGykpdj5MH++JXk6G39bAaSZsUBvYT+lldUfYzZDg=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-update-pull-request",
+      "name": "Drupal: Pull request with the security updates of a site",
+      "description": "Opens a GitHub pull request that updates a Drupal site's composer.lock: by default the packages with security advisories (Drupal core, modules and PHP libraries), or the packages you name, or everything composer.json allows. Returns the pull request's link, the packages it updates (from and to), the advisories it fixes, those left (they need a change in composer.json, such as a new major version), and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-17T06:39:29Z",
+      "file": "workflows/drupal-update-pull-request.yml",
+      "checksum": "sha256:ec61d5daf6547c953743844763d7ef2fcb86053021720c8461627b338407481b",
+      "image": "images/drupal-update-pull-request.png",
+      "signature": "ed25519:58916bafadb90338:+vWgb5egvZUZr3Lx4/Az2fTRdpVsx600BchUVMeEyCGJZ1er9Yyg6jXm0aX0qcoOW4ooCyd787cAPokdzbzQCw=="
     }
   ],
-  "updatedAt": "2026-12-17T05:12:07Z",
+  "updatedAt": "2026-12-17T06:39:29Z",
   "namespace": "tipeline"
 }
