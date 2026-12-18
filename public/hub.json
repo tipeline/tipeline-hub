@@ -468,8 +468,21 @@
       "checksum": "sha256:475a4912bbcf306e77c8fa15fd5572e7cacd40405d0486e9b9aa66c733b733a9",
       "image": "images/drupal-error-alert.png",
       "signature": "ed25519:58916bafadb90338:cn4jd8zD86IyNo2kngi/G236piGF2yA+xzgVZrXDtNh9ZWR4p3hM/u1tlciS+R7/c+ShygPIH1pMUNERvDXFAQ=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-sync-to-staging",
+      "name": "Drupal: Copy a live site's database to staging",
+      "description": "Copies a Drupal site's database, and optionally its uploaded files, from the live site to a staging or development copy, after someone approves it. Then it sanitizes the copy (email addresses and passwords) and runs drush deploy, so staging's code applies its updates and config to the live data. Returns where the backup of staging's own database is, what was copied, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18T03:10:37Z",
+      "file": "workflows/drupal-sync-to-staging.yml",
+      "checksum": "sha256:597dc24dd0f00793dbf8b49f96d1f3cb7db352892c4a686e4a01e2853edbb196",
+      "image": "images/drupal-sync-to-staging.png",
+      "signature": "ed25519:58916bafadb90338:QhVHLvLwlNf9LvzpSk48tNqr7/5PJLAi22F+3oeBspRenfRX3TUzOUlEvAfyPcPqQjWPcs0UDC3HplJonbJQDw=="
     }
   ],
-  "updatedAt": "2026-12-18T01:06:34Z",
+  "updatedAt": "2026-12-18T03:10:37Z",
   "namespace": "tipeline"
 }
