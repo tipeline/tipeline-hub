@@ -1,0 +1,223 @@
+{
+  "type": "task",
+  "identifier": "drupal-admin-audit",
+  "name": "Drupal: Administrator accounts of a site",
+  "summary": "Lists the accounts that can administer a Drupal site: user 1, everyone with an administrator role, and everyone with a role that has a powerful permission (administer users, permissions, modules, themes, site configuration or software updates). Returns each account with its roles, status, created and last login dates, what needs a look, and a summary.",
+  "description": "Lists the accounts that can administer a Drupal site: user 1, everyone with an administrator role, and everyone with a role that has a powerful permission (administer users, permissions, modules, themes, site configuration or software updates). Returns each account with its roles, status, created and last login dates, what needs a look, and a summary.\n\nIt flags accounts that are new (created in the last week, or the days you set), not on your list of expected administrators, active but unused for a long time (90 days by default), or that have never logged in. Blocked accounts are listed but not flagged. Meant to run on a schedule, say every Monday: when something needs a look it raises an alert in Tipeline (Needs you) and can email the summary; a run with nothing to flag closes the alert. Naming the expected administrators is what catches someone being given an admin role, since that changes no dates. It only reads; it doesn't block or change any account.\n\nNeeds the Drush plugin (group drush) from the hub and Drush on the site's server. The site comes from the inputs below or, when they're empty, from ~/.tipeline/.env: DRUSH_SITE_URI (the site's address, e.g. https://example.com), DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH and DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/). DRUSH_SSH_PASSPHRASE, if the key has one, is always read from .env. To email the summary, also SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS and SMTP_FROM.",
+  "author": "Tipeline",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-18T01:06:34Z",
+  "file": "workflows/drupal-admin-audit.yml",
+  "checksum": "sha256:cd4f29e253a4b4eb5be53c0d89cbc21c1f2b8f0129521c67110948c06a2a3eb0",
+  "image": "images/drupal-admin-audit.png",
+  "group": null,
+  "tags": [
+    "drupal",
+    "drush",
+    "users",
+    "accounts",
+    "administrators",
+    "admins",
+    "admin",
+    "roles",
+    "permissions",
+    "security",
+    "audit",
+    "review",
+    "access",
+    "inactive",
+    "stale",
+    "superuser",
+    "uid-1",
+    "weekly",
+    "alert"
+  ],
+  "inputs": [
+    {
+      "name": "expected",
+      "type": "string",
+      "label": "Expected administrators",
+      "description": "The user names that should have admin access, comma separated, e.g. admin, jane. Any other active administrator is flagged. Empty = don't check.",
+      "required": false
+    },
+    {
+      "name": "newDays",
+      "type": "number",
+      "label": "New if created in the last (days)",
+      "description": "Flag administrator accounts created this recently. 0 = don't check.",
+      "required": false
+    },
+    {
+      "name": "inactiveDays",
+      "type": "number",
+      "label": "Unused after (days)",
+      "description": "Flag active administrator accounts that haven't logged in for this long, or ever. 0 = don't check.",
+      "required": false
+    },
+    {
+      "name": "emailTo",
+      "type": "string",
+      "label": "Email to",
+      "description": "Email address to send the summary to when something needs a look. Empty = no email, only the alert and the results.",
+      "required": false
+    },
+    {
+      "name": "siteUrl",
+      "type": "string",
+      "label": "Site address",
+      "description": "The site's address, e.g. https://example.com. Empty = DRUSH_SITE_URI from ~/.tipeline/.env.",
+      "required": false
+    },
+    {
+      "name": "sshHost",
+      "type": "string",
+      "label": "SSH host",
+      "description": "The server to connect to, e.g. example.com or 203.0.113.10, with :port when it isn't 22 (example.com:2222). Empty = DRUSH_SSH_HOST from ~/.tipeline/.env.",
+      "required": false
+    },
+    {
+      "name": "sshUser",
+      "type": "string",
+      "label": "SSH user",
+      "description": "The user to sign in as on the server. Empty = DRUSH_SSH_USER from ~/.tipeline/.env.",
+      "required": false
+    },
+    {
+      "name": "sshKeyPath",
+      "type": "string",
+      "label": "SSH key file",
+      "description": "Path of the private key on this computer, e.g. ~/.ssh/id_ed25519. Empty = DRUSH_SSH_KEY_PATH from ~/.tipeline/.env. Its passphrase, if any, is always DRUSH_SSH_PASSPHRASE.",
+      "required": false
+    },
+    {
+      "name": "projectDir",
+      "type": "string",
+      "label": "Project folder on the server",
+      "description": "The site's Composer project folder (the one with vendor/), e.g. /var/www/example. Empty = DRUSH_PROJECT_DIR from ~/.tipeline/.env.",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "summary",
+      "type": "string",
+      "label": "Summary",
+      "description": "The administrator accounts and what needs a look, in a few lines of Markdown.",
+      "required": false
+    },
+    {
+      "name": "admins",
+      "type": "array",
+      "label": "Administrators",
+      "description": "One item per account: uid, name, mail, active, roles, created, lastLogin (ISO dates; empty = never), and flags (why it needs a look, if it does).",
+      "required": false
+    },
+    {
+      "name": "roles",
+      "type": "array",
+      "label": "Admin roles",
+      "description": "The roles that give admin access: id, label, isAdmin (all permissions), and the powerful permissions they have.",
+      "required": false
+    },
+    {
+      "name": "flagged",
+      "type": "number",
+      "label": "Need a look",
+      "description": "How many accounts were flagged.",
+      "required": false
+    }
+  ],
+  "requires": [
+    {
+      "group": "drush",
+      "identifier": "drush"
+    }
+  ],
+  "uses": [],
+  "credentials": [
+    {
+      "type": "ssh",
+      "label": ""
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SITE_URI"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_HOST"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_USER"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_KEY_PATH"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_PROJECT_DIR"
+    },
+    {
+      "type": "env",
+      "label": "DRUSH_SSH_PASSPHRASE"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_HOST"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_PORT"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_USER"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_PASS"
+    },
+    {
+      "type": "env",
+      "label": "SMTP_FROM"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "remote",
+      "label": "Servers & databases",
+      "review": true
+    },
+    {
+      "key": "addon",
+      "label": "Runs add-on code",
+      "review": true
+    },
+    {
+      "key": "network.send",
+      "label": "Sends data online",
+      "review": false
+    },
+    {
+      "key": "script",
+      "label": "Runs a script",
+      "review": false
+    }
+  ],
+  "unknownWorkflows": [],
+  "actions": [],
+  "source": [
+    {
+      "name": "drupal-admin-audit.yml",
+      "size": 16790,
+      "text": "version: 1.0.0\nname: 'Drupal: Administrator accounts of a site'\ndescription: |\n  Lists the accounts that can administer a Drupal site: user 1, everyone with an administrator role, and everyone with a role that has a powerful permission (administer users, permissions, modules, themes, site configuration or software updates). Returns each account with its roles, status, created and last login dates, what needs a look, and a summary.\n\n  It flags accounts that are new (created in the last week, or the days you set), not on your list of expected administrators, active but unused for a long time (90 days by default), or that have never logged in. Blocked accounts are listed but not flagged. Meant to run on a schedule, say every Monday: when something needs a look it raises an alert in Tipeline (Needs you) and can email the summary; a run with nothing to flag closes the alert. Naming the expected administrators is what catches someone being given an admin role, since that changes no dates. It only reads; it doesn't block or change any account.\n\n  Needs the Drush plugin (group drush) from the hub and Drush on the site's server. The site comes from the inputs below or, when they're empty, from ~/.tipeline/.env: DRUSH_SITE_URI (the site's address, e.g. https://example.com), DRUSH_SSH_HOST, DRUSH_SSH_USER, DRUSH_SSH_KEY_PATH and DRUSH_PROJECT_DIR (the Composer project folder on the server, the one with vendor/). DRUSH_SSH_PASSPHRASE, if the key has one, is always read from .env. To email the summary, also SMTP_HOST, SMTP_PORT (587), SMTP_USER, SMTP_PASS and SMTP_FROM.\nauthor: Tipeline\ntags: [drupal, drush, users, accounts, administrators, admins, admin, roles, permissions, security, audit, review, access, inactive, stale, superuser, uid-1, weekly, alert]\n\npipeline:\n  variables:\n    # Inputs\n    - type: string\n      name: expected\n      label: Expected administrators\n      description: The user names that should have admin access, comma separated, e.g. admin, jane. Any other active administrator is flagged. Empty = don't check.\n      value: ''\n      visibility: public\n    - type: number\n      name: newDays\n      label: New if created in the last (days)\n      description: Flag administrator accounts created this recently. 0 = don't check.\n      value: 7\n      visibility: public\n    - type: number\n      name: inactiveDays\n      label: Unused after (days)\n      description: Flag active administrator accounts that haven't logged in for this long, or ever. 0 = don't check.\n      value: 90\n      visibility: public\n    - type: string\n      name: emailTo\n      label: Email to\n      description: Email address to send the summary to when something needs a look. Empty = no email, only the alert and the results.\n      value: ''\n      visibility: public\n    - type: string\n      name: siteUrl\n      label: Site address\n      description: The site's address, e.g. https://example.com. Empty = DRUSH_SITE_URI from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n    - type: string\n      name: sshHost\n      label: SSH host\n      description: The server to connect to, e.g. example.com or 203.0.113.10, with :port when it isn't 22 (example.com:2222). Empty = DRUSH_SSH_HOST from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n    - type: string\n      name: sshUser\n      label: SSH user\n      description: The user to sign in as on the server. Empty = DRUSH_SSH_USER from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n    - type: string\n      name: sshKeyPath\n      label: SSH key file\n      description: Path of the private key on this computer, e.g. ~/.ssh/id_ed25519. Empty = DRUSH_SSH_KEY_PATH from ~/.tipeline/.env. Its passphrase, if any, is always DRUSH_SSH_PASSPHRASE.\n      value: ''\n      visibility: public\n    - type: string\n      name: projectDir\n      label: Project folder on the server\n      description: The site's Composer project folder (the one with vendor/), e.g. /var/www/example. Empty = DRUSH_PROJECT_DIR from ~/.tipeline/.env.\n      value: ''\n      visibility: public\n\n    # Outputs\n    - type: string\n      name: summary\n      label: Summary\n      description: The administrator accounts and what needs a look, in a few lines of Markdown.\n      value: ''\n      visibility: public\n      output: true\n    - type: array\n      name: admins\n      label: Administrators\n      description: 'One item per account: uid, name, mail, active, roles, created, lastLogin (ISO dates; empty = never), and flags (why it needs a look, if it does).'\n      value: []\n      visibility: public\n      output: true\n    - type: array\n      name: roles\n      label: Admin roles\n      description: 'The roles that give admin access: id, label, isAdmin (all permissions), and the powerful permissions they have.'\n      value: []\n      visibility: public\n      output: true\n    - type: number\n      name: flagged\n      label: Need a look\n      description: How many accounts were flagged.\n      value: 0\n      visibility: public\n      output: true\n\n    # Working data\n    - { type: object, name: site, value: {}, visibility: private }\n    - { type: sshConnection, name: connection, visibility: private }\n    - { type: object, name: usersRead, value: {}, visibility: private }\n    - { type: object, name: result, value: {}, visibility: private }\n\n  actions:\n    # The same site inputs in every Drupal workflow: what's typed in wins,\n    # else ~/.tipeline/.env, so one workflow serves many sites (and apps).\n    - group: script\n      name: runScript\n      label: Work out which site\n      params:\n        code: |\n          const pick = (input, env) => String(input ?? '').trim() || String(env ?? '').trim();\n          const missing = (label, env) => new Error('Set \"' + label + '\", or ' + env + ' in ~/.tipeline/.env.');\n          // ssh.connect doesn't expand \"~\" in the key file's path, so it's made absolute here.\n          const homeDir = String(env.home || env.userProfile || '').replace(/[\\\\/]+$/, '');\n          const expandHome = (p) => (homeDir && (p === '~' || /^~[\\\\/]/.test(p)) ? homeDir + p.slice(1) : p);\n\n          const url = pick(input.siteUrl, env.siteUrl).replace(/\\/+$/, '');\n          if (!url) throw missing('Site address', 'DRUSH_SITE_URI');\n          if (!/^https?:\\/\\//i.test(url)) throw new Error('The site address must start with https:// or http://, e.g. https://example.com, not ' + url + '.');\n          const host = url.replace(/^https?:\\/\\//i, '').replace(/[/:].*$/, '');\n\n          // \"host:port\" picks a port other than 22 (IPv6 addresses go in brackets: [2001:db8::1]:2222).\n          const hostText = pick(input.sshHost, env.sshHost);\n          if (!hostText) throw missing('SSH host', 'DRUSH_SSH_HOST');\n          const withPort = /^\\[?([^\\]]+?)\\]?:(\\d{1,5})$/.exec(hostText);\n          const sshHost = withPort && (hostText.startsWith('[') || !withPort[1].includes(':')) ? withPort[1] : hostText.replace(/^\\[(.*)\\]$/, '$1');\n          const sshPort = withPort && sshHost === withPort[1] ? Number(withPort[2]) : 22;\n          const sshUser = pick(input.sshUser, env.sshUser);\n          if (!sshUser) throw missing('SSH user', 'DRUSH_SSH_USER');\n          const projectDir = pick(input.projectDir, env.projectDir);\n          if (!projectDir) throw missing('Project folder on the server', 'DRUSH_PROJECT_DIR');\n\n          const days = (value, label) => {\n            const n = Math.round(Number(value ?? 0));\n            if (!(n >= 0 && n <= 36500)) throw new Error('\"' + label + '\" must be a number of days from 0 to 36500, not ' + value + '.');\n            return n;\n          };\n\n          // The roles that give admin access, and the accounts that have one (plus user 1).\n          const php = [\n            \"$powerful = ['administer users', 'administer permissions', 'administer site configuration', 'administer modules', 'administer software updates', 'administer themes'];\",\n            '$roles = [];',\n            \"foreach (\\\\Drupal::entityTypeManager()->getStorage('user_role')->loadMultiple() as $role) {\",\n            '  $perms = array_values(array_intersect($powerful, $role->getPermissions()));',\n            \"  if ($role->isAdmin() || $perms) $roles[$role->id()] = ['id' => $role->id(), 'label' => (string) $role->label(), 'isAdmin' => $role->isAdmin(), 'permissions' => $role->isAdmin() ? ['all'] : $perms];\",\n            '}',\n            \"$q = \\\\Drupal::entityQuery('user')->accessCheck(FALSE)->condition('uid', 0, '>');\",\n            \"$or = $q->orConditionGroup()->condition('uid', 1);\",\n            \"if ($roles) $or->condition('roles', array_keys($roles), 'IN');\",\n            '$users = [];',\n            'foreach (\\\\Drupal\\\\user\\\\Entity\\\\User::loadMultiple($q->condition($or)->execute()) as $u) {',\n            \"  $users[] = ['uid' => (int) $u->id(), 'name' => $u->getAccountName(), 'mail' => (string) $u->getEmail(), 'active' => $u->isActive(), 'roles' => array_values(array_intersect($u->getRoles(TRUE), array_keys($roles))), 'created' => gmdate('c', (int) $u->getCreatedTime()), 'lastLogin' => $u->getLastLoginTime() ? gmdate('c', (int) $u->getLastLoginTime()) : ''];\",\n            '}',\n            \"echo json_encode(['now' => gmdate('c'), 'roles' => array_values($roles), 'users' => $users]);\",\n          ].join('\\n');\n\n          return {\n            url,\n            host,\n            sshHost,\n            sshPort,\n            sshUser,\n            sshKeyPath: expandHome(pick(input.sshKeyPath, env.sshKeyPath)),\n            projectDir,\n            expected: String(input.expected || '').split(',').map((n) => n.trim()).filter(Boolean),\n            newDays: days(input.newDays, 'New if created in the last (days)'),\n            inactiveDays: days(input.inactiveDays, 'Unused after (days)'),\n            phpArgs: [php],\n            alertKey: 'drupal-admins-' + host,\n          };\n        context:\n          input:\n            siteUrl: '{{ siteUrl }}'\n            sshHost: '{{ sshHost }}'\n            sshUser: '{{ sshUser }}'\n            sshKeyPath: '{{ sshKeyPath }}'\n            projectDir: '{{ projectDir }}'\n            expected: '{{ expected }}'\n            newDays: '{= newDays =}'\n            inactiveDays: '{= inactiveDays =}'\n          env:\n            siteUrl: '{{ _env.DRUSH_SITE_URI }}'\n            sshHost: '{{ _env.DRUSH_SSH_HOST }}'\n            sshUser: '{{ _env.DRUSH_SSH_USER }}'\n            sshKeyPath: '{{ _env.DRUSH_SSH_KEY_PATH }}'\n            projectDir: '{{ _env.DRUSH_PROJECT_DIR }}'\n            home: '{{ _env.HOME }}'\n            userProfile: '{{ _env.USERPROFILE }}'\n      destination: site\n\n    - group: ssh\n      name: connect\n      params:\n        config:\n          host: '{{ site.sshHost }}'\n          port: '{= site.sshPort =}'\n          username: '{{ site.sshUser }}'\n          privateKeyPath: '{{ site.sshKeyPath }}'\n          passphrase: '{{ _env.DRUSH_SSH_PASSPHRASE }}'\n      destination: connection\n\n    # Carries on when it fails, so the connection is closed first; Sum up ends the run with the reason.\n    - group: drush\n      name: run\n      label: Read the accounts\n      params:\n        connection: '{= connection =}'\n        projectDir: '{{ site.projectDir }}'\n        uri: '{{ site.url }}'\n        command: php:eval\n        args: '{= site.phpArgs =}'\n      destination: usersRead\n      onError: continue\n\n    - group: ssh\n      name: close\n      params:\n        connection: '{= connection =}'\n\n    - group: script\n      name: runScript\n      label: Sum up\n      params:\n        code: |\n          const out = String(read?.stdout || '');\n          let data;\n          try {\n            data = JSON.parse(out.slice(out.indexOf('{')));\n          } catch {\n            throw new Error('Couldn\\'t read the accounts of ' + site.host + '. Check the SSH settings and the project folder; the \"Read the accounts\" step shows the error.' + (out.trim() ? ' Drush said: ' + out.trim().slice(0, 300) : ''));\n          }\n          const now = Date.parse(data.now) || Date.now();\n          const DAY = 86400000;\n          const ago = (iso) => Math.floor((now - Date.parse(iso)) / DAY);\n          const expected = new Set(site.expected.map((n) => n.toLowerCase()));\n\n          const admins = (Array.isArray(data.users) ? data.users : [])\n            .map((u) => {\n              const flags = [];\n              if (u.active) {\n                if (expected.size && !expected.has(String(u.name).toLowerCase())) flags.push('not on the expected list');\n                if (site.newDays && ago(u.created) < site.newDays) flags.push('created ' + (ago(u.created) === 0 ? 'today' : ago(u.created) + ' day' + (ago(u.created) === 1 ? '' : 's') + ' ago'));\n                if (site.inactiveDays) {\n                  if (!u.lastLogin) flags.push('never logged in');\n                  else if (ago(u.lastLogin) >= site.inactiveDays) flags.push('no login for ' + ago(u.lastLogin) + ' days');\n                }\n              }\n              return { ...u, flags };\n            })\n            .sort((a, b) => b.flags.length - a.flags.length || Number(b.active) - Number(a.active) || a.uid - b.uid);\n          // An expected name that isn't an administrator (renamed, deleted, or a typo).\n          const missingNames = site.expected.filter((n) => !admins.some((u) => String(u.name).toLowerCase() === n.toLowerCase()));\n\n          const flagged = admins.filter((u) => u.flags.length).length;\n          const active = admins.filter((u) => u.active).length;\n          const headline = active + ' active administrator' + (active === 1 ? '' : 's') + (flagged ? ', ' + flagged + ' need' + (flagged === 1 ? 's' : '') + ' a look' : ', nothing to flag');\n          const roles = Array.isArray(data.roles) ? data.roles : [];\n          const date = (iso) => (iso ? String(iso).slice(0, 10) : 'never');\n\n          const lines = ['**' + site.host + ': ' + headline + '**'];\n          for (const u of admins) {\n            lines.push('- ' + (u.flags.length ? '🟠 ' : u.active ? '' : '⚪ ') + '**' + u.name + '** (uid ' + u.uid + (u.roles.length ? ', ' + u.roles.join(', ') : '') + (u.active ? '' : ', blocked') + '): last login ' + date(u.lastLogin) + ', created ' + date(u.created) + (u.flags.length ? '. ' + u.flags.join('; ').replace(/^./, (c) => c.toUpperCase()) + '.' : ''));\n          }\n          if (missingNames.length) lines.push('', 'Expected but not an administrator: ' + missingNames.join(', ') + '.');\n          lines.push('', 'Admin roles: ' + (roles.length ? roles.map((r) => r.label + (r.isAdmin ? ' (all permissions)' : ' (' + r.permissions.join(', ') + ')')).join('; ') : 'none besides user 1') + '.');\n\n          return {\n            admins,\n            roles,\n            flagged,\n            summary: lines.join('\\n'),\n            title: site.host + ': ' + headline,\n            subject: '[Admins] ' + site.host + ': ' + headline,\n          };\n        context:\n          site: '{= site =}'\n          read: '{= usersRead =}'\n      destination: result\n\n    - group: variable\n      name: set\n      params:\n        name: summary\n        value: '{{ result.summary }}'\n    - group: variable\n      name: set\n      params:\n        name: admins\n        value: '{= result.admins =}'\n    - group: variable\n      name: set\n      params:\n        name: roles\n        value: '{= result.roles =}'\n    - group: variable\n      name: set\n      params:\n        name: flagged\n        value: '{= result.flagged =}'\n\n    # One open alert per site: raised again it counts up, and a run with nothing to flag closes it.\n    - group: flow\n      name: ifConditional\n      label: Something to look at\n      params:\n        firstOperand: '{= flagged =}'\n        compareAs: number\n        operator: gt\n        secondOperand: 0\n        actions:\n          - group: alert\n            name: raise\n            params:\n              title: '{{ result.title }}'\n              message: '{{ summary }}'\n              level: warning\n              key: '{{ site.alertKey }}'\n          - group: flow\n            name: ifConditional\n            label: Email the summary\n            params:\n              firstOperand: '{{ emailTo }}'\n              compareAs: string\n              operator: notEmpty\n              actions:\n                - group: email\n                  name: send\n                  params:\n                    host: '{{ _env.SMTP_HOST }}'\n                    port: '{{ _env.SMTP_PORT }}'\n                    user: '{{ _env.SMTP_USER }}'\n                    pass: '{{ _env.SMTP_PASS }}'\n                    from: '{{ _env.SMTP_FROM }}'\n                    to: '{{ emailTo }}'\n                    subject: '{{ result.subject }}'\n                    text: '{{ summary }}'\n    - group: flow\n      name: elseConditional\n      label: Nothing to flag\n      params:\n        actions:\n          - group: alert\n            name: resolve\n            params:\n              key: '{{ site.alertKey }}'\n"
+    }
+  ],
+  "changelog": [],
+  "screenshots": [],
+  "guide": null,
+  "repo": null,
+  "deprecated": null
+}

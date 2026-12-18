@@ -423,12 +423,12 @@
       "name": "Drupal: Deploy new code to a site, with rollback",
       "description": "Deploys the latest code of a Drupal site's Git branch to its server: backup, maintenance mode, git pull, composer install, drush deploy, checks, and back out of maintenance mode. If anything fails it rolls back on its own: the previous code, packages and database come back. Returns what was deployed (commits, from and to), where the backup is, whether it rolled back, and a summary.",
       "author": "Tipeline",
-      "version": "1.1.0",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.1.2",
+      "updatedAt": "2026-12-18T01:06:34Z",
       "file": "workflows/drupal-deploy.yml",
-      "checksum": "sha256:0af38425a9646d5cadd6bb3674ccb985bf6d35bc2d35c306a56c8e046f45f0c4",
+      "checksum": "sha256:ad44df66356bc2b8a65d3512246b34190be6f221b33d4dafec16039d0f4a8b66",
       "image": "images/drupal-deploy.png",
-      "signature": "ed25519:58916bafadb90338:j4l61tdr6ostIshGUo0Pq+ziMCcBrRy79J3bs1cw5cVXzbGykpdj5MH++JXk6G39bAaSZsUBvYT+lldUfYzZDg=="
+      "signature": "ed25519:58916bafadb90338:UWUjcTsCuejdmhMDFz3QU9isp4VW+IpRD1Zu6YQ4qcO9ihdXsxqTCU+ad4YqXM6UNWOtbEETDndP+/VBh7zXDw=="
     },
     {
       "type": "task",
@@ -436,14 +436,40 @@
       "name": "Drupal: Pull request with the security updates of a site",
       "description": "Opens a GitHub pull request that updates a Drupal site's composer.lock: by default the packages with security advisories (Drupal core, modules and PHP libraries), or the packages you name, or everything composer.json allows. Returns the pull request's link, the packages it updates (from and to), the advisories it fixes, those left (they need a change in composer.json, such as a new major version), and a summary.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-12-17T06:39:29Z",
+      "version": "1.0.3",
+      "updatedAt": "2026-12-18T01:06:34Z",
       "file": "workflows/drupal-update-pull-request.yml",
-      "checksum": "sha256:ec61d5daf6547c953743844763d7ef2fcb86053021720c8461627b338407481b",
+      "checksum": "sha256:30c23a67407cf71cb3693c65b4e6f031211459ff4ddaa3e1d3c6c55a2cb097f8",
       "image": "images/drupal-update-pull-request.png",
-      "signature": "ed25519:58916bafadb90338:+vWgb5egvZUZr3Lx4/Az2fTRdpVsx600BchUVMeEyCGJZ1er9Yyg6jXm0aX0qcoOW4ooCyd787cAPokdzbzQCw=="
+      "signature": "ed25519:58916bafadb90338:byCzfPUMIYvnIJM/OMjo4k3iw/6JTSZzDnz5cOZeCScDUYjRfU54DddN5KM/pyyPW+p8JvazAQiM6Or1tMa/Cw=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-admin-audit",
+      "name": "Drupal: Administrator accounts of a site",
+      "description": "Lists the accounts that can administer a Drupal site: user 1, everyone with an administrator role, and everyone with a role that has a powerful permission (administer users, permissions, modules, themes, site configuration or software updates). Returns each account with its roles, status, created and last login dates, what needs a look, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18T01:06:34Z",
+      "file": "workflows/drupal-admin-audit.yml",
+      "checksum": "sha256:cd4f29e253a4b4eb5be53c0d89cbc21c1f2b8f0129521c67110948c06a2a3eb0",
+      "image": "images/drupal-admin-audit.png",
+      "signature": "ed25519:58916bafadb90338:VhEHZexORtcmhc3japlwUd6wA40uyYIAdUUOThrhmYMU0RcYPbmcCZ818PA298r/kG0ErNKyodzCtahRClOOBQ=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-error-alert",
+      "name": "Drupal: Errors logged by a site recently",
+      "description": "Reads a Drupal site's log (dblog, the \"Recent log messages\" page) for errors logged in the last hour, or whatever window you set, and alerts you when there are any. Returns how many there were, the distinct messages with how often each happened and when last, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18T01:06:34Z",
+      "file": "workflows/drupal-error-alert.yml",
+      "checksum": "sha256:475a4912bbcf306e77c8fa15fd5572e7cacd40405d0486e9b9aa66c733b733a9",
+      "image": "images/drupal-error-alert.png",
+      "signature": "ed25519:58916bafadb90338:cn4jd8zD86IyNo2kngi/G236piGF2yA+xzgVZrXDtNh9ZWR4p3hM/u1tlciS+R7/c+ShygPIH1pMUNERvDXFAQ=="
     }
   ],
-  "updatedAt": "2026-12-17T06:39:29Z",
+  "updatedAt": "2026-12-18T01:06:34Z",
   "namespace": "tipeline"
 }
