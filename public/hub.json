@@ -475,14 +475,40 @@
       "name": "Drupal: Copy a live site's database to staging",
       "description": "Copies a Drupal site's database, and optionally its uploaded files, from the live site to a staging or development copy, after someone approves it. Then it sanitizes the copy (email addresses and passwords) and runs drush deploy, so staging's code applies its updates and config to the live data. Returns where the backup of staging's own database is, what was copied, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18T03:10:37Z",
+      "version": "1.1.0",
+      "updatedAt": "2026-12-20T15:16:53Z",
       "file": "workflows/drupal-sync-to-staging.yml",
-      "checksum": "sha256:597dc24dd0f00793dbf8b49f96d1f3cb7db352892c4a686e4a01e2853edbb196",
+      "checksum": "sha256:ba4b7005ed427f4766fee1b1cb9057ce93c9e2dae93800d3e72d022a9031b560",
       "image": "images/drupal-sync-to-staging.png",
-      "signature": "ed25519:58916bafadb90338:QhVHLvLwlNf9LvzpSk48tNqr7/5PJLAi22F+3oeBspRenfRX3TUzOUlEvAfyPcPqQjWPcs0UDC3HplJonbJQDw=="
+      "signature": "ed25519:58916bafadb90338:t2njC2TnX4rzlK5rAV0zEFuyEuE+UGKXQfwjUa0TdjB9dY3xJopiXz2gAq6Dt9zNXo3HF8cgd81+wiZ2kseBBg=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-check-all-sites",
+      "name": "Drupal: Check all sites",
+      "description": "Checks every Drupal site on a list and returns one row per site: ok, warning, critical or unreachable, the problems found, and the figures behind them (Drupal and PHP versions, home page status and speed, certificate days left, security updates needed, errors logged in the last 24 hours, configuration out of sync, administrators to look at, cron, maintenance mode). Also returns the totals and a summary.",
+      "author": "Tipeline",
+      "version": "1.6.0",
+      "updatedAt": "2026-12-20T07:21:11Z",
+      "file": "workflows/drupal-check-all-sites.yml",
+      "checksum": "sha256:e4cddb8a8f4211ff5fb8c7b5776eb3390ff9f76aec94db0f0fb1c02d738a632a",
+      "image": "images/drupal-check-all-sites.png",
+      "signature": "ed25519:58916bafadb90338:qoFe1woM46GDq7ldiqkjWSB9r6syofxircxbKhwAu+GjiDbKnSZiCoN4fyqb9oWeuOOW7b8TOUiltQKaNMiNCg=="
+    },
+    {
+      "type": "app",
+      "identifier": "drupal-ops",
+      "name": "Drupal Ops",
+      "description": "Every Drupal site you look after on one page: the list opens right away from your Google Sheet with what the latest check found (a clock shows how old it is), and \"Check all sites\" fills in each site's health, security updates, errors, configuration drift and administrators. Open a site to check it again on its own, run a single check, back it up, deploy, copy its database to another of its environments (never into production), restore a backup, open an update pull request or send a login link. Deploys, syncs and restores wait for your approval under Approvals.",
+      "author": "Tipeline",
+      "version": "1.10.2",
+      "updatedAt": "2026-12-20T07:21:11Z",
+      "file": "apps/drupal-ops.yml",
+      "checksum": "sha256:7b68b78e874933fe9789db51b95acbe857345f1dff9f6bde52ad20d8d70e744f",
+      "image": "images/app-drupal-ops.png",
+      "signature": "ed25519:58916bafadb90338:mRnb6MJGlK9lMIrRojnNfHgECVH6IOWHa31BqBWklZHzHCMRMSUAs51xPQ6kJHJpNkbqiKX21mjTApw1o6HoAw=="
     }
   ],
-  "updatedAt": "2026-12-18T03:10:37Z",
+  "updatedAt": "2026-12-20T15:16:53Z",
   "namespace": "tipeline"
 }
