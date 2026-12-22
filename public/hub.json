@@ -507,8 +507,21 @@
       "checksum": "sha256:7b68b78e874933fe9789db51b95acbe857345f1dff9f6bde52ad20d8d70e744f",
       "image": "images/app-drupal-ops.png",
       "signature": "ed25519:58916bafadb90338:mRnb6MJGlK9lMIrRojnNfHgECVH6IOWHa31BqBWklZHzHCMRMSUAs51xPQ6kJHJpNkbqiKX21mjTApw1o6HoAw=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-patch-pull-request",
+      "name": "Drupal: Pull request with a patch from a drupal.org issue",
+      "description": "Opens a GitHub pull request that adds a patch from a drupal.org issue to a Drupal site, applied with composer-patches. Returns the pull request's link, the patch it added (issue, source, file), every candidate it tried and whether it applied, and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-22T06:26:01Z",
+      "file": "workflows/drupal-patch-pull-request.yml",
+      "checksum": "sha256:406ddca4b135dbe0a3b605071dddd603a0f43a2d46a8f3398828c8f7850ad3cb",
+      "image": "images/drupal-patch-pull-request.png",
+      "signature": "ed25519:58916bafadb90338:7zLD2/Me+sXBsbOBbMgdsf4hmNCldrzi0+aZna0Nk+GvfxatzNdH9eNZhrbYGOh5GnQbXzGPxOHGn/gqIxCKDg=="
     }
   ],
-  "updatedAt": "2026-12-20T15:16:53Z",
+  "updatedAt": "2026-12-22T06:26:01Z",
   "namespace": "tipeline"
 }
