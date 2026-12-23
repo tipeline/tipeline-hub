@@ -514,14 +514,27 @@
       "name": "Drupal: Pull request with a patch from a drupal.org issue",
       "description": "Opens a GitHub pull request that adds a patch from a drupal.org issue to a Drupal site, applied with composer-patches. Returns the pull request's link, the patch it added (issue, source, file), every candidate it tried and whether it applied, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.2",
-      "updatedAt": "2026-12-22T06:26:01Z",
+      "version": "1.0.3",
+      "updatedAt": "2026-12-23T05:40:04Z",
       "file": "workflows/drupal-patch-pull-request.yml",
-      "checksum": "sha256:406ddca4b135dbe0a3b605071dddd603a0f43a2d46a8f3398828c8f7850ad3cb",
+      "checksum": "sha256:d90f597e7c8110ce1b24a027ee17e1847a807fbe80321ca77ebad1e6961c99cf",
       "image": "images/drupal-patch-pull-request.png",
-      "signature": "ed25519:58916bafadb90338:7zLD2/Me+sXBsbOBbMgdsf4hmNCldrzi0+aZna0Nk+GvfxatzNdH9eNZhrbYGOh5GnQbXzGPxOHGn/gqIxCKDg=="
+      "signature": "ed25519:58916bafadb90338:sjSA8yK6ExGkLhzM5lsclMfU1OrDepvBQi2xe7qUa3rKIY4vxOEgbEm5JJa9iyGksiN2SWA3I7CjZohu4najDw=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-patch-check",
+      "name": "Drupal: Patch check, which of a site's patches still apply and which are fixed upstream",
+      "description": "Checks every patch a Drupal site applies with composer-patches: whether it still applies to the version installed, whether it applies to the version composer update would bring, and the status of its drupal.org issue (or merge request). Returns whether the patches are fine, one row per patch with what to do about it (keep, remove, reroll before updating, remove when updating), and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-23T05:40:04Z",
+      "file": "workflows/drupal-patch-check.yml",
+      "checksum": "sha256:fb2411998a8997765271a50f1d8563c864800783c0325127789a25dbf6cc9e81",
+      "image": "images/drupal-patch-check.png",
+      "signature": "ed25519:58916bafadb90338:t2ekyQosTzbWwtB2ptvRGR8MH/xLtvDUkhQGSK/hPYMQCC0PCUetLCAIrVIf2GmhVBgRLXTRvh5cqSHkI2vnCg=="
     }
   ],
-  "updatedAt": "2026-12-22T06:26:01Z",
+  "updatedAt": "2026-12-23T05:40:04Z",
   "namespace": "tipeline"
 }
