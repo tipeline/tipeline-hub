@@ -6,10 +6,10 @@
       "name": "Drupal",
       "description": "Creates, reads, updates, and deletes Drupal content via JSON:API, plus a generic authorized API call.",
       "author": "Tipeline",
-      "version": "1.0.7",
-      "updatedAt": "2026-12-09T14:16:34Z",
+      "version": "1.1.0",
+      "updatedAt": "2026-12-24T19:03:07Z",
       "file": "plugins/drupal.zip",
-      "checksum": "sha256:2a5911aefd5fd977d1ee3c833d60380e930f7f8d49ff97b41f436ecaa8af854b",
+      "checksum": "sha256:7ed76c805f3d020efdb9e537338f2348d059e61c1497dd1540b73b47e18d0d5b",
       "image": "images/plugin-drupal.png",
       "group": "drupal",
       "permissions": {
@@ -18,7 +18,7 @@
         "programs": false
       },
       "featured": 4,
-      "signature": "ed25519:58916bafadb90338:j4OnLFBdwn/UjU2bd4ANqp8k35sm0qxAM6jIPJuE+r7C/M16EWSjnFipD9f3OytB41jjIA6I9gCVH68eplQ7DQ=="
+      "signature": "ed25519:58916bafadb90338:Z81zp8w67Bsho0PS/Yrw1YCBx330lLCIImKS2iRbie49yja6Kmn4cMfR3U9xR3T1ngTNTC0yHTOqE2Obo2kTAQ=="
     },
     {
       "type": "plugin",
@@ -546,8 +546,21 @@
       "checksum": "sha256:47d0ed5b8771d6b214386321a4e5329db525db599b0b9b3703f1046e6199d4c2",
       "image": "images/drupal-broken-links.png",
       "signature": "ed25519:58916bafadb90338:TNq3IM7amZ975n7RtqG+WlD0uJz8QWzPA/9SJUl2kzdoXksxRV6MZoqD/iDNKGIuvwfgzQxQCz77d+bl+bZkDQ=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-import-from-sheet",
+      "name": "Drupal: Import a Google Sheet as content",
+      "description": "Creates and updates Drupal content (nodes) from the rows of a Google Sheet, one row per node, and returns what it did with each row (created, updated, unchanged, skipped or the error), the columns it matched to fields, and a summary. It writes each row's node link and status back into the sheet, so the next run updates the same nodes instead of making new ones.",
+      "author": "Tipeline",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-24T19:03:07Z",
+      "file": "workflows/drupal-import-from-sheet.yml",
+      "checksum": "sha256:2d5a63f141f28e37f50afa4bc3dec785617212ae8d999a88d9cb52e78ae4ff81",
+      "image": "images/drupal-import-from-sheet.png",
+      "signature": "ed25519:58916bafadb90338:3tRXi1dM7GBsHcMhVuC6pDCRXsdaUX/734SKHTr3wmgS10Xts+6gAU3TR1hl5ESBLSPIQtMKPUxiA+/lD/AqAA=="
     }
   ],
-  "updatedAt": "2026-12-24T02:39:14Z",
+  "updatedAt": "2026-12-24T19:03:07Z",
   "namespace": "tipeline"
 }
