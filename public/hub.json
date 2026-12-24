@@ -486,27 +486,27 @@
       "type": "task",
       "identifier": "drupal-check-all-sites",
       "name": "Drupal: Check all sites",
-      "description": "Checks every Drupal site on a list and returns one row per site: ok, warning, critical or unreachable, the problems found, and the figures behind them (Drupal and PHP versions, home page status and speed, certificate days left, security updates needed, errors logged in the last 24 hours, configuration out of sync, administrators to look at, cron, maintenance mode). Also returns the totals and a summary.",
+      "description": "Checks every Drupal site on a list and returns one row per site: ok, warning, critical or unreachable, the problems found, and the figures behind them (Drupal and PHP versions, home page status and speed, certificate days left, security updates needed, errors logged in the last 24 hours, configuration out of sync, administrators to look at, cron, maintenance mode, and broken links with \"Check links too\"). Also returns the totals and a summary.",
       "author": "Tipeline",
-      "version": "1.6.0",
-      "updatedAt": "2026-12-20T07:21:11Z",
+      "version": "1.7.0",
+      "updatedAt": "2026-12-24T02:39:14Z",
       "file": "workflows/drupal-check-all-sites.yml",
-      "checksum": "sha256:e4cddb8a8f4211ff5fb8c7b5776eb3390ff9f76aec94db0f0fb1c02d738a632a",
+      "checksum": "sha256:25e9b5b98ae533cb4f2ec766a1ef92db0e01ec882b1c9ea086a2add60250f5f7",
       "image": "images/drupal-check-all-sites.png",
-      "signature": "ed25519:58916bafadb90338:qoFe1woM46GDq7ldiqkjWSB9r6syofxircxbKhwAu+GjiDbKnSZiCoN4fyqb9oWeuOOW7b8TOUiltQKaNMiNCg=="
+      "signature": "ed25519:58916bafadb90338:SvzBclFYDoXM9T2aNaQpkr+tRoiFOyGOG9nyHLwHxY4y88h/Y3FAxAwlue7AvDbhWns5aSWMTGoxgAVsBe8VBw=="
     },
     {
       "type": "app",
       "identifier": "drupal-ops",
       "name": "Drupal Ops",
-      "description": "Every Drupal site you look after on one page: the list opens right away from your Google Sheet with what the latest check found (a clock shows how old it is), and \"Check all sites\" fills in each site's health, security updates, errors, configuration drift and administrators. Open a site to check it again on its own, run a single check, back it up, deploy, copy its database to another of its environments (never into production), restore a backup, open an update pull request or send a login link. Deploys, syncs and restores wait for your approval under Approvals.",
+      "description": "Every Drupal site you look after on one page: the list opens right away from your Google Sheet with what the latest check found (a clock shows how old it is), and \"Check all sites\" fills in each site's health, security updates, errors, configuration drift and administrators. Open a site to check it again on its own, run a single check (broken links in its content too), back it up, deploy, copy its database to another of its environments (never into production), restore a backup, open an update pull request or send a login link. Deploys, syncs and restores wait for your approval under Approvals.",
       "author": "Tipeline",
-      "version": "1.10.2",
-      "updatedAt": "2026-12-20T07:21:11Z",
+      "version": "1.11.0",
+      "updatedAt": "2026-12-24T02:39:14Z",
       "file": "apps/drupal-ops.yml",
-      "checksum": "sha256:7b68b78e874933fe9789db51b95acbe857345f1dff9f6bde52ad20d8d70e744f",
+      "checksum": "sha256:8e68c62b2d809327ac324020cf4cad1fd826289d70a237693c1f2c6d0f9eafa4",
       "image": "images/app-drupal-ops.png",
-      "signature": "ed25519:58916bafadb90338:mRnb6MJGlK9lMIrRojnNfHgECVH6IOWHa31BqBWklZHzHCMRMSUAs51xPQ6kJHJpNkbqiKX21mjTApw1o6HoAw=="
+      "signature": "ed25519:58916bafadb90338:3hb2nP+JYYbfEjdud9xW6s2pRZi9w0pSpySB7+9GnRqp3vGmZA6f0AZlS1WxkvW2WxDkWhGvfnBaRxt3rhuaBg=="
     },
     {
       "type": "task",
@@ -533,8 +533,21 @@
       "checksum": "sha256:fb2411998a8997765271a50f1d8563c864800783c0325127789a25dbf6cc9e81",
       "image": "images/drupal-patch-check.png",
       "signature": "ed25519:58916bafadb90338:t2ekyQosTzbWwtB2ptvRGR8MH/xLtvDUkhQGSK/hPYMQCC0PCUetLCAIrVIf2GmhVBgRLXTRvh5cqSHkI2vnCg=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-broken-links",
+      "name": "Drupal: Broken links in a site's content",
+      "description": "Finds the broken links and images in a Drupal site's content: in body and other text fields, link fields, paragraphs, blocks, taxonomy terms and menu links. Returns each broken link with why it's broken (page not found, missing file, deleted or unpublished content, 404 or an unreachable site) and every page that uses it, with its edit link, plus a summary grouped by page.",
+      "author": "Tipeline",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-24T02:39:14Z",
+      "file": "workflows/drupal-broken-links.yml",
+      "checksum": "sha256:47d0ed5b8771d6b214386321a4e5329db525db599b0b9b3703f1046e6199d4c2",
+      "image": "images/drupal-broken-links.png",
+      "signature": "ed25519:58916bafadb90338:TNq3IM7amZ975n7RtqG+WlD0uJz8QWzPA/9SJUl2kzdoXksxRV6MZoqD/iDNKGIuvwfgzQxQCz77d+bl+bZkDQ=="
     }
   ],
-  "updatedAt": "2026-12-23T05:40:04Z",
+  "updatedAt": "2026-12-24T02:39:14Z",
   "namespace": "tipeline"
 }
