@@ -423,12 +423,12 @@
       "name": "Drupal: Deploy new code to a site, with rollback",
       "description": "Deploys the latest code of a Drupal site's Git branch to its server: backup, maintenance mode, git pull, composer install, drush deploy, checks, and back out of maintenance mode. If anything fails it rolls back on its own: the previous code, packages and database come back. Returns what was deployed (commits, from and to), where the backup is, whether it rolled back, and a summary.",
       "author": "Tipeline",
-      "version": "1.1.2",
-      "updatedAt": "2026-12-18T01:06:34Z",
+      "version": "1.1.3",
+      "updatedAt": "2026-12-26T21:21:02Z",
       "file": "workflows/drupal-deploy.yml",
-      "checksum": "sha256:ad44df66356bc2b8a65d3512246b34190be6f221b33d4dafec16039d0f4a8b66",
+      "checksum": "sha256:010f3855c9d1cf10c0b440d4f7ec46833caaab7441616c469eee183cf301e80d",
       "image": "images/drupal-deploy.png",
-      "signature": "ed25519:58916bafadb90338:UWUjcTsCuejdmhMDFz3QU9isp4VW+IpRD1Zu6YQ4qcO9ihdXsxqTCU+ad4YqXM6UNWOtbEETDndP+/VBh7zXDw=="
+      "signature": "ed25519:58916bafadb90338:krMXcufjmt+82rwqH9ScPdkP1hUrQrFrKgSx3H7cJ8cfs7CHxKAz9uiuOPwIZzl0qpvZYzpgTR3VJSA3mYblBw=="
     },
     {
       "type": "task",
@@ -574,6 +574,6 @@
       "signature": "ed25519:58916bafadb90338:9We3U3H/K2vVc2crKvrS0RFopUmb8t4e66ckT2OGXJK0hqNpkt10C3waV0kyl8LPmQJU39Fixab2ShijTh3kCA=="
     }
   ],
-  "updatedAt": "2026-12-26T03:40:47Z",
+  "updatedAt": "2026-12-26T21:21:02Z",
   "namespace": "tipeline"
 }
