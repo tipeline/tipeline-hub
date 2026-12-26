@@ -559,8 +559,21 @@
       "checksum": "sha256:2d5a63f141f28e37f50afa4bc3dec785617212ae8d999a88d9cb52e78ae4ff81",
       "image": "images/drupal-import-from-sheet.png",
       "signature": "ed25519:58916bafadb90338:3tRXi1dM7GBsHcMhVuC6pDCRXsdaUX/734SKHTr3wmgS10Xts+6gAU3TR1hl5ESBLSPIQtMKPUxiA+/lD/AqAA=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-content-backfill",
+      "name": "Drupal: AI drafts for missing summaries, meta descriptions and tags",
+      "description": "Finds Drupal pages (nodes) with a missing summary, meta description, meta title or tags, has an AI model draft them, puts the drafts in a Google Sheet for review, and writes the approved ones to the site. Returns the drafts it added, what it applied (or why it couldn't), and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-26T03:40:47Z",
+      "file": "workflows/drupal-content-backfill.yml",
+      "checksum": "sha256:5caee604c368f5cbb1c622c84b0ad521b171a85d40d2ef0d129435cd582a5873",
+      "image": "images/drupal-content-backfill.png",
+      "signature": "ed25519:58916bafadb90338:9We3U3H/K2vVc2crKvrS0RFopUmb8t4e66ckT2OGXJK0hqNpkt10C3waV0kyl8LPmQJU39Fixab2ShijTh3kCA=="
     }
   ],
-  "updatedAt": "2026-12-24T19:03:07Z",
+  "updatedAt": "2026-12-26T03:40:47Z",
   "namespace": "tipeline"
 }
