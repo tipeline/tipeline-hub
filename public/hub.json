@@ -47,12 +47,12 @@
       "name": "Drupal: Daily health summary for a site",
       "description": "Checks a Drupal site's health with Drush and from outside, then sums it up in one message. Covers Drush status, status report errors, errors logged in the last 24 hours, queue backlog, when cron last ran, TLS (SSL) certificate expiry and home page response time. Returns ok, warning or critical, the problems found, the figures and a summary.",
       "author": "Tipeline",
-      "version": "1.1.3",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.1.4",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-health-summary.yml",
-      "checksum": "sha256:73ec184b18c554d4802e3560777049b2a692025f9b5d1b6b30649d840a5ec28f",
+      "checksum": "sha256:fbb5272052089759080ee841fed01ddbec648598224b2e1c53464819f81a78e2",
       "image": "images/drupal-health-summary.png",
-      "signature": "ed25519:58916bafadb90338:FXq9g5tyFeng9b7vp+dil/wXNYRLaEJtUIxdIakZ2OXmwQiF1N7X+BHn71rEcMKlqHlrVYo2MldWN5g5CaVzCw=="
+      "signature": "ed25519:58916bafadb90338:CucUwfI0FiLhAP3TV6jHH1tuGfJcYg2cKohVgmBddatt9QIzWDgjPbNedEl0d0dF4f+PRltCd1lro2ZIjhXABA=="
     },
     {
       "type": "task",
@@ -60,12 +60,12 @@
       "name": "Drupal: One-time login link for a user, sent by email",
       "description": "Makes a one-time login link for the Drupal user with a given email address and emails it to that address, so it never shows up in a chat, a ticket or the run's results. Returns the account's user name and a summary; the link itself stays hidden.",
       "author": "Tipeline",
-      "version": "1.1.2",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.1.3",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-login-link.yml",
-      "checksum": "sha256:1cf012281c0992463c16996d481f9ce5f5edf8ea3d1a4b015586c5b6c34ab892",
+      "checksum": "sha256:22d87f58a602f11469305424b59e021832324d4fad7be31960f9fd9589313578",
       "image": "images/drupal-login-link.png",
-      "signature": "ed25519:58916bafadb90338:Se4P/ONMkZGTpFmiNPRF+5oRhWtOot6Za9duoDpP2FaoV1D4DAgaLunJL3IJUBtPz6K62NximSXzKpLpnF9mBA=="
+      "signature": "ed25519:58916bafadb90338:xTBJHcWV86i9lm6Flgnn63ApgjmC8E3+ipH7hZ64B6mjV5FzdkwU2qytPT7pQ0usjSYNAHbJ/cBYICJPafpbBg=="
     },
     {
       "type": "plugin",
@@ -118,12 +118,12 @@
       "name": "Drupal: Database backup of a site",
       "description": "Backs up a Drupal site's database as one gzipped SQL dump (.sql.gz), saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
       "author": "Tipeline",
-      "version": "1.1.2",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.1.3",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-database-backup.yml",
-      "checksum": "sha256:12fd385bc04c08b8d2bf0893dfadd9f807c897f9e74f6c3d3efcf833c7aac187",
+      "checksum": "sha256:4e36e97e49e900f0db72cd3811b6f8a5ab980255df5012ed65fca56a6b299a82",
       "image": "images/drupal-database-backup.png",
-      "signature": "ed25519:58916bafadb90338:/wF1tYAaJP5Q/CkB7elwbPVzfDPNUTw9yrx7pIVU4R5q+3TjqGfhIOb3BR6vL51cDf6gtvAkGaUbDAG8IKlaBQ=="
+      "signature": "ed25519:58916bafadb90338:LUVSbyps01gcNcL/UEB5dRUFb6ANs5znRgCIWQYG3BGATtVXIxRmIF4FDdqevucU7BRuVQpOEz4x2QZRGvSHDw=="
     },
     {
       "type": "task",
@@ -131,12 +131,12 @@
       "name": "Drupal: Files backup of a site (sites/default/files)",
       "description": "Backs up a Drupal site's uploaded files (the public files folder, usually sites/default/files) as one .tar.gz archive, saved to a folder on this computer and optionally uploaded to Google Drive. Returns where the backup is, its size, the Drive link and a summary.",
       "author": "Tipeline",
-      "version": "1.1.2",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.1.3",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-files-backup.yml",
-      "checksum": "sha256:9af22e9ae359dcd9a29d4bf8b87d6c98cac5c35f75a15b23aeccce67b0d8a249",
+      "checksum": "sha256:a7b331b293612afb68f5b7bd57dfd9f62dec270a0744e849ace54467e0fc6c28",
       "image": "images/drupal-files-backup.png",
-      "signature": "ed25519:58916bafadb90338:k8NkaRZKi+/zoALK6pBMYFq/vMREl6SBlMGNYPxgY3RGzUYCiyvnio/bRDWbHCWEeZCKaP4Myubk6IOLlPk7Dw=="
+      "signature": "ed25519:58916bafadb90338:qItp0Ui6sM9WIJsMaiCDkrTg9GVvwHfdJ2z+YaTPufTbdN3FvCFqyN+WGNzqUtRKX243VyyzT37CyKLvlIasDA=="
     },
     {
       "type": "task",
@@ -144,12 +144,12 @@
       "name": "Drupal: Restore a backup of a site (database or files)",
       "description": "Restores a Drupal site from a backup, after someone approves it: a database dump (.sql or .sql.gz) replaces the database, a files archive (.tar.gz) puts back the public files folder. Before changing anything it makes a fresh backup of what's there now, so the restore can be undone. Returns what was restored, where that fresh backup is, and a summary.",
       "author": "Tipeline",
-      "version": "1.1.3",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.1.4",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-restore-backup.yml",
-      "checksum": "sha256:0b292d3185f4f833bed304c5f34f10f7d8487275f39ca0b6dc4626ad2ff93c3f",
+      "checksum": "sha256:81d1ac8d117006875db10f1c24b246ea3db49650cc077506cb4b702049f5a95c",
       "image": "images/drupal-restore-backup.png",
-      "signature": "ed25519:58916bafadb90338:dzWsOKxp/uQUTmdjgh0KUvKNRPRjRMJlLKYIs6Sst715VMCmNxWDiDrdmAuFWmVORrjNL5y+h3iGFSMIqBoMCg=="
+      "signature": "ed25519:58916bafadb90338:LmVjiAw7JKLsNlsBtcUz/dVkc95AUGA+4xqtro8sSvxQD3b1GQO2CN95iivtHAGINuXwaK3QnfGdJOi8RD3NAQ=="
     },
     {
       "type": "plugin",
@@ -179,12 +179,12 @@
       "name": "Gmail: Unread emails from the last few days",
       "description": "Unread emails in your Gmail inbox from the last few days, optionally only from one sender. Returns the sender, subject, date and a short preview of each, how many there are, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-11-25T02:27:30Z",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/gmail-unread-emails.yml",
-      "checksum": "sha256:6e0dad370feed58beffb95d35199e8c0a6337b5037be313eeb1d0f4bcf9dc6ab",
+      "checksum": "sha256:fb56171254d959426126842e245c9b9b1c9e39671c9d37ae29ad48e355039c24",
       "image": "images/gmail-unread-emails.png",
-      "signature": "ed25519:58916bafadb90338:Feuk54Y+/bCuSA3pMpO/7/a+dAq22YdpGTvT8nkh5u24IB0T8+Ghil7l0UnWJ9xOv3/YoDRS9Op95Att6zdYDg=="
+      "signature": "ed25519:58916bafadb90338:hUinW4C951cBS+WI4ojxOJJWdH+lbGY/DBtjgwI4D9cVSnJ85ObbtmeevXk49dmTdugLpeirt5n+EPKYNS1mDw=="
     },
     {
       "type": "plugin",
@@ -255,12 +255,12 @@
       "name": "Telegram: Ask for approval and get the answer",
       "description": "Asks a person or group on Telegram to approve or decline something, with buttons under the message, and waits for the answer. Returns whether it was approved, who answered and when, and a summary; if nobody answers in time, it returns \"timeout\". The message is then updated to show the decision, without the buttons.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-29T23:23:43Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/telegram-ask-approval.yml",
-      "checksum": "sha256:485212b074a9e0693d5137bc11ce9c6c459d7035984d3431851d2dc0debbaf5d",
+      "checksum": "sha256:efceff97716fa037456ae14c66dbe318fb141e4e78af7c8115634be36364c904",
       "image": "images/telegram-ask-approval.png",
-      "signature": "ed25519:58916bafadb90338:Gg6UMWNlKH1NfCeCSmiYNROlKWR30F3Lgb24Boj86GePPTVzsaNUefctsew9mFHR42ESCOaKB15h6rTDErYbCg=="
+      "signature": "ed25519:58916bafadb90338:ny7SVpaDc6ozTSiXo2dALqPXpLnsMMqA19vYTfAEwwqqsAZXVTf4MNf53asU6x5p1c93Rcgg/Pf6DlTp7/U2DA=="
     },
     {
       "type": "task",
@@ -268,12 +268,12 @@
       "name": "Telegram: Send a message to a chat",
       "description": "Sends a text message from your Telegram bot to a person, group or channel. Returns the message's id and date, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-11-29T23:24:01Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/telegram-send-message.yml",
-      "checksum": "sha256:2776a5bf35cffef632439b85e0f706d07902564db3d74341a491bc626fd6d825",
+      "checksum": "sha256:1eb8ad407079bafa2ece3a9c32022c15f4a90e1f6501b4cf10d933437b4907f0",
       "image": "images/telegram-send-message.png",
-      "signature": "ed25519:58916bafadb90338:7LcR3OfTZimBwkiq/E3fcM9sCAYBXSAu8HDBX+tBqaIF2zTWYF2rvsTgrL0SOOgdAfL3bYLd9YmS/YNYZqq1Cg=="
+      "signature": "ed25519:58916bafadb90338:PHcLUCIUXEFckJdyx/r38hJ0+dAcKnM5tzAszYHLpaHBUIh4iKPNMgIxOkLfIK/axJpUhL7k9hYrzE6SrqDhBQ=="
     },
     {
       "type": "plugin",
@@ -302,12 +302,12 @@
       "name": "Discord: Ask for approval and get the answer",
       "description": "Asks people in a Discord channel to approve or decline something, by reacting ✅ or ❌ to the bot's message, and waits for the answer. Returns whether it was approved, who answered and when, and a summary; if nobody answers in time, it returns \"timeout\". The message is then edited to show the decision.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-12T20:04:34Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/discord-ask-approval.yml",
-      "checksum": "sha256:dcb40cb407838c51d7ede4f8e7e1e894b5afd3b9a318b9864131534a96d561f8",
+      "checksum": "sha256:0474c56cfa6c63ca21f183af427489baca9b17aafd2068f4a02763b18a29f38b",
       "image": "images/discord-ask-approval.png",
-      "signature": "ed25519:58916bafadb90338:49GByswUPbLNVfD05r8qtyBCsseiLCQLYgTj5xFsXkyqqEeZoE4pNi3nBuAtmkQUvQ8jpDhb6p3wfMLmfn4MCQ=="
+      "signature": "ed25519:58916bafadb90338:CSVRXRT+DSFa5Y7pMONzVF4K95JlStJl727mpUhaDHaeY4W8u2IuwvclJEikRlYXpciahjg1YmPUmW48Kb2xAw=="
     },
     {
       "type": "plugin",
@@ -337,12 +337,12 @@
       "name": "Slack: Ask for approval and get the answer",
       "description": "Asks people in a Slack channel to approve or decline something, by reacting ✅ or ❌ to the bot's message, and waits for the answer. Returns whether it was approved, who answered and when, and a summary; if nobody answers in time, it returns \"timeout\". The message is then edited to show the decision.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-13T04:49:18Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/slack-ask-approval.yml",
-      "checksum": "sha256:9ec18c9765bafc060037a4ccc519465954505eab83f47a47d8ef01e8a1c5afc9",
+      "checksum": "sha256:fa0abc82b995303b700e1c36051fe2d7b966d016e53d6d99b8c2caf7160839d4",
       "image": "images/slack-ask-approval.png",
-      "signature": "ed25519:58916bafadb90338:g8a3WBCw5DJE/iDEeLySZ98AYCRQFs7df6ScTECZm5rhQ0bAZgVSfH9ucpNoO6IH5mU3UQ3K68tbhuBi2DoaAA=="
+      "signature": "ed25519:58916bafadb90338:l/0WA+x8Zl0stUyc4emlWlnBEbVj5ArJU35I4Thrr7jxhICDVBTzXKpRYW37mF4Moa4GLfscMRIuxBZqoykxDg=="
     },
     {
       "type": "task",
@@ -350,12 +350,12 @@
       "name": "Slack: Post a message to a channel",
       "description": "Posts a message to a Slack channel or person as your Slack app's bot. To reply in a thread instead, paste the link of the message to reply to in \"Reply in thread\". Returns the message's link and timestamp, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-12-13T05:23:46Z",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/slack-send-message.yml",
-      "checksum": "sha256:366a017142bbcb7cc111184730f4b54f83d44461f9035065ace3f140c1b9319f",
+      "checksum": "sha256:8664eeb7256be7e0de9c919f01ef3294ffaf9081553e64d3f5b357d6bf003d42",
       "image": "images/slack-send-message.png",
-      "signature": "ed25519:58916bafadb90338:Le/EVcWTXKINu/M9h36qOT4Zo6OEqxpviJCX38b9YQRiXspNaVz3TIEUDpm2E9pHtW293o/dcfYULm6caoP3Cg=="
+      "signature": "ed25519:58916bafadb90338:MAN2NRZjS0yfJyguX8OXdVXvEmD/oGrV28V246oG4tdWPkOh9PKFgsUZ4+Z8gcnu4s2OAgh/6O30O4MUnWvtCQ=="
     },
     {
       "type": "plugin",
@@ -384,12 +384,12 @@
       "name": "GitHub: Open issues in a repository",
       "description": "Open issues in a GitHub repository, optionally only those with a label or assigned to someone. Returns each issue's number, title, labels, assignees, age and link, how many there are, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-15T05:04:09Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/github-open-issues.yml",
-      "checksum": "sha256:af6b369a1e6044d2ddf3d8c9b06f2599eb59b6de18811a6aff9c01b480f437ca",
+      "checksum": "sha256:fc78e95a82a640b5f34ff1fabf9d0330f0e65227680f7f94e4242e90250a92e7",
       "image": "images/github-open-issues.png",
-      "signature": "ed25519:58916bafadb90338:V4kbkALPdVwWq3g4ZDFWCu3jr4s2X0/+KrFeTBcKTOamnGPQuO8eBpz8nQwzWnPzDGvOZlqYva+l7DH117f5DA=="
+      "signature": "ed25519:58916bafadb90338:XmAEJPniPc7r82QgZjpIcvoDZgIQ9Fu68mWl8g0SoRpnJr5oTG0CmeuY2E+CAiIshcDDLY4q1ElIu82df4K2DQ=="
     },
     {
       "type": "task",
@@ -397,12 +397,12 @@
       "name": "Drupal: Config drift check for a site",
       "description": "Checks whether a Drupal site's live configuration still matches the exported configuration in its code (config/sync), and lists every difference. Returns whether there is drift, the changed configuration items with how each differs, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.2",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.0.3",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-config-drift.yml",
-      "checksum": "sha256:13a1392c8b911e05684ab49a3c96fb356233c7838e0ef58dcc00124300830b79",
+      "checksum": "sha256:9d796fceb20e400f5cbfd47895a0536025f99158f26ae6b700b7345864ae68bc",
       "image": "images/drupal-config-drift.png",
-      "signature": "ed25519:58916bafadb90338:YKIx3XuTwflMdrwW5xL4ET2ZeMdr/QFWhOqIDITuNS7OVI4KpowJ+Q5BTw/b+7Uc4QjSvHjKZas+NoI2pqxGDg=="
+      "signature": "ed25519:58916bafadb90338:9w2WnpwE0ztUjcE8zNjGZwDH8rAUIyxe59R0DIpYMD5/2wlB2P+ysxoYekMzVeh8ks/eBqs3vS47uUaW9h+4Bw=="
     },
     {
       "type": "task",
@@ -410,12 +410,12 @@
       "name": "Drupal: Security updates needed by a site",
       "description": "Checks a Drupal site's installed core and modules (from its composer.lock) against drupal.org's security advisories, and optionally its PHP libraries (Symfony, Guzzle, Twig, …) with composer audit. Returns whether the site is secure, the packages to update, each advisory with its risk and link, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.2",
-      "updatedAt": "2026-12-17T05:12:07Z",
+      "version": "1.0.3",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-security-updates.yml",
-      "checksum": "sha256:042f097046d746fc3a70e6555f61924ca65d69150e556d61aa22832a8574e44a",
+      "checksum": "sha256:47df0b10a5240adde579b52f786dde88a4ec6c3ff5f7f6ad5a90b7886f28ec90",
       "image": "images/drupal-security-updates.png",
-      "signature": "ed25519:58916bafadb90338:sxnwlE7nq4tngqKQxX5lRXq9YjfUYvGzlmK7osRDwJxlDf/FFeAXIT85JDaKP9IQDLYj6TKFxvh2xL6gXhOcBg=="
+      "signature": "ed25519:58916bafadb90338:sBvD5wBb8JgEE9GiSUQ8Dze2oEx2pTz0UVNZMJWa0G5jZFia2jOT/5Ol0AaFwcmEyVIpRKtUVbWEr3gkoZyWDQ=="
     },
     {
       "type": "task",
@@ -436,12 +436,12 @@
       "name": "Drupal: Pull request with the security updates of a site",
       "description": "Opens a GitHub pull request that updates a Drupal site's composer.lock: by default the packages with security advisories (Drupal core, modules and PHP libraries), or the packages you name, or everything composer.json allows. Returns the pull request's link, the packages it updates (from and to), the advisories it fixes, those left (they need a change in composer.json, such as a new major version), and a summary.",
       "author": "Tipeline",
-      "version": "1.0.3",
-      "updatedAt": "2026-12-18T01:06:34Z",
+      "version": "1.0.4",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-update-pull-request.yml",
-      "checksum": "sha256:30c23a67407cf71cb3693c65b4e6f031211459ff4ddaa3e1d3c6c55a2cb097f8",
+      "checksum": "sha256:2dcadb591250a3e66e17af932ab9b62f4fda40690059598a399dc0aec446a589",
       "image": "images/drupal-update-pull-request.png",
-      "signature": "ed25519:58916bafadb90338:byCzfPUMIYvnIJM/OMjo4k3iw/6JTSZzDnz5cOZeCScDUYjRfU54DddN5KM/pyyPW+p8JvazAQiM6Or1tMa/Cw=="
+      "signature": "ed25519:58916bafadb90338:rruWwH4V7/p8a2BwDJEo3yY7IINuuhjNzhJ9bKuWBTwxEvXYbdZ53bGIkSwZMJX7lJAUvl6vgilppHsH7ZKXDg=="
     },
     {
       "type": "task",
@@ -449,12 +449,12 @@
       "name": "Drupal: Administrator accounts of a site",
       "description": "Lists the accounts that can administer a Drupal site: user 1, everyone with an administrator role, and everyone with a role that has a powerful permission (administer users, permissions, modules, themes, site configuration or software updates). Returns each account with its roles, status, created and last login dates, what needs a look, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18T01:06:34Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-admin-audit.yml",
-      "checksum": "sha256:cd4f29e253a4b4eb5be53c0d89cbc21c1f2b8f0129521c67110948c06a2a3eb0",
+      "checksum": "sha256:1ab2a6a9a970aeb909821bcc0170ea7a9adcbd6c60d7428dfd3e8a6d4928cf14",
       "image": "images/drupal-admin-audit.png",
-      "signature": "ed25519:58916bafadb90338:VhEHZexORtcmhc3japlwUd6wA40uyYIAdUUOThrhmYMU0RcYPbmcCZ818PA298r/kG0ErNKyodzCtahRClOOBQ=="
+      "signature": "ed25519:58916bafadb90338:qbVJWuL6WvSyra6l7i3p+z883L9aojc0F7T5gaGiXtWL7TfrnrYFp2u1rGtlpKhe/CyB+Qi1waYxYOUEiCuEAQ=="
     },
     {
       "type": "task",
@@ -462,12 +462,12 @@
       "name": "Drupal: Errors logged by a site recently",
       "description": "Reads a Drupal site's log (dblog, the \"Recent log messages\" page) for errors logged in the last hour, or whatever window you set, and alerts you when there are any. Returns how many there were, the distinct messages with how often each happened and when last, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18T01:06:34Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-error-alert.yml",
-      "checksum": "sha256:475a4912bbcf306e77c8fa15fd5572e7cacd40405d0486e9b9aa66c733b733a9",
+      "checksum": "sha256:73d38a4ffdeb5fcdec177ae1762c53b5b9844d3cd00ab0b641f388db81f1e45c",
       "image": "images/drupal-error-alert.png",
-      "signature": "ed25519:58916bafadb90338:cn4jd8zD86IyNo2kngi/G236piGF2yA+xzgVZrXDtNh9ZWR4p3hM/u1tlciS+R7/c+ShygPIH1pMUNERvDXFAQ=="
+      "signature": "ed25519:58916bafadb90338:9iYP08c3x8rCmpPJXV1hqqfdhRotz96ZkOT1Z7J0L/nuckS8+eYJTQMU8Z5QVCp05nNDg8qsuK+E3e9kefUaAg=="
     },
     {
       "type": "task",
@@ -475,12 +475,12 @@
       "name": "Drupal: Copy a live site's database to staging",
       "description": "Copies a Drupal site's database, and optionally its uploaded files, from the live site to a staging or development copy, after someone approves it. Then it sanitizes the copy (email addresses and passwords) and runs drush deploy, so staging's code applies its updates and config to the live data. Returns where the backup of staging's own database is, what was copied, and a summary.",
       "author": "Tipeline",
-      "version": "1.1.0",
-      "updatedAt": "2026-12-20T15:16:53Z",
+      "version": "1.1.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-sync-to-staging.yml",
-      "checksum": "sha256:ba4b7005ed427f4766fee1b1cb9057ce93c9e2dae93800d3e72d022a9031b560",
+      "checksum": "sha256:0e6bb26ecab821e4be213c667b7b8fae345d9b21779acd08919c5b4533e84d29",
       "image": "images/drupal-sync-to-staging.png",
-      "signature": "ed25519:58916bafadb90338:t2njC2TnX4rzlK5rAV0zEFuyEuE+UGKXQfwjUa0TdjB9dY3xJopiXz2gAq6Dt9zNXo3HF8cgd81+wiZ2kseBBg=="
+      "signature": "ed25519:58916bafadb90338:kLQf2WCGUoQW19rv8v4MWkZjJq4qLHMlZHDiSVvNcrtpRH62nuJKNfmLLpTzyXMb/LEX9bKfioL8sR9FfKrRDA=="
     },
     {
       "type": "task",
@@ -488,12 +488,12 @@
       "name": "Drupal: Check all sites",
       "description": "Checks every Drupal site on a list and returns one row per site: ok, warning, critical or unreachable, the problems found, and the figures behind them (Drupal and PHP versions, home page status and speed, certificate days left, security updates needed, errors logged in the last 24 hours, configuration out of sync, administrators to look at, cron, maintenance mode, and broken links with \"Check links too\"). Also returns the totals and a summary.",
       "author": "Tipeline",
-      "version": "1.7.0",
-      "updatedAt": "2026-12-24T02:39:14Z",
+      "version": "1.7.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-check-all-sites.yml",
-      "checksum": "sha256:25e9b5b98ae533cb4f2ec766a1ef92db0e01ec882b1c9ea086a2add60250f5f7",
+      "checksum": "sha256:fff1f379dc73e776c5f7dbc2d1c997af2573c0e0f82002b7e33dc9e65d046fb2",
       "image": "images/drupal-check-all-sites.png",
-      "signature": "ed25519:58916bafadb90338:SvzBclFYDoXM9T2aNaQpkr+tRoiFOyGOG9nyHLwHxY4y88h/Y3FAxAwlue7AvDbhWns5aSWMTGoxgAVsBe8VBw=="
+      "signature": "ed25519:58916bafadb90338:0t1PfoR5MSaqfJYIxPwn7ZvDDCP/Kmgo45bbq6PcEA7pnht7S46nnj8cO422xYYmkPeA0MizE41koERJCFktAQ=="
     },
     {
       "type": "app",
@@ -501,12 +501,12 @@
       "name": "Drupal Ops",
       "description": "Every Drupal site you look after on one page: the list opens right away from your Google Sheet with what the latest check found (a clock shows how old it is), and \"Check all sites\" fills in each site's health, security updates, errors, configuration drift and administrators. Open a site to check it again on its own, run a single check (broken links in its content too), back it up, deploy, copy its database to another of its environments (never into production), restore a backup, open an update pull request or send a login link. Deploys, syncs and restores wait for your approval under Approvals.",
       "author": "Tipeline",
-      "version": "1.11.0",
-      "updatedAt": "2026-12-24T02:39:14Z",
+      "version": "1.11.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "apps/drupal-ops.yml",
-      "checksum": "sha256:8e68c62b2d809327ac324020cf4cad1fd826289d70a237693c1f2c6d0f9eafa4",
+      "checksum": "sha256:46169fc926410679461fe4a24e92d6c44686ad111a7c4a9fe5f07a664937f3e9",
       "image": "images/app-drupal-ops.png",
-      "signature": "ed25519:58916bafadb90338:3hb2nP+JYYbfEjdud9xW6s2pRZi9w0pSpySB7+9GnRqp3vGmZA6f0AZlS1WxkvW2WxDkWhGvfnBaRxt3rhuaBg=="
+      "signature": "ed25519:58916bafadb90338:snhxvmLNCQfwtOPG6MaFhf7075sqGJ8+dvIjLlyn8MxihIdcOTDqgpkKQicP4bbMmJb7+9/g/2fk1BP0vSSqCw=="
     },
     {
       "type": "task",
@@ -514,12 +514,12 @@
       "name": "Drupal: Pull request with a patch from a drupal.org issue",
       "description": "Opens a GitHub pull request that adds a patch from a drupal.org issue to a Drupal site, applied with composer-patches. Returns the pull request's link, the patch it added (issue, source, file), every candidate it tried and whether it applied, and a summary.",
       "author": "Tipeline",
-      "version": "1.0.3",
-      "updatedAt": "2026-12-23T05:40:04Z",
+      "version": "1.0.4",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-patch-pull-request.yml",
-      "checksum": "sha256:d90f597e7c8110ce1b24a027ee17e1847a807fbe80321ca77ebad1e6961c99cf",
+      "checksum": "sha256:4c08fe594d2f39c8a2db57c0f81c492d0f0f3eeecdc2f723b0f9cdb29b8a7f72",
       "image": "images/drupal-patch-pull-request.png",
-      "signature": "ed25519:58916bafadb90338:sjSA8yK6ExGkLhzM5lsclMfU1OrDepvBQi2xe7qUa3rKIY4vxOEgbEm5JJa9iyGksiN2SWA3I7CjZohu4najDw=="
+      "signature": "ed25519:58916bafadb90338:MbD+iovEzIXQftFfpDoCpfdgI3BJrUgF4iI0bHnlW/o6AMrcwJr2k/QW+8V9vvawoEXdBLa4j2Y94f7j827TCA=="
     },
     {
       "type": "task",
@@ -527,12 +527,12 @@
       "name": "Drupal: Patch check, which of a site's patches still apply and which are fixed upstream",
       "description": "Checks every patch a Drupal site applies with composer-patches: whether it still applies to the version installed, whether it applies to the version composer update would bring, and the status of its drupal.org issue (or merge request). Returns whether the patches are fine, one row per patch with what to do about it (keep, remove, reroll before updating, remove when updating), and a summary.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-12-23T05:40:04Z",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-patch-check.yml",
-      "checksum": "sha256:fb2411998a8997765271a50f1d8563c864800783c0325127789a25dbf6cc9e81",
+      "checksum": "sha256:57bc49427fe0aa40f0c8912a40c46b66d4f86f6e7529b5e0d809e3fe3b4b12e1",
       "image": "images/drupal-patch-check.png",
-      "signature": "ed25519:58916bafadb90338:t2ekyQosTzbWwtB2ptvRGR8MH/xLtvDUkhQGSK/hPYMQCC0PCUetLCAIrVIf2GmhVBgRLXTRvh5cqSHkI2vnCg=="
+      "signature": "ed25519:58916bafadb90338:buNyLU7HCDIxerjc9N1nP51OE6tk6CtchNSxd0fLNLI5pOD5IcekIN3IGKTctnpOzSPEfvbvJgxkwIWN4FLzCg=="
     },
     {
       "type": "task",
@@ -540,12 +540,12 @@
       "name": "Drupal: Broken links in a site's content",
       "description": "Finds the broken links and images in a Drupal site's content: in body and other text fields, link fields, paragraphs, blocks, taxonomy terms and menu links. Returns each broken link with why it's broken (page not found, missing file, deleted or unpublished content, 404 or an unreachable site) and every page that uses it, with its edit link, plus a summary grouped by page.",
       "author": "Tipeline",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-24T02:39:14Z",
+      "version": "1.0.1",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-broken-links.yml",
-      "checksum": "sha256:47d0ed5b8771d6b214386321a4e5329db525db599b0b9b3703f1046e6199d4c2",
+      "checksum": "sha256:0d986408355ba87f30f97d00d8be05cdffff1017e6cac143c562233f0d80eb8a",
       "image": "images/drupal-broken-links.png",
-      "signature": "ed25519:58916bafadb90338:TNq3IM7amZ975n7RtqG+WlD0uJz8QWzPA/9SJUl2kzdoXksxRV6MZoqD/iDNKGIuvwfgzQxQCz77d+bl+bZkDQ=="
+      "signature": "ed25519:58916bafadb90338:ti1UeDj13XBYBhrg3YzOzEoeKLwC6F3jGgvQcOhKujY6O8ldtKCGLk8SkA1W3UjVkucrXvhPeWDdauiB8n3kBg=="
     },
     {
       "type": "task",
@@ -553,12 +553,12 @@
       "name": "Drupal: Import a Google Sheet as content",
       "description": "Creates and updates Drupal content (nodes) from the rows of a Google Sheet, one row per node, and returns what it did with each row (created, updated, unchanged, skipped or the error), the columns it matched to fields, and a summary. It writes each row's node link and status back into the sheet, so the next run updates the same nodes instead of making new ones.",
       "author": "Tipeline",
-      "version": "1.0.1",
-      "updatedAt": "2026-12-24T19:03:07Z",
+      "version": "1.0.2",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-import-from-sheet.yml",
-      "checksum": "sha256:2d5a63f141f28e37f50afa4bc3dec785617212ae8d999a88d9cb52e78ae4ff81",
+      "checksum": "sha256:837258070742cadcec6de0e152c6b5f243fe33458ef47a5f97d43aa202a9902d",
       "image": "images/drupal-import-from-sheet.png",
-      "signature": "ed25519:58916bafadb90338:3tRXi1dM7GBsHcMhVuC6pDCRXsdaUX/734SKHTr3wmgS10Xts+6gAU3TR1hl5ESBLSPIQtMKPUxiA+/lD/AqAA=="
+      "signature": "ed25519:58916bafadb90338:n/rGWRlCaqx/bqpaSZCcttzaRwrhax05nx3lxUJGQUHmU6P3dSWJcJuG0nLd/ae69dKN5BG1w91IL3LxzJ2CDA=="
     },
     {
       "type": "task",
@@ -566,14 +566,14 @@
       "name": "Drupal: AI drafts for missing summaries, meta descriptions and tags",
       "description": "Finds Drupal pages (nodes) with a missing summary, meta description, meta title or tags, has an AI model draft them, puts the drafts in a Google Sheet for review, and writes the approved ones to the site. Returns the drafts it added, what it applied (or why it couldn't), and a summary.",
       "author": "Tipeline",
-      "version": "1.0.2",
-      "updatedAt": "2026-12-26T03:40:47Z",
+      "version": "1.0.3",
+      "updatedAt": "2026-12-26T22:17:20Z",
       "file": "workflows/drupal-content-backfill.yml",
-      "checksum": "sha256:5caee604c368f5cbb1c622c84b0ad521b171a85d40d2ef0d129435cd582a5873",
+      "checksum": "sha256:7cd20f4c66bf9fff572573a391efb4af81d30c481399b3143e100815294c6036",
       "image": "images/drupal-content-backfill.png",
-      "signature": "ed25519:58916bafadb90338:9We3U3H/K2vVc2crKvrS0RFopUmb8t4e66ckT2OGXJK0hqNpkt10C3waV0kyl8LPmQJU39Fixab2ShijTh3kCA=="
+      "signature": "ed25519:58916bafadb90338:6rizr2IWuWyZIdStkQxZsv5V0CxMHKC5gYTzXeMk3hfzpRqLU67Iqh13hnBUhuNjaqeYBDQ+J2PWkKq6JDXPCA=="
     }
   ],
-  "updatedAt": "2026-12-26T21:21:02Z",
+  "updatedAt": "2026-12-26T22:17:20Z",
   "namespace": "tipeline"
 }
