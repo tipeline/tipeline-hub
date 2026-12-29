@@ -572,8 +572,21 @@
       "checksum": "sha256:7cd20f4c66bf9fff572573a391efb4af81d30c481399b3143e100815294c6036",
       "image": "images/drupal-content-backfill.png",
       "signature": "ed25519:58916bafadb90338:6rizr2IWuWyZIdStkQxZsv5V0CxMHKC5gYTzXeMk3hfzpRqLU67Iqh13hnBUhuNjaqeYBDQ+J2PWkKq6JDXPCA=="
+    },
+    {
+      "type": "task",
+      "identifier": "drupal-ai-draft-content",
+      "name": "Drupal: AI-written draft pages from topics and keywords",
+      "description": "Has an AI model write new Drupal pages (nodes) from a topic and its keywords, typed in or listed in a Google Sheet, and saves each one to the site as an unpublished draft for an editor to review, finish and publish. Returns the pages it made (title, link, edit link, words, what to check) and a summary.",
+      "author": "Tipeline",
+      "version": "1.0.8",
+      "updatedAt": "2026-12-29T06:25:54Z",
+      "file": "workflows/drupal-ai-draft-content.yml",
+      "checksum": "sha256:e2c985f0d7243dfbf3e03ed869ee588730f58c048776d6988822c5e7c8b90964",
+      "image": "images/drupal-ai-draft-content.png",
+      "signature": "ed25519:58916bafadb90338:96dRAQZe7X7obgU3I1TEojOSkuq/Tb5tj6rWvtq34foCkPLtM3cvcsKahX+vptewMdIZnRFqstkzffXvqVWcAw=="
     }
   ],
-  "updatedAt": "2026-12-26T22:17:20Z",
+  "updatedAt": "2026-12-29T06:25:54Z",
   "namespace": "tipeline"
 }
